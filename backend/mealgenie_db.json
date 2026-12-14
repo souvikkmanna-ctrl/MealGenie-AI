@@ -1,0 +1,3998 @@
+{
+  "users": [
+    {
+      "id": "usr-default-alex",
+      "name": "Alex Roy",
+      "email": "alex.roy@mealgenie.ai",
+      "phone": "+91 98765 43210",
+      "password": "$2b$10$Mh8L3euKVn/jGKKDhLsVDOVYA/GlTUOj0sF4mLpyt1tXzutmm1FTW",
+      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80",
+      "createdAt": "2026-08-23T19:18:42.428Z"
+    },
+    {
+      "id": "usr-1787512928821-65",
+      "name": "Riya Sen",
+      "email": "riya.1787512928626@example.com",
+      "phone": "+91 91234 56789",
+      "password": "$2b$10$98YD/JWQbuqIaGWOu.WL3.E4mrwGLRV0q24T/r5QT/f.4Chs9hYwq",
+      "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Riya%20Sen",
+      "createdAt": "2026-08-23T19:22:08.821Z"
+    },
+    {
+      "id": "usr-1787513660412-16",
+      "name": "Sujay Bhunia",
+      "email": "bhuniasujay580@gmail.com",
+      "phone": "7384424220",
+      "password": "$2b$10$wHzbYDTR0m3pFYQKuHmXC.5hmMk4mKQkJTATMFSkPgAv3jrOgMxhS",
+      "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Sujay%20Bhunia",
+      "createdAt": "2026-08-23T19:34:20.412Z"
+    },
+    {
+      "id": "usr-1791914102116-598",
+      "name": "Priya Sharma",
+      "email": "user_1791914102105@gmail.com",
+      "phone": "+91 98765 11223",
+      "password": "",
+      "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Priya%20Sharma",
+      "createdAt": "2026-10-13T17:55:02.116Z"
+    },
+    {
+      "id": "usr-1792000486700-464",
+      "name": "Alex Gourmet",
+      "email": "newuser_1792000485380@example.com",
+      "phone": "+91 9988776655",
+      "password": "",
+      "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Alex%20Gourmet",
+      "createdAt": "2026-10-14T17:54:46.700Z"
+    },
+    {
+      "id": "usr-1795357045868-690",
+      "name": "Priya Sharma",
+      "email": "user_1795357045859@gmail.com",
+      "phone": "+91 98765 11223",
+      "password": "",
+      "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Priya%20Sharma",
+      "createdAt": "2026-11-22T14:17:25.869Z"
+    }
+  ],
+  "addresses": [
+    {
+      "id": "addr-1",
+      "userId": "usr-default-alex",
+      "tag": "Home",
+      "addressLine": "Flat 402, Quantum Towers, 80 Feet Road, Koramangala 4th Block, Bengaluru, 560034",
+      "isDefault": true
+    },
+    {
+      "id": "addr-2",
+      "userId": "usr-default-alex",
+      "tag": "Work",
+      "addressLine": "Level 5, AI Tech Hub, Outer Ring Road, Bellandur, Bengaluru, 560103",
+      "isDefault": false
+    },
+    {
+      "id": "addr-1787512928821",
+      "userId": "usr-1787512928821-65",
+      "tag": "Home",
+      "addressLine": "Flat 101, Green View Heights, Indiranagar, Bengaluru, 560038",
+      "isDefault": true
+    },
+    {
+      "id": "addr-1787513660413",
+      "userId": "usr-1787513660412-16",
+      "tag": "Home",
+      "addressLine": "Flat 101, Green View Heights, Indiranagar, Bengaluru, 560038",
+      "isDefault": true
+    },
+    {
+      "id": "addr-1787518068868",
+      "userId": "usr-1787513660412-16",
+      "tag": "Home",
+      "addressLine": "Brainware University",
+      "isDefault": false
+    },
+    {
+      "id": "addr-1791914102116",
+      "userId": "usr-1791914102116-598",
+      "tag": "Home",
+      "addressLine": "Select or add delivery location",
+      "isDefault": true
+    },
+    {
+      "id": "addr-1792000486700",
+      "userId": "usr-1792000486700-464",
+      "tag": "Home",
+      "addressLine": "Select or add delivery location",
+      "isDefault": true
+    },
+    {
+      "id": "addr-1795357045869",
+      "userId": "usr-1795357045868-690",
+      "tag": "Home",
+      "addressLine": "Select or add delivery location",
+      "isDefault": true
+    }
+  ],
+  "foodDNA": {
+    "usr-default-alex": {
+      "score": 91,
+      "spicy": 86,
+      "sweet": 61,
+      "healthy": 78,
+      "indianAffinity": 94,
+      "chineseAffinity": 72,
+      "dessertAffinity": 66,
+      "proteinFocus": 82,
+      "budgetPref": "mid",
+      "exploredCuisines": [
+        "North Indian",
+        "Bengali",
+        "Chinese",
+        "Fast Food",
+        "Healthy"
+      ]
+    },
+    "usr-1787512928821-65": {
+      "score": 88,
+      "spicy": 75,
+      "sweet": 60,
+      "healthy": 80,
+      "indianAffinity": 90,
+      "chineseAffinity": 70,
+      "dessertAffinity": 65,
+      "proteinFocus": 75,
+      "budgetPref": "mid",
+      "exploredCuisines": [
+        "North Indian",
+        "Chinese",
+        "Healthy"
+      ]
+    },
+    "usr-1787513660412-16": {
+      "score": 90,
+      "spicy": 90,
+      "sweet": 40,
+      "healthy": 95,
+      "indianAffinity": 90,
+      "chineseAffinity": 70,
+      "dessertAffinity": 65,
+      "proteinFocus": 81,
+      "budgetPref": "mid",
+      "exploredCuisines": [
+        "North Indian",
+        "Chinese",
+        "Healthy"
+      ]
+    },
+    "usr-1791914102116-598": {
+      "score": 85,
+      "spicy": 70,
+      "sweet": 60,
+      "healthy": 80,
+      "indianAffinity": 90,
+      "chineseAffinity": 75,
+      "dessertAffinity": 65,
+      "proteinFocus": 75,
+      "budgetPref": "mid",
+      "exploredCuisines": [
+        "North Indian",
+        "Chinese",
+        "Healthy"
+      ]
+    },
+    "usr-1792000486700-464": {
+      "score": 85,
+      "spicy": 70,
+      "sweet": 60,
+      "healthy": 80,
+      "indianAffinity": 90,
+      "chineseAffinity": 75,
+      "dessertAffinity": 65,
+      "proteinFocus": 75,
+      "budgetPref": "mid",
+      "exploredCuisines": [
+        "North Indian",
+        "Chinese",
+        "Healthy"
+      ]
+    },
+    "usr-1795357045868-690": {
+      "score": 85,
+      "spicy": 70,
+      "sweet": 60,
+      "healthy": 80,
+      "indianAffinity": 90,
+      "chineseAffinity": 75,
+      "dessertAffinity": 65,
+      "proteinFocus": 75,
+      "budgetPref": "mid",
+      "exploredCuisines": [
+        "North Indian",
+        "Chinese",
+        "Healthy"
+      ]
+    }
+  },
+  "favorites_foods": {
+    "usr-default-alex": [
+      "f-butter-chicken",
+      "f-kosha-mangsho",
+      "f-smash-chicken-burger"
+    ],
+    "usr-1787512928821-65": [
+      "f-butter-chicken"
+    ],
+    "usr-1787513660412-16": [],
+    "usr-1791914102116-598": [],
+    "usr-1792000486700-464": [],
+    "usr-1795357045868-690": []
+  },
+  "favorites_kitchens": {
+    "usr-default-alex": [
+      "k-spice-lab",
+      "k-bengal-bowl"
+    ],
+    "usr-1787512928821-65": [
+      "k-spice-lab"
+    ],
+    "usr-1787513660412-16": [],
+    "usr-1791914102116-598": [],
+    "usr-1792000486700-464": [],
+    "usr-1795357045868-690": []
+  },
+  "carts": {
+    "usr-default-alex": [],
+    "guest": [
+      {
+        "food": {
+          "id": "f-sf-jhalmuri",
+          "name": "Jhalmuri",
+          "description": "Spicy puffed rice tossed with mustard oil, green chili, raw onion, coriander and a squeeze of lime. Kolkata street snack.",
+          "price": 49,
+          "rating": 4.7,
+          "reviewsCount": 4200,
+          "category": "Snacks",
+          "cuisine": "Street Food",
+          "calories": 180,
+          "protein": "4g",
+          "prepTime": "3 min",
+          "deliveryTime": "10 min",
+          "spiceLevel": 2,
+          "isVeg": true,
+          "isBestseller": false,
+          "aiMatchScore": 91,
+          "tags": [
+            "Puffed Rice",
+            "Mustard Oil",
+            "Kolkata Streets"
+          ],
+          "image": "https://images.unsplash.com/photo-1574484284002-952d92456975?auto=format&fit=crop&w=800&q=80",
+          "kitchenId": "k-street-fusion",
+          "ingredients": [
+            "Puffed Rice",
+            "Mustard Oil",
+            "Green Chili",
+            "Raw Onion",
+            "Coriander",
+            "Lime",
+            "Peanuts"
+          ]
+        },
+        "quantity": 10,
+        "addedAt": 1795357515196
+      }
+    ],
+    "usr-1787512928821-65": [],
+    "usr-1787513660412-16": [],
+    "usr-1791914102116-598": [],
+    "usr-1792000486700-464": [],
+    "usr-1795357045868-690": []
+  },
+  "orders": [
+    {
+      "id": "MG-27488",
+      "userId": "usr-1787513660412-16",
+      "placedAt": "2026-12-12T19:40:34.664Z",
+      "kitchenName": "Spice Lab",
+      "kitchenId": "k-spice-lab",
+      "items": [
+        {
+          "food": {
+            "id": "f-ni-rajma-chawal",
+            "name": "Rajma Chawal",
+            "description": "Slow-cooked red kidney beans in a thick onion-tomato masala, served over steamed basmati rice — comfort food at its best.",
+            "price": 179,
+            "rating": 4.8,
+            "reviewsCount": 3400,
+            "category": "Main Course",
+            "cuisine": "North Indian",
+            "calories": 480,
+            "protein": "20g",
+            "prepTime": "15 min",
+            "deliveryTime": "20 min",
+            "spiceLevel": 1,
+            "isVeg": true,
+            "isBestseller": false,
+            "aiMatchScore": 94,
+            "tags": [
+              "Sunday Special",
+              "Comfort Food",
+              "Protein Rich"
+            ],
+            "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=80",
+            "kitchenId": "k-spice-lab",
+            "ingredients": [
+              "Red Kidney Beans",
+              "Basmati Rice",
+              "Onion Tomato Masala",
+              "Ghee",
+              "Bay Leaves",
+              "Coriander"
+            ]
+          },
+          "quantity": 3,
+          "addedAt": 1797104411051
+        }
+      ],
+      "subtotal": 537,
+      "deliveryFee": 0,
+      "taxes": 27,
+      "tipAmount": 20,
+      "discountAmount": 0,
+      "totalAmount": 584,
+      "appliedCoupon": null,
+      "paymentMethod": "COD",
+      "deliveryAddress": "Flat 101, Green View Heights, Indiranagar, Bengaluru, 560038",
+      "status": "Genie Rider on the Way",
+      "stage": 6,
+      "etaMinutes": 4,
+      "assignmentStatus": "picked_up",
+      "driver": {
+        "id": "drv-kaju",
+        "name": "Kaju",
+        "phone": "+917001948107",
+        "displayPhone": "+91 70019 48107",
+        "rating": 4.9,
+        "vehicleNumber": "WB-34-KJ-1003",
+        "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
+      },
+      "driverLocation": null,
+      "deliveryOtp": "5896",
+      "deliveryOtpSalt": "e4b638ee25ff6cec42cde769",
+      "deliveryOtpHash": "1cde843f6fcf7d11ec2e34de6268893852ab08d1fd6aa28f5e1a762f41ff851c",
+      "otpVerified": false,
+      "demoSmsLinks": [
+        {
+          "partnerId": "drv-sujay",
+          "partnerName": "Sujay Bhunia",
+          "displayPhone": "+91 73844 24220",
+          "vehicleNumber": "WB-34-BZ-5521",
+          "rating": 5,
+          "photo": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80",
+          "acceptUrl": "http://localhost:5174/driver/accept/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoiZGVsaXZlcnlfb2ZmZXIiLCJvcmRlcklkIjoiTUctMjc0ODgiLCJwYXJ0bmVySWQiOiJkcnYtc3VqYXkiLCJpYXQiOjE3OTcxMDQ0MzQsImV4cCI6MTc5NzEwNjIzNH0.h5ydIegg_SDDm0ovZzSQfUbfLem2WHlmTl9QHPRygFg",
+          "smsText": "MealGenie New Order #MG-27488 from Spice Lab (₹584). First to accept wins! Open link: http://localhost:5174/driver/accept/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoiZGVsaXZlcnlfb2ZmZXIiLCJvcmRlcklkIjoiTUctMjc0ODgiLCJwYXJ0bmVySWQiOiJkcnYtc3VqYXkiLCJpYXQiOjE3OTcxMDQ0MzQsImV4cCI6MTc5NzEwNjIzNH0.h5ydIegg_SDDm0ovZzSQfUbfLem2WHlmTl9QHPRygFg",
+          "mode": "demo",
+          "providerStatus": "demo_ready",
+          "offerStatus": "expired"
+        },
+        {
+          "partnerId": "drv-souvik",
+          "partnerName": "Souvik Manna",
+          "displayPhone": "+91 86170 21429",
+          "vehicleNumber": "WB-26-AK-1042",
+          "rating": 4.9,
+          "photo": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=200&q=80",
+          "acceptUrl": "http://localhost:5174/driver/accept/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoiZGVsaXZlcnlfb2ZmZXIiLCJvcmRlcklkIjoiTUctMjc0ODgiLCJwYXJ0bmVySWQiOiJkcnYtc291dmlrIiwiaWF0IjoxNzk3MTA0NDM0LCJleHAiOjE3OTcxMDYyMzR9.div56Bd7qyipMP4DmicRi35-3j2a_DVxQJIpjozY2r8",
+          "smsText": "MealGenie New Order #MG-27488 from Spice Lab (₹584). First to accept wins! Open link: http://localhost:5174/driver/accept/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoiZGVsaXZlcnlfb2ZmZXIiLCJvcmRlcklkIjoiTUctMjc0ODgiLCJwYXJ0bmVySWQiOiJkcnYtc291dmlrIiwiaWF0IjoxNzk3MTA0NDM0LCJleHAiOjE3OTcxMDYyMzR9.div56Bd7qyipMP4DmicRi35-3j2a_DVxQJIpjozY2r8",
+          "mode": "demo",
+          "providerStatus": "demo_ready",
+          "offerStatus": "expired"
+        },
+        {
+          "partnerId": "drv-kaju",
+          "partnerName": "Kaju",
+          "displayPhone": "+91 70019 48107",
+          "vehicleNumber": "WB-34-KJ-1003",
+          "rating": 4.9,
+          "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+          "acceptUrl": "http://localhost:5174/driver/accept/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoiZGVsaXZlcnlfb2ZmZXIiLCJvcmRlcklkIjoiTUctMjc0ODgiLCJwYXJ0bmVySWQiOiJkcnYta2FqdSIsImlhdCI6MTc5NzEwNDQzNCwiZXhwIjoxNzk3MTA2MjM0fQ.uk_Q0jN80aqsKiF1Xtfivu2saJdWTlu_fpzWRHeidXM",
+          "smsText": "MealGenie New Order #MG-27488 from Spice Lab (₹584). First to accept wins! Open link: http://localhost:5174/driver/accept/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoiZGVsaXZlcnlfb2ZmZXIiLCJvcmRlcklkIjoiTUctMjc0ODgiLCJwYXJ0bmVySWQiOiJkcnYta2FqdSIsImlhdCI6MTc5NzEwNDQzNCwiZXhwIjoxNzk3MTA2MjM0fQ.uk_Q0jN80aqsKiF1Xtfivu2saJdWTlu_fpzWRHeidXM",
+          "mode": "demo",
+          "providerStatus": "demo_ready",
+          "offerStatus": "accepted"
+        },
+        {
+          "partnerId": "drv-laxmi",
+          "partnerName": "Laxmi",
+          "displayPhone": "+91 77192 59908",
+          "vehicleNumber": "WB-34-LX-1004",
+          "rating": 4.9,
+          "photo": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80",
+          "acceptUrl": "http://localhost:5174/driver/accept/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoiZGVsaXZlcnlfb2ZmZXIiLCJvcmRlcklkIjoiTUctMjc0ODgiLCJwYXJ0bmVySWQiOiJkcnYtbGF4bWkiLCJpYXQiOjE3OTcxMDQ0MzQsImV4cCI6MTc5NzEwNjIzNH0.AxvOhHB6CQ8EeyEzcaPz6XheYpF1bE7vfuPdhr02PtE",
+          "smsText": "MealGenie New Order #MG-27488 from Spice Lab (₹584). First to accept wins! Open link: http://localhost:5174/driver/accept/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoiZGVsaXZlcnlfb2ZmZXIiLCJvcmRlcklkIjoiTUctMjc0ODgiLCJwYXJ0bmVySWQiOiJkcnYtbGF4bWkiLCJpYXQiOjE3OTcxMDQ0MzQsImV4cCI6MTc5NzEwNjIzNH0.AxvOhHB6CQ8EeyEzcaPz6XheYpF1bE7vfuPdhr02PtE",
+          "mode": "demo",
+          "providerStatus": "demo_ready",
+          "offerStatus": "expired"
+        },
+        {
+          "partnerId": "drv-sekhar",
+          "partnerName": "Sekhar Bag",
+          "displayPhone": "+91 74077 36228",
+          "vehicleNumber": "WB-34-SK-1005",
+          "rating": 4.9,
+          "photo": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80",
+          "acceptUrl": "http://localhost:5174/driver/accept/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoiZGVsaXZlcnlfb2ZmZXIiLCJvcmRlcklkIjoiTUctMjc0ODgiLCJwYXJ0bmVySWQiOiJkcnYtc2VraGFyIiwiaWF0IjoxNzk3MTA0NDM0LCJleHAiOjE3OTcxMDYyMzR9.nhbZ1DkzMeYX9Z6FtB9UfGlL_SF62BSSWg3BkKpf1Ps",
+          "smsText": "MealGenie New Order #MG-27488 from Spice Lab (₹584). First to accept wins! Open link: http://localhost:5174/driver/accept/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoiZGVsaXZlcnlfb2ZmZXIiLCJvcmRlcklkIjoiTUctMjc0ODgiLCJwYXJ0bmVySWQiOiJkcnYtc2VraGFyIiwiaWF0IjoxNzk3MTA0NDM0LCJleHAiOjE3OTcxMDYyMzR9.nhbZ1DkzMeYX9Z6FtB9UfGlL_SF62BSSWg3BkKpf1Ps",
+          "mode": "demo",
+          "providerStatus": "demo_ready",
+          "offerStatus": "expired"
+        }
+      ],
+      "acceptedAt": "2026-12-12T20:18:51.049Z",
+      "partnerEarning": {
+        "basePay": 45,
+        "distanceBonus": 35,
+        "tipAmount": 20,
+        "totalEarning": 100
+      }
+    },
+    {
+      "id": "MG-35329",
+      "userId": "usr-1787513660412-16",
+      "placedAt": "2026-12-12T19:12:21.634Z",
+      "kitchenName": "Spice Lab",
+      "kitchenId": "k-spice-lab",
+      "items": [
+        {
+          "food": {
+            "id": "f-ni-chicken-tikka",
+            "name": "Chicken Tikka",
+            "description": "Boneless chicken pieces marinated in yogurt and spices, skewered and roasted in a tandoor till smoky and charred.",
+            "price": 299,
+            "rating": 4.8,
+            "reviewsCount": 3210,
+            "category": "Starters",
+            "cuisine": "North Indian",
+            "calories": 390,
+            "protein": "42g",
+            "prepTime": "20 min",
+            "deliveryTime": "25 min",
+            "spiceLevel": 2,
+            "isVeg": false,
+            "isBestseller": true,
+            "aiMatchScore": 97,
+            "tags": [
+              "Tandoor Grilled",
+              "Smoky",
+              "High Protein"
+            ],
+            "image": "https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?auto=format&fit=crop&w=800&q=80",
+            "kitchenId": "k-spice-lab",
+            "ingredients": [
+              "Chicken Breast",
+              "Hung Curd",
+              "Kashmiri Mirch",
+              "Ginger Garlic Paste",
+              "Lemon Juice",
+              "Chaat Masala"
+            ]
+          },
+          "quantity": 4,
+          "addedAt": 1797102719147
+        }
+      ],
+      "subtotal": 1196,
+      "deliveryFee": 0,
+      "taxes": 60,
+      "tipAmount": 20,
+      "discountAmount": 0,
+      "totalAmount": 1276,
+      "appliedCoupon": null,
+      "paymentMethod": "COD",
+      "deliveryAddress": "Flat 101, Green View Heights, Indiranagar, Bengaluru, 560038",
+      "status": "Partner Assigned",
+      "stage": 2,
+      "etaMinutes": 20,
+      "assignmentStatus": "assigned",
+      "driver": {
+        "id": "drv-kaju",
+        "name": "Kaju",
+        "phone": "+917001948107",
+        "displayPhone": "+91 70019 48107",
+        "rating": 4.9,
+        "vehicleNumber": "WB-34-KJ-1003",
+        "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
+      },
+      "driverLocation": null,
+      "deliveryOtp": "5233",
+      "deliveryOtpSalt": "f1951df1cdb1dafc8250f7c5",
+      "deliveryOtpHash": "7f148b8a4d0e4b8be34d793c6ac37dd8b8f8da2baeb9b2cfcfd999db526ccc33",
+      "otpVerified": false,
+      "demoSmsLinks": [
+        {
+          "partnerId": "drv-sujay",
+          "partnerName": "Sujay Bhunia",
+          "displayPhone": "+91 73844 24220",
+          "vehicleNumber": "WB-34-BZ-5521",
+          "rating": 5,
+          "photo": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80",
+          "acceptUrl": "http://localhost:5173/driver/accept/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoiZGVsaXZlcnlfb2ZmZXIiLCJvcmRlcklkIjoiTUctMzUzMjkiLCJwYXJ0bmVySWQiOiJkcnYtc3VqYXkiLCJpYXQiOjE3OTcxMDI3NDEsImV4cCI6MTc5NzEwNDU0MX0.lGCddFtbigdv5liC6KVH0Cp0-wJK0_6M4qSQpo_KY0o",
+          "smsText": "MealGenie New Order #MG-35329 from Spice Lab (₹1276). First to accept wins! Open link: http://localhost:5173/driver/accept/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoiZGVsaXZlcnlfb2ZmZXIiLCJvcmRlcklkIjoiTUctMzUzMjkiLCJwYXJ0bmVySWQiOiJkcnYtc3VqYXkiLCJpYXQiOjE3OTcxMDI3NDEsImV4cCI6MTc5NzEwNDU0MX0.lGCddFtbigdv5liC6KVH0Cp0-wJK0_6M4qSQpo_KY0o",
+          "mode": "demo",
+          "providerStatus": "demo_ready",
+          "offerStatus": "expired"
+        },
+        {
+          "partnerId": "drv-souvik",
+          "partnerName": "Souvik Manna",
+          "displayPhone": "+91 86170 21429",
+          "vehicleNumber": "WB-26-AK-1042",
+          "rating": 4.9,
+          "photo": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=200&q=80",
+          "acceptUrl": "http://localhost:5173/driver/accept/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoiZGVsaXZlcnlfb2ZmZXIiLCJvcmRlcklkIjoiTUctMzUzMjkiLCJwYXJ0bmVySWQiOiJkcnYtc291dmlrIiwiaWF0IjoxNzk3MTAyNzQxLCJleHAiOjE3OTcxMDQ1NDF9.eglOKQAskSuQXRvCwD2miKHZKPSsZqQZJ1TJrQHzBgg",
+          "smsText": "MealGenie New Order #MG-35329 from Spice Lab (₹1276). First to accept wins! Open link: http://localhost:5173/driver/accept/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoiZGVsaXZlcnlfb2ZmZXIiLCJvcmRlcklkIjoiTUctMzUzMjkiLCJwYXJ0bmVySWQiOiJkcnYtc291dmlrIiwiaWF0IjoxNzk3MTAyNzQxLCJleHAiOjE3OTcxMDQ1NDF9.eglOKQAskSuQXRvCwD2miKHZKPSsZqQZJ1TJrQHzBgg",
+          "mode": "demo",
+          "providerStatus": "demo_ready",
+          "offerStatus": "expired"
+        },
+        {
+          "partnerId": "drv-kaju",
+          "partnerName": "Kaju",
+          "displayPhone": "+91 70019 48107",
+          "vehicleNumber": "WB-34-KJ-1003",
+          "rating": 4.9,
+          "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+          "acceptUrl": "http://localhost:5173/driver/accept/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoiZGVsaXZlcnlfb2ZmZXIiLCJvcmRlcklkIjoiTUctMzUzMjkiLCJwYXJ0bmVySWQiOiJkcnYta2FqdSIsImlhdCI6MTc5NzEwMjc0MSwiZXhwIjoxNzk3MTA0NTQxfQ.GhhebR2ITB6Yfu6_rRyAk-099Sce5SXDpnhBhZsBlZg",
+          "smsText": "MealGenie New Order #MG-35329 from Spice Lab (₹1276). First to accept wins! Open link: http://localhost:5173/driver/accept/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoiZGVsaXZlcnlfb2ZmZXIiLCJvcmRlcklkIjoiTUctMzUzMjkiLCJwYXJ0bmVySWQiOiJkcnYta2FqdSIsImlhdCI6MTc5NzEwMjc0MSwiZXhwIjoxNzk3MTA0NTQxfQ.GhhebR2ITB6Yfu6_rRyAk-099Sce5SXDpnhBhZsBlZg",
+          "mode": "demo",
+          "providerStatus": "demo_ready",
+          "offerStatus": "accepted"
+        },
+        {
+          "partnerId": "drv-laxmi",
+          "partnerName": "Laxmi",
+          "displayPhone": "+91 77192 59908",
+          "vehicleNumber": "WB-34-LX-1004",
+          "rating": 4.9,
+          "photo": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80",
+          "acceptUrl": "http://localhost:5173/driver/accept/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoiZGVsaXZlcnlfb2ZmZXIiLCJvcmRlcklkIjoiTUctMzUzMjkiLCJwYXJ0bmVySWQiOiJkcnYtbGF4bWkiLCJpYXQiOjE3OTcxMDI3NDEsImV4cCI6MTc5NzEwNDU0MX0.qo6bVGPq8uymuPhqIWEikOn-tUO_y6GTaVRSJ9JJWRg",
+          "smsText": "MealGenie New Order #MG-35329 from Spice Lab (₹1276). First to accept wins! Open link: http://localhost:5173/driver/accept/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoiZGVsaXZlcnlfb2ZmZXIiLCJvcmRlcklkIjoiTUctMzUzMjkiLCJwYXJ0bmVySWQiOiJkcnYtbGF4bWkiLCJpYXQiOjE3OTcxMDI3NDEsImV4cCI6MTc5NzEwNDU0MX0.qo6bVGPq8uymuPhqIWEikOn-tUO_y6GTaVRSJ9JJWRg",
+          "mode": "demo",
+          "providerStatus": "demo_ready",
+          "offerStatus": "expired"
+        },
+        {
+          "partnerId": "drv-sekhar",
+          "partnerName": "Sekhar Bag",
+          "displayPhone": "+91 74077 36228",
+          "vehicleNumber": "WB-34-SK-1005",
+          "rating": 4.9,
+          "photo": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80",
+          "acceptUrl": "http://localhost:5173/driver/accept/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoiZGVsaXZlcnlfb2ZmZXIiLCJvcmRlcklkIjoiTUctMzUzMjkiLCJwYXJ0bmVySWQiOiJkcnYtc2VraGFyIiwiaWF0IjoxNzk3MTAyNzQxLCJleHAiOjE3OTcxMDQ1NDF9.ei_Pu6_ht2emfM0xEG2Q7ECuUDoJ7R7ZapE-wZYvscw",
+          "smsText": "MealGenie New Order #MG-35329 from Spice Lab (₹1276). First to accept wins! Open link: http://localhost:5173/driver/accept/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoiZGVsaXZlcnlfb2ZmZXIiLCJvcmRlcklkIjoiTUctMzUzMjkiLCJwYXJ0bmVySWQiOiJkcnYtc2VraGFyIiwiaWF0IjoxNzk3MTAyNzQxLCJleHAiOjE3OTcxMDQ1NDF9.ei_Pu6_ht2emfM0xEG2Q7ECuUDoJ7R7ZapE-wZYvscw",
+          "mode": "demo",
+          "providerStatus": "demo_ready",
+          "offerStatus": "expired"
+        }
+      ],
+      "acceptedAt": "2026-12-12T20:18:55.786Z",
+      "partnerEarning": {
+        "basePay": 45,
+        "distanceBonus": 77,
+        "tipAmount": 20,
+        "totalEarning": 142
+      }
+    },
+    {
+      "id": "MG-64491",
+      "userId": "usr-1787513660412-16",
+      "placedAt": "2026-12-12T10:12:18.678Z",
+      "kitchenName": "Spice Lab",
+      "kitchenId": "k-spice-lab",
+      "items": [
+        {
+          "food": {
+            "id": "f-ni-chicken-tikka",
+            "name": "Chicken Tikka",
+            "description": "Boneless chicken pieces marinated in yogurt and spices, skewered and roasted in a tandoor till smoky and charred.",
+            "price": 299,
+            "rating": 4.8,
+            "reviewsCount": 3210,
+            "category": "Starters",
+            "cuisine": "North Indian",
+            "calories": 390,
+            "protein": "42g",
+            "prepTime": "20 min",
+            "deliveryTime": "25 min",
+            "spiceLevel": 2,
+            "isVeg": false,
+            "isBestseller": true,
+            "aiMatchScore": 97,
+            "tags": [
+              "Tandoor Grilled",
+              "Smoky",
+              "High Protein"
+            ],
+            "image": "https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?auto=format&fit=crop&w=800&q=80",
+            "kitchenId": "k-spice-lab",
+            "ingredients": [
+              "Chicken Breast",
+              "Hung Curd",
+              "Kashmiri Mirch",
+              "Ginger Garlic Paste",
+              "Lemon Juice",
+              "Chaat Masala"
+            ]
+          },
+          "quantity": 3,
+          "addedAt": 1797070317511
+        }
+      ],
+      "subtotal": 897,
+      "deliveryFee": 0,
+      "taxes": 45,
+      "tipAmount": 20,
+      "discountAmount": 0,
+      "totalAmount": 962,
+      "appliedCoupon": null,
+      "paymentMethod": "COD",
+      "deliveryAddress": "Flat 101, Green View Heights, Indiranagar, Bengaluru, 560038",
+      "status": "Partner Assigned",
+      "stage": 2,
+      "etaMinutes": 20,
+      "assignmentStatus": "assigned",
+      "driver": {
+        "id": "drv-sujay",
+        "name": "Sujay Bhunia",
+        "phone": "+917384424220",
+        "displayPhone": "+91 73844 24220",
+        "rating": 5,
+        "vehicleNumber": "WB-34-BZ-5521",
+        "photo": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80"
+      },
+      "driverLocation": {
+        "lat": 22.5787,
+        "lng": 88.3495,
+        "accuracy": 200000,
+        "speed": 28,
+        "heading": 0,
+        "routeProgress": 25,
+        "updatedAt": "2026-12-12T10:13:11.903Z"
+      },
+      "deliveryOtp": "9804",
+      "deliveryOtpSalt": "52cc9c3b514f3647354fc13a",
+      "deliveryOtpHash": "bdc30b09a68e16fe2b2d5e0d039a789d2f47012eaa866092c6b83390f6b5c41d",
+      "otpVerified": false,
+      "demoSmsLinks": [
+        {
+          "partnerId": "drv-sujay",
+          "partnerName": "Sujay Bhunia",
+          "displayPhone": "+91 73844 24220",
+          "vehicleNumber": "WB-34-BZ-5521",
+          "rating": 5,
+          "photo": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80",
+          "acceptUrl": "http://localhost:5173/driver/accept/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoiZGVsaXZlcnlfb2ZmZXIiLCJvcmRlcklkIjoiTUctNjQ0OTEiLCJwYXJ0bmVySWQiOiJkcnYtc3VqYXkiLCJpYXQiOjE3OTcwNzAzMzgsImV4cCI6MTc5NzA3MjEzOH0.P7CMG_2uLj5vOd3oruUJigd0WyeInQX7pjfw6j5_Elg",
+          "smsText": "MealGenie New Order #MG-64491 from Spice Lab (₹962). First to accept wins! Open link: http://localhost:5173/driver/accept/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoiZGVsaXZlcnlfb2ZmZXIiLCJvcmRlcklkIjoiTUctNjQ0OTEiLCJwYXJ0bmVySWQiOiJkcnYtc3VqYXkiLCJpYXQiOjE3OTcwNzAzMzgsImV4cCI6MTc5NzA3MjEzOH0.P7CMG_2uLj5vOd3oruUJigd0WyeInQX7pjfw6j5_Elg",
+          "mode": "demo",
+          "providerStatus": "demo_ready",
+          "offerStatus": "accepted"
+        },
+        {
+          "partnerId": "drv-souvik",
+          "partnerName": "Souvik Manna",
+          "displayPhone": "+91 86170 21429",
+          "vehicleNumber": "WB-26-AK-1042",
+          "rating": 4.9,
+          "photo": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=200&q=80",
+          "acceptUrl": "http://localhost:5173/driver/accept/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoiZGVsaXZlcnlfb2ZmZXIiLCJvcmRlcklkIjoiTUctNjQ0OTEiLCJwYXJ0bmVySWQiOiJkcnYtc291dmlrIiwiaWF0IjoxNzk3MDcwMzM4LCJleHAiOjE3OTcwNzIxMzh9.ViCHALILhojMhSv1P-Wiaqw_cdfcrFv8BPrtVapI6_k",
+          "smsText": "MealGenie New Order #MG-64491 from Spice Lab (₹962). First to accept wins! Open link: http://localhost:5173/driver/accept/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoiZGVsaXZlcnlfb2ZmZXIiLCJvcmRlcklkIjoiTUctNjQ0OTEiLCJwYXJ0bmVySWQiOiJkcnYtc291dmlrIiwiaWF0IjoxNzk3MDcwMzM4LCJleHAiOjE3OTcwNzIxMzh9.ViCHALILhojMhSv1P-Wiaqw_cdfcrFv8BPrtVapI6_k",
+          "mode": "demo",
+          "providerStatus": "demo_ready",
+          "offerStatus": "expired"
+        },
+        {
+          "partnerId": "drv-kaju",
+          "partnerName": "Kaju",
+          "displayPhone": "+91 70019 48107",
+          "vehicleNumber": "WB-34-KJ-1003",
+          "rating": 4.9,
+          "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+          "acceptUrl": "http://localhost:5173/driver/accept/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoiZGVsaXZlcnlfb2ZmZXIiLCJvcmRlcklkIjoiTUctNjQ0OTEiLCJwYXJ0bmVySWQiOiJkcnYta2FqdSIsImlhdCI6MTc5NzA3MDMzOCwiZXhwIjoxNzk3MDcyMTM4fQ.UbM9-HsNOnLl9y9yBZa3qEw4DO4WGUrrsm44r1hxQM0",
+          "smsText": "MealGenie New Order #MG-64491 from Spice Lab (₹962). First to accept wins! Open link: http://localhost:5173/driver/accept/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoiZGVsaXZlcnlfb2ZmZXIiLCJvcmRlcklkIjoiTUctNjQ0OTEiLCJwYXJ0bmVySWQiOiJkcnYta2FqdSIsImlhdCI6MTc5NzA3MDMzOCwiZXhwIjoxNzk3MDcyMTM4fQ.UbM9-HsNOnLl9y9yBZa3qEw4DO4WGUrrsm44r1hxQM0",
+          "mode": "demo",
+          "providerStatus": "demo_ready",
+          "offerStatus": "expired"
+        },
+        {
+          "partnerId": "drv-laxmi",
+          "partnerName": "Laxmi",
+          "displayPhone": "+91 77192 59908",
+          "vehicleNumber": "WB-34-LX-1004",
+          "rating": 4.9,
+          "photo": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80",
+          "acceptUrl": "http://localhost:5173/driver/accept/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoiZGVsaXZlcnlfb2ZmZXIiLCJvcmRlcklkIjoiTUctNjQ0OTEiLCJwYXJ0bmVySWQiOiJkcnYtbGF4bWkiLCJpYXQiOjE3OTcwNzAzMzgsImV4cCI6MTc5NzA3MjEzOH0.y_0tj-skERywvgcHL2lGlJo3u81ntOvhKVucRH0zk0c",
+          "smsText": "MealGenie New Order #MG-64491 from Spice Lab (₹962). First to accept wins! Open link: http://localhost:5173/driver/accept/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoiZGVsaXZlcnlfb2ZmZXIiLCJvcmRlcklkIjoiTUctNjQ0OTEiLCJwYXJ0bmVySWQiOiJkcnYtbGF4bWkiLCJpYXQiOjE3OTcwNzAzMzgsImV4cCI6MTc5NzA3MjEzOH0.y_0tj-skERywvgcHL2lGlJo3u81ntOvhKVucRH0zk0c",
+          "mode": "demo",
+          "providerStatus": "demo_ready",
+          "offerStatus": "expired"
+        },
+        {
+          "partnerId": "drv-sekhar",
+          "partnerName": "Sekhar Bag",
+          "displayPhone": "+91 74077 36228",
+          "vehicleNumber": "WB-34-SK-1005",
+          "rating": 4.9,
+          "photo": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80",
+          "acceptUrl": "http://localhost:5173/driver/accept/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoiZGVsaXZlcnlfb2ZmZXIiLCJvcmRlcklkIjoiTUctNjQ0OTEiLCJwYXJ0bmVySWQiOiJkcnYtc2VraGFyIiwiaWF0IjoxNzk3MDcwMzM4LCJleHAiOjE3OTcwNzIxMzh9.b8xZUPGxxW719OUBI4yOePmgAfxaLeIpIQFwIPb7CAs",
+          "smsText": "MealGenie New Order #MG-64491 from Spice Lab (₹962). First to accept wins! Open link: http://localhost:5173/driver/accept/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoiZGVsaXZlcnlfb2ZmZXIiLCJvcmRlcklkIjoiTUctNjQ0OTEiLCJwYXJ0bmVySWQiOiJkcnYtc2VraGFyIiwiaWF0IjoxNzk3MDcwMzM4LCJleHAiOjE3OTcwNzIxMzh9.b8xZUPGxxW719OUBI4yOePmgAfxaLeIpIQFwIPb7CAs",
+          "mode": "demo",
+          "providerStatus": "demo_ready",
+          "offerStatus": "expired"
+        }
+      ],
+      "acceptedAt": "2026-12-12T10:12:49.265Z"
+    },
+    {
+      "id": "MG-30094",
+      "userId": "usr-1787513660412-16",
+      "placedAt": "2026-12-12T10:01:57.745Z",
+      "kitchenName": "Spice Lab",
+      "kitchenId": "k-spice-lab",
+      "items": [
+        {
+          "food": {
+            "id": "f-ni-butter-chicken",
+            "name": "Butter Chicken",
+            "description": "Tender chicken simmered in a velvety tomato-butter-cream sauce with kasuri methi. The iconic Mughlai classic, mildly spiced and rich.",
+            "price": 349,
+            "rating": 4.9,
+            "reviewsCount": 5820,
+            "category": "Main Course",
+            "cuisine": "North Indian",
+            "calories": 520,
+            "protein": "38g",
+            "prepTime": "20 min",
+            "deliveryTime": "25 min",
+            "spiceLevel": 1,
+            "isVeg": false,
+            "isBestseller": true,
+            "aiMatchScore": 99,
+            "tags": [
+              "Chef Signature",
+              "Creamy",
+              "Murgh Makhani"
+            ],
+            "image": "https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=800&q=80",
+            "kitchenId": "k-spice-lab",
+            "ingredients": [
+              "Chicken",
+              "Tomato Puree",
+              "Butter",
+              "Fresh Cream",
+              "Kasuri Methi",
+              "Cashew Paste",
+              "Garam Masala"
+            ]
+          },
+          "quantity": 4,
+          "addedAt": 1797069696322
+        }
+      ],
+      "subtotal": 1396,
+      "deliveryFee": 0,
+      "taxes": 70,
+      "tipAmount": 20,
+      "discountAmount": 0,
+      "totalAmount": 1486,
+      "appliedCoupon": null,
+      "paymentMethod": "COD",
+      "deliveryAddress": "Flat 101, Green View Heights, Indiranagar, Bengaluru, 560038",
+      "status": "Delivered",
+      "stage": 7,
+      "etaMinutes": 0,
+      "driver": {
+        "name": "Sujay Bhunia",
+        "phone": "+917384424220",
+        "displayPhone": "+91 73844 24220",
+        "rating": 5,
+        "vehicleNumber": "WB-34-BZ-5521",
+        "photo": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80"
+      }
+    },
+    {
+      "id": "MG-19334",
+      "userId": "usr-1787513660412-16",
+      "placedAt": "2026-12-12T08:18:06.963Z",
+      "kitchenName": "Street Fusion",
+      "kitchenId": "k-street-fusion",
+      "items": [
+        {
+          "food": {
+            "id": "f-sf-jhalmuri",
+            "name": "Jhalmuri",
+            "description": "Spicy puffed rice tossed with mustard oil, green chili, raw onion, coriander and a squeeze of lime. Kolkata street snack.",
+            "price": 49,
+            "rating": 4.7,
+            "reviewsCount": 4200,
+            "category": "Snacks",
+            "cuisine": "Street Food",
+            "calories": 180,
+            "protein": "4g",
+            "prepTime": "3 min",
+            "deliveryTime": "10 min",
+            "spiceLevel": 2,
+            "isVeg": true,
+            "isBestseller": false,
+            "aiMatchScore": 91,
+            "tags": [
+              "Puffed Rice",
+              "Mustard Oil",
+              "Kolkata Streets"
+            ],
+            "image": "https://images.unsplash.com/photo-1574484284002-952d92456975?auto=format&fit=crop&w=800&q=80",
+            "kitchenId": "k-street-fusion",
+            "ingredients": [
+              "Puffed Rice",
+              "Mustard Oil",
+              "Green Chili",
+              "Raw Onion",
+              "Coriander",
+              "Lime",
+              "Peanuts"
+            ]
+          },
+          "quantity": 10,
+          "addedAt": 1795357515196
+        }
+      ],
+      "subtotal": 490,
+      "deliveryFee": 35,
+      "taxes": 25,
+      "tipAmount": 20,
+      "discountAmount": 0,
+      "totalAmount": 570,
+      "appliedCoupon": null,
+      "paymentMethod": "COD",
+      "deliveryAddress": "Flat 101, Green View Heights, Indiranagar, Bengaluru, 560038",
+      "status": "Delivered",
+      "stage": 7,
+      "etaMinutes": 0,
+      "driver": {
+        "name": "Sujay Bhunia",
+        "phone": "+917384424220",
+        "displayPhone": "+91 73844 24220",
+        "rating": 5,
+        "vehicleNumber": "WB-34-BZ-5521",
+        "photo": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80"
+      }
+    },
+    {
+      "id": "MG-87353",
+      "userId": "usr-1787513660412-16",
+      "placedAt": "2026-11-13T21:20:21.761Z",
+      "kitchenName": "Spice Lab",
+      "kitchenId": "k-spice-lab",
+      "items": [
+        {
+          "food": {
+            "id": "f-butter-chicken",
+            "name": "Butter Chicken (Murgh Makhani)",
+            "description": "Tender tandoor-roasted chicken simmered in a velvety, buttery tomato gravy infused with fenugreek and aromatic spices.",
+            "price": 349,
+            "rating": 4.9,
+            "reviewsCount": 1840,
+            "category": "Main Course",
+            "cuisine": "North Indian",
+            "calories": 480,
+            "protein": "34g",
+            "prepTime": "20 min",
+            "deliveryTime": "25 min",
+            "spiceLevel": 1,
+            "isVeg": false,
+            "isBestseller": true,
+            "aiMatchScore": 96,
+            "tags": [
+              "Creamy",
+              "Popular",
+              "Chef Special",
+              "High Protein",
+              "Tandoor"
+            ],
+            "image": "https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=800&q=80",
+            "kitchenId": "k-spice-lab",
+            "ingredients": [
+              "Tandoori Chicken",
+              "Butter",
+              "Fresh Cream",
+              "Roma Tomatoes",
+              "Kasuri Methi",
+              "Cardamom"
+            ]
+          },
+          "quantity": 1,
+          "addedAt": 1787515699146
+        },
+        {
+          "food": {
+            "id": "f-mutton-biryani",
+            "name": "Awadhi Mutton Dum Biryani",
+            "description": "Succulent baby mutton cuts slow-cooked with whole spices, rose water, kewra, and fragrant saffron basmati rice.",
+            "price": 449,
+            "rating": 4.8,
+            "reviewsCount": 1420,
+            "category": "Biryani",
+            "cuisine": "North Indian",
+            "calories": 620,
+            "protein": "42g",
+            "prepTime": "30 min",
+            "deliveryTime": "35 min",
+            "spiceLevel": 2,
+            "isVeg": false,
+            "isBestseller": true,
+            "aiMatchScore": 94,
+            "tags": [
+              "Royal Recipe",
+              "Slow Cooked",
+              "High Protein"
+            ],
+            "image": "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=800&q=80",
+            "kitchenId": "k-biryani-lab",
+            "ingredients": [
+              "Tender Mutton",
+              "Basmati Rice",
+              "Saffron",
+              "Mace",
+              "Star Anise",
+              "Desi Ghee"
+            ]
+          },
+          "quantity": 7,
+          "addedAt": 1787516023420
+        },
+        {
+          "food": {
+            "id": "f-butter-chicken-murgh-makhani",
+            "name": "Butter Chicken (Murgh Makhani)",
+            "description": "Delicious chef-crafted Butter Chicken (Murgh Makhani) prepared fresh with authentic ingredients, aromatic spices, and verified hygiene.",
+            "price": 349,
+            "rating": 4.6,
+            "reviewsCount": 750,
+            "category": "Main Course",
+            "cuisine": "North Indian",
+            "calories": 480,
+            "protein": "34g",
+            "prepTime": "15 min",
+            "deliveryTime": "20 min",
+            "spiceLevel": 1,
+            "isVeg": false,
+            "isBestseller": true,
+            "aiMatchScore": 88,
+            "tags": [
+              "Chef Special",
+              "North Indian",
+              "High Protein",
+              "Fresh"
+            ],
+            "image": "https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=800&q=80",
+            "kitchenId": "k-spice-lab",
+            "ingredients": [
+              "Fresh Ingredients",
+              "Chef Special Spices",
+              "Herbs",
+              "Olive Oil / Desi Ghee"
+            ]
+          },
+          "quantity": 1,
+          "addedAt": 1787518904958
+        },
+        {
+          "food": {
+            "id": "f-paneer-butter-masala",
+            "name": "Paneer Butter Masala",
+            "description": "Delicious chef-crafted Paneer Butter Masala prepared fresh with authentic ingredients, aromatic spices, and verified hygiene.",
+            "price": 299,
+            "rating": 4.7,
+            "reviewsCount": 833,
+            "category": "Main Course",
+            "cuisine": "North Indian",
+            "calories": 410,
+            "protein": "24g",
+            "prepTime": "15 min",
+            "deliveryTime": "20 min",
+            "spiceLevel": 1,
+            "isVeg": true,
+            "isBestseller": false,
+            "aiMatchScore": 89,
+            "tags": [
+              "Chef Special",
+              "North Indian",
+              "Pure Veg",
+              "Fresh"
+            ],
+            "image": "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=800&q=80",
+            "kitchenId": "k-spice-lab",
+            "ingredients": [
+              "Fresh Ingredients",
+              "Chef Special Spices",
+              "Herbs",
+              "Olive Oil / Desi Ghee"
+            ]
+          },
+          "quantity": 1,
+          "addedAt": 1787519752835
+        },
+        {
+          "food": {
+            "id": "f-ni-palak-paneer",
+            "name": "Palak Paneer",
+            "description": "Creamy blanched spinach purée with golden-fried paneer cubes, tempered with garlic, cumin, and cream. Healthy and vibrant.",
+            "price": 279,
+            "rating": 4.7,
+            "reviewsCount": 2100,
+            "category": "Main Course",
+            "cuisine": "North Indian",
+            "calories": 380,
+            "protein": "26g",
+            "prepTime": "18 min",
+            "deliveryTime": "25 min",
+            "spiceLevel": 1,
+            "isVeg": true,
+            "isBestseller": false,
+            "aiMatchScore": 93,
+            "tags": [
+              "Iron Rich",
+              "Spinach Based",
+              "Healthy"
+            ],
+            "image": "https://images.unsplash.com/photo-1574894709920-11b28e7367e3?auto=format&fit=crop&w=800&q=80",
+            "kitchenId": "k-spice-lab",
+            "ingredients": [
+              "Fresh Spinach",
+              "Paneer",
+              "Garlic",
+              "Ginger",
+              "Cumin",
+              "Cream",
+              "Green Chili"
+            ]
+          },
+          "quantity": 1,
+          "addedAt": 1794604742526
+        }
+      ],
+      "subtotal": 4419,
+      "deliveryFee": 0,
+      "taxes": 221,
+      "tipAmount": 0,
+      "discountAmount": 120,
+      "totalAmount": 4520,
+      "appliedCoupon": "SPICY20",
+      "paymentMethod": "COD",
+      "deliveryAddress": "Brainware University",
+      "status": "Delivered",
+      "stage": 7,
+      "etaMinutes": 0,
+      "driver": {
+        "name": "Sujay Bhunia",
+        "phone": "+917384424220",
+        "displayPhone": "+91 73844 24220",
+        "rating": 5,
+        "vehicleNumber": "WB-34-BZ-5521",
+        "photo": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80"
+      }
+    },
+    {
+      "id": "MG-49136",
+      "userId": "usr-1787513660412-16",
+      "placedAt": "2026-08-23T19:48:40.311Z",
+      "kitchenName": "Spice Lab",
+      "kitchenId": "k-spice-lab",
+      "items": [
+        {
+          "food": {
+            "id": "f-butter-chicken",
+            "name": "Butter Chicken (Murgh Makhani)",
+            "description": "Tender tandoor-roasted chicken simmered in a velvety, buttery tomato gravy infused with fenugreek and aromatic spices.",
+            "price": 349,
+            "rating": 4.9,
+            "reviewsCount": 1840,
+            "category": "Main Course",
+            "cuisine": "North Indian",
+            "calories": 480,
+            "protein": "34g",
+            "prepTime": "20 min",
+            "deliveryTime": "25 min",
+            "spiceLevel": 1,
+            "isVeg": false,
+            "isBestseller": true,
+            "aiMatchScore": 96,
+            "tags": [
+              "Creamy",
+              "Popular",
+              "Chef Special",
+              "High Protein",
+              "Tandoor"
+            ],
+            "image": "https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=800&q=80",
+            "kitchenId": "k-spice-lab",
+            "ingredients": [
+              "Tandoori Chicken",
+              "Butter",
+              "Fresh Cream",
+              "Roma Tomatoes",
+              "Kasuri Methi",
+              "Cardamom"
+            ]
+          },
+          "quantity": 2,
+          "addedAt": 1787514492868
+        }
+      ],
+      "subtotal": 698,
+      "deliveryFee": 0,
+      "taxes": 35,
+      "tipAmount": 20,
+      "discountAmount": 0,
+      "totalAmount": 753,
+      "appliedCoupon": null,
+      "paymentMethod": "NETBANKING",
+      "deliveryAddress": "Flat 101, Green View Heights, Indiranagar, Bengaluru, 560038",
+      "status": "Delivered",
+      "stage": 7,
+      "etaMinutes": 0,
+      "driver": {
+        "name": "Vikram Das",
+        "phone": "+91 97120 44589",
+        "rating": 4.8,
+        "vehicleNumber": "KA-01-AB-1299",
+        "photo": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=200&q=80"
+      }
+    },
+    {
+      "id": "MG-85581",
+      "userId": "usr-1787513660412-16",
+      "placedAt": "2026-08-23T19:38:03.383Z",
+      "kitchenName": "Street Fusion",
+      "kitchenId": "k-street-fusion",
+      "items": [
+        {
+          "food": {
+            "id": "f-pani-puri",
+            "name": "Kolkata Puchka Box (10 Pcs Hygiene Sealed)",
+            "description": "Crispy puris packed with spiced black gram-potato filling, tangy tamarind water, and chilled mint-coriander spiced water.",
+            "price": 99,
+            "rating": 4.9,
+            "reviewsCount": 3100,
+            "category": "Street Food",
+            "cuisine": "Street Food",
+            "calories": 180,
+            "protein": "4g",
+            "prepTime": "5 min",
+            "deliveryTime": "15 min",
+            "spiceLevel": 3,
+            "isVeg": true,
+            "isBestseller": true,
+            "aiMatchScore": 97,
+            "tags": [
+              "Under ₹100",
+              "Purified Water",
+              "Kolkata Puchka",
+              "Tangy"
+            ],
+            "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80",
+            "kitchenId": "k-street-fusion",
+            "ingredients": [
+              "Crispy Puris",
+              "Spiced Potato Mash",
+              "Gondhoraj Lemon",
+              "Puchka Teertha Water"
+            ]
+          },
+          "quantity": 1,
+          "addedAt": 1787513858650
+        }
+      ],
+      "subtotal": 99,
+      "deliveryFee": 35,
+      "taxes": 5,
+      "tipAmount": 20,
+      "discountAmount": 0,
+      "totalAmount": 159,
+      "appliedCoupon": null,
+      "paymentMethod": "COD",
+      "deliveryAddress": "Flat 101, Green View Heights, Indiranagar, Bengaluru, 560038",
+      "status": "Delivered",
+      "stage": 7,
+      "etaMinutes": 0,
+      "driver": {
+        "name": "Sameer Khan",
+        "phone": "+91 99801 77312",
+        "rating": 5,
+        "vehicleNumber": "KA-03-MK-8812",
+        "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
+      }
+    },
+    {
+      "id": "MG-56230",
+      "userId": "usr-1787512928821-65",
+      "placedAt": "2026-08-23T19:22:08.862Z",
+      "kitchenName": "The Biryani Lab",
+      "kitchenId": "k-biryani-lab",
+      "items": [
+        {
+          "food": {
+            "id": "f-chicken-biryani",
+            "name": "Dum Pukht Biryani",
+            "price": 349
+          },
+          "quantity": 2
+        }
+      ],
+      "subtotal": 698,
+      "deliveryFee": 0,
+      "taxes": 35,
+      "tipAmount": 20,
+      "discountAmount": 50,
+      "totalAmount": 703,
+      "appliedCoupon": null,
+      "paymentMethod": "UPI (riya@okaxis)",
+      "deliveryAddress": "Flat 101, Green View Heights, Bengaluru",
+      "status": "Order Placed",
+      "stage": 1,
+      "etaMinutes": 24,
+      "driver": {
+        "name": "Sameer Khan",
+        "phone": "+91 99801 77312",
+        "rating": 5,
+        "vehicleNumber": "KA-03-MK-8812",
+        "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
+      },
+      "ratingGiven": 5,
+      "feedback": "Spectacular aroma and taste!"
+    },
+    {
+      "id": "MG-84920",
+      "userId": "usr-default-alex",
+      "placedAt": "2026-08-22T19:18:42.431Z",
+      "kitchenName": "The Biryani Lab",
+      "kitchenId": "k-biryani-lab",
+      "items": [
+        {
+          "food": {
+            "id": "f-chicken-biryani",
+            "name": "Dum Pukht Chicken Biryani",
+            "price": 349,
+            "rating": 4.9,
+            "cuisine": "Mughlai",
+            "image": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80"
+          },
+          "quantity": 2
+        },
+        {
+          "food": {
+            "id": "f-mango-lassi",
+            "name": "Alphonso Mango Lassi",
+            "price": 79,
+            "rating": 4.8,
+            "cuisine": "Beverages",
+            "image": "https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=600&q=80"
+          },
+          "quantity": 1
+        }
+      ],
+      "subtotal": 777,
+      "deliveryFee": 0,
+      "taxes": 39,
+      "tipAmount": 20,
+      "discountAmount": 59,
+      "totalAmount": 777,
+      "paymentMethod": "UPI (alex.roy@okaxis)",
+      "deliveryAddress": "Flat 402, Quantum Towers, 80 Feet Road, Koramangala 4th Block, Bengaluru, 560034",
+      "status": "Delivered",
+      "stage": 7,
+      "etaMinutes": 0,
+      "ratingGiven": 5,
+      "driver": {
+        "name": "Souvik Manna",
+        "phone": "+918617021429",
+        "displayPhone": "+91 86170 21429",
+        "rating": 4.9,
+        "vehicleNumber": "WB-26-AK-1042",
+        "photo": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=200&q=80"
+      }
+    },
+    {
+      "id": "MG-78321",
+      "userId": "usr-default-alex",
+      "placedAt": "2026-08-20T19:18:42.431Z",
+      "kitchenName": "Bengal Bowl",
+      "kitchenId": "k-bengal-bowl",
+      "items": [
+        {
+          "food": {
+            "id": "f-bengali-thali",
+            "name": "Grand Royal Bengali Thali",
+            "price": 499,
+            "rating": 4.9,
+            "cuisine": "Bengali",
+            "image": "https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=600&q=80"
+          },
+          "quantity": 1
+        },
+        {
+          "food": {
+            "id": "f-mishti-doi",
+            "name": "Earthen Pot Mishti Doi",
+            "price": 99,
+            "rating": 4.9,
+            "cuisine": "Desserts",
+            "image": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80"
+          },
+          "quantity": 2
+        }
+      ],
+      "subtotal": 697,
+      "deliveryFee": 0,
+      "taxes": 35,
+      "tipAmount": 0,
+      "discountAmount": 35,
+      "totalAmount": 697,
+      "paymentMethod": "Credit Card (Ending 8842)",
+      "deliveryAddress": "Flat 402, Quantum Towers, 80 Feet Road, Koramangala 4th Block, Bengaluru, 560034",
+      "status": "Delivered",
+      "stage": 7,
+      "etaMinutes": 0,
+      "ratingGiven": 5,
+      "driver": {
+        "name": "Vikram Das",
+        "phone": "+91 97120 44589",
+        "rating": 4.8,
+        "vehicleNumber": "KA-01-AB-1299",
+        "photo": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=200&q=80"
+      }
+    }
+  ],
+  "foods": [
+    {
+      "id": "f-ni-butter-chicken",
+      "name": "Classic Butter Chicken (Murgh Makhani)",
+      "description": "Tender tandoor-roasted chicken simmered in a velvety, rich tomato, butter, and cashew cream gravy with fenugreek.",
+      "price": 349,
+      "rating": 4.9,
+      "reviewsCount": 3820,
+      "category": "Main Course",
+      "cuisine": "North Indian",
+      "calories": 520,
+      "protein": "38g",
+      "prepTime": "20 min",
+      "deliveryTime": "25 min",
+      "spiceLevel": 1,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 99,
+      "tags": [
+        "Chef Signature",
+        "Creamy",
+        "North Indian Icon"
+      ],
+      "image": "https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-tandoor-hub",
+      "ingredients": [
+        "Roasted Chicken",
+        "Fresh Cream",
+        "Tomatoes",
+        "Butter",
+        "Kasuri Methi",
+        "Cashew Paste"
+      ]
+    },
+    {
+      "id": "f-ni-dal-makhani",
+      "name": "Royal Dal Makhani (Slow-Cooked 24hrs)",
+      "description": "Black whole urad lentils and kidney beans slow-cooked overnight on charcoal with churned white butter and cream.",
+      "price": 249,
+      "rating": 4.9,
+      "reviewsCount": 4210,
+      "category": "Main Course",
+      "cuisine": "North Indian",
+      "calories": 410,
+      "protein": "22g",
+      "prepTime": "15 min",
+      "deliveryTime": "25 min",
+      "spiceLevel": 1,
+      "isVeg": true,
+      "isBestseller": true,
+      "aiMatchScore": 98,
+      "tags": [
+        "24hr Simmered",
+        "Comfort Food",
+        "Legendary"
+      ],
+      "image": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-tandoor-hub",
+      "ingredients": [
+        "Black Urad Dal",
+        "Kidney Beans",
+        "Makhan Butter",
+        "Fresh Cream",
+        "Garlic",
+        "Tomatoes"
+      ]
+    },
+    {
+      "id": "f-ni-paneer-tikka-masala",
+      "name": "Charcoal Paneer Tikka Masala",
+      "description": "Smoky tandoor-grilled cottage cheese cubes tossed in a spiced onion-tomato masala with bell peppers.",
+      "price": 299,
+      "rating": 4.8,
+      "reviewsCount": 2190,
+      "category": "Main Course",
+      "cuisine": "North Indian",
+      "calories": 460,
+      "protein": "26g",
+      "prepTime": "20 min",
+      "deliveryTime": "25 min",
+      "spiceLevel": 2,
+      "isVeg": true,
+      "isBestseller": true,
+      "aiMatchScore": 97,
+      "tags": [
+        "Tandoor Grilled",
+        "Smoky",
+        "High Protein"
+      ],
+      "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-tandoor-hub",
+      "ingredients": [
+        "Fresh Malai Paneer",
+        "Bell Peppers",
+        "Onions",
+        "Yogurt",
+        "Kashmiri Mirch",
+        "Garam Masala"
+      ]
+    },
+    {
+      "id": "f-ni-rogan-josh",
+      "name": "Kashmiri Mutton Rogan Josh",
+      "description": "Tender lamb shanks braised in aromatic gravy flavored with Kashmiri chilies, mace, fennel seeds, and ginger.",
+      "price": 469,
+      "rating": 4.9,
+      "reviewsCount": 1840,
+      "category": "Main Course",
+      "cuisine": "North Indian",
+      "calories": 590,
+      "protein": "44g",
+      "prepTime": "25 min",
+      "deliveryTime": "30 min",
+      "spiceLevel": 2,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 98,
+      "tags": [
+        "Royal Kashmiri",
+        "Slow Cooked",
+        "Rich Lamb"
+      ],
+      "image": "https://images.unsplash.com/photo-1545247181-516773cae754?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-tandoor-hub",
+      "ingredients": [
+        "Tender Lamb Shank",
+        "Kashmiri Chilies",
+        "Fennel Powder",
+        "Mace",
+        "Yogurt",
+        "Desi Ghee"
+      ]
+    },
+    {
+      "id": "f-ni-chole-bhature",
+      "name": "Amritsari Pindi Chole Bhature (2 Pcs)",
+      "description": "Dark, spiced chickpeas cooked with tea leaves, anardana, and Punjabi spices, served with fluffy crispy fried bhature.",
+      "price": 199,
+      "rating": 4.9,
+      "reviewsCount": 5120,
+      "category": "Main Course",
+      "cuisine": "North Indian",
+      "calories": 680,
+      "protein": "24g",
+      "prepTime": "15 min",
+      "deliveryTime": "20 min",
+      "spiceLevel": 2,
+      "isVeg": true,
+      "isBestseller": true,
+      "aiMatchScore": 96,
+      "tags": [
+        "Punjabi Dhaba",
+        "Crispy Bhature",
+        "Street Hero"
+      ],
+      "image": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-tandoor-hub",
+      "ingredients": [
+        "Kabuli Chana",
+        "Anardana",
+        "Bhatura Flour",
+        "Desi Ghee",
+        "Pickled Green Chilies"
+      ]
+    },
+    {
+      "id": "f-ni-tandoori-chicken",
+      "name": "Flame-Kissed Whole Tandoori Chicken",
+      "description": "Whole chicken marinated in yogurt, mustard oil, red degi mirch, and roasted over 482°C live charcoal tandoor.",
+      "price": 399,
+      "rating": 4.8,
+      "reviewsCount": 3100,
+      "category": "Starters",
+      "cuisine": "North Indian",
+      "calories": 490,
+      "protein": "58g",
+      "prepTime": "25 min",
+      "deliveryTime": "30 min",
+      "spiceLevel": 3,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 98,
+      "tags": [
+        "482°C Charcoal",
+        "Keto Friendly",
+        "Protein Monster"
+      ],
+      "image": "https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-tandoor-hub",
+      "ingredients": [
+        "Whole Chicken",
+        "Hung Curd",
+        "Mustard Oil",
+        "Ginger Garlic",
+        "Kasuri Methi",
+        "Lemon"
+      ]
+    },
+    {
+      "id": "f-ni-shahi-paneer",
+      "name": "Mughlai Shahi Paneer Royal",
+      "description": "Silken cubes of paneer simmered in a white almond and cashew gravy infused with cardamom and saffron essence.",
+      "price": 319,
+      "rating": 4.7,
+      "reviewsCount": 1650,
+      "category": "Main Course",
+      "cuisine": "North Indian",
+      "calories": 480,
+      "protein": "24g",
+      "prepTime": "20 min",
+      "deliveryTime": "25 min",
+      "spiceLevel": 1,
+      "isVeg": true,
+      "isBestseller": false,
+      "aiMatchScore": 94,
+      "tags": [
+        "Mughlai",
+        "Sweet & Rich",
+        "Almond Paste"
+      ],
+      "image": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-tandoor-hub",
+      "ingredients": [
+        "Fresh Paneer",
+        "Almonds",
+        "Cashews",
+        "Cardamom",
+        "Saffron",
+        "Fresh Cream"
+      ]
+    },
+    {
+      "id": "f-ni-kadai-chicken",
+      "name": "Spicy Peshawari Kadai Chicken",
+      "description": "Wok-tossed chicken chunks with crushed coriander seeds, whole dried red chilies, crunchy capsicum, and juicy tomatoes.",
+      "price": 339,
+      "rating": 4.8,
+      "reviewsCount": 2200,
+      "category": "Main Course",
+      "cuisine": "North Indian",
+      "calories": 510,
+      "protein": "36g",
+      "prepTime": "20 min",
+      "deliveryTime": "25 min",
+      "spiceLevel": 3,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 96,
+      "tags": [
+        "Wok Fried",
+        "Spicy",
+        "Kadai Masala"
+      ],
+      "image": "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-tandoor-hub",
+      "ingredients": [
+        "Chicken Chunks",
+        "Coarse Kadai Spices",
+        "Green Capsicum",
+        "Tomatoes",
+        "Ginger Juliennes"
+      ]
+    },
+    {
+      "id": "f-ni-malai-kofta",
+      "name": "Kashmiri Malai Kofta in Silk Gravy",
+      "description": "Crispy fried dumplings stuffed with paneer, mawa, and dry fruits, served in a velvety golden onion-tomato makhani gravy.",
+      "price": 289,
+      "rating": 4.7,
+      "reviewsCount": 1430,
+      "category": "Main Course",
+      "cuisine": "North Indian",
+      "calories": 540,
+      "protein": "18g",
+      "prepTime": "20 min",
+      "deliveryTime": "25 min",
+      "spiceLevel": 1,
+      "isVeg": true,
+      "isBestseller": false,
+      "aiMatchScore": 92,
+      "tags": [
+        "Vegetarian Treat",
+        "Mawa Dry Fruits",
+        "Silk Gravy"
+      ],
+      "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-tandoor-hub",
+      "ingredients": [
+        "Paneer Kofta",
+        "Mawa",
+        "Cashew Gravy",
+        "Golden Raisins",
+        "Cardamom",
+        "Butter"
+      ]
+    },
+    {
+      "id": "f-ni-garlic-naan-combo",
+      "name": "Butter Garlic Naan (Pack of 3)",
+      "description": "Oven-baked leavened bread brushed generously with minced garlic, fresh coriander, and melted golden desi butter.",
+      "price": 139,
+      "rating": 4.9,
+      "reviewsCount": 4890,
+      "category": "Sides",
+      "cuisine": "North Indian",
+      "calories": 320,
+      "protein": "10g",
+      "prepTime": "10 min",
+      "deliveryTime": "20 min",
+      "spiceLevel": 0,
+      "isVeg": true,
+      "isBestseller": true,
+      "aiMatchScore": 99,
+      "tags": [
+        "Tandoor Fresh",
+        "Buttery Garlic",
+        "Top Rated"
+      ],
+      "image": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-tandoor-hub",
+      "ingredients": [
+        "Wheat Flour",
+        "Fresh Garlic",
+        "Desi Butter",
+        "Coriander Leaves",
+        "Nigella Seeds"
+      ]
+    },
+    {
+      "id": "f-hyd-kacchi-gosht-biryani",
+      "name": "Hyderabadi Kachhi Dum Biryani",
+      "description": "Raw tender lamb marinated in spiced yogurt and pot-cooked on charcoal with long grain fragrant basmati and saffron milk.",
+      "price": 449,
+      "rating": 4.9,
+      "reviewsCount": 4650,
+      "category": "Biryani",
+      "cuisine": "Hyderabadi",
+      "calories": 630,
+      "protein": "45g",
+      "prepTime": "30 min",
+      "deliveryTime": "35 min",
+      "spiceLevel": 3,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 100,
+      "tags": [
+        "Kachhi Dum",
+        "Royal Nizam",
+        "Charcoal Pot"
+      ],
+      "image": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-biryani-lab",
+      "ingredients": [
+        "Lamb Mutton",
+        "Zaffran Saffron",
+        "Aged Basmati",
+        "Fried Onions (Birista)",
+        "Mint",
+        "Shahi Zeera"
+      ]
+    },
+    {
+      "id": "f-hyd-chicken-dum-biryani",
+      "name": "Nizami Hyderabadi Chicken Biryani",
+      "description": "Juicy chicken cuts marinated in spices and layering of saffron ghee rice with boiled egg and spicy salan.",
+      "price": 349,
+      "rating": 4.9,
+      "reviewsCount": 5890,
+      "category": "Biryani",
+      "cuisine": "Hyderabadi",
+      "calories": 560,
+      "protein": "38g",
+      "prepTime": "25 min",
+      "deliveryTime": "30 min",
+      "spiceLevel": 3,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 99,
+      "tags": [
+        "All-Time Favorite",
+        "Mirchi Salan Included",
+        "Egg Topped"
+      ],
+      "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-biryani-lab",
+      "ingredients": [
+        "Chicken Drumsticks",
+        "Aged Basmati Rice",
+        "Boiled Egg",
+        "Desi Ghee",
+        "Hyderabadi Potli Masala"
+      ]
+    },
+    {
+      "id": "f-hyd-haleem",
+      "name": "Shahi Hyderabadi Mutton Haleem",
+      "description": "Traditional slow-pounded stew of broken wheat, lentils, shredded mutton, pure ghee, and roasted cashews.",
+      "price": 389,
+      "rating": 4.9,
+      "reviewsCount": 2950,
+      "category": "Main Course",
+      "cuisine": "Hyderabadi",
+      "calories": 610,
+      "protein": "48g",
+      "prepTime": "15 min",
+      "deliveryTime": "25 min",
+      "spiceLevel": 2,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 98,
+      "tags": [
+        "Slow Pounded 12hrs",
+        "Pure Ghee",
+        "High Protein"
+      ],
+      "image": "https://images.unsplash.com/photo-1541832676-9b763b0239ab?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-biryani-lab",
+      "ingredients": [
+        "Shredded Mutton",
+        "Broken Wheat (Daliya)",
+        "Ghee",
+        "Cashews",
+        "Fried Onions",
+        "Lemon"
+      ]
+    },
+    {
+      "id": "f-hyd-chicken-65",
+      "name": "Original Hyderabadi Chicken 65",
+      "description": "Crispy fried spicy chicken chunks tempered with fiery green chilies, curry leaves, and rich garlic yogurt sauce.",
+      "price": 269,
+      "rating": 4.8,
+      "reviewsCount": 3410,
+      "category": "Starters",
+      "cuisine": "Hyderabadi",
+      "calories": 420,
+      "protein": "34g",
+      "prepTime": "15 min",
+      "deliveryTime": "20 min",
+      "spiceLevel": 3,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 97,
+      "tags": [
+        "Crispy & Tangy",
+        "Curry Leaf Tempering",
+        "Legendary Starter"
+      ],
+      "image": "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-biryani-lab",
+      "ingredients": [
+        "Boneless Chicken",
+        "Curry Leaves",
+        "Green Chilies",
+        "Red Chili Paste",
+        "Yogurt",
+        "Garlic"
+      ]
+    },
+    {
+      "id": "f-hyd-mirchi-salan",
+      "name": "Authentic Hyderabadi Mirchi Ka Salan",
+      "description": "Bhavnagri green peppers cooked in a thick gravy of roasted peanuts, sesame seeds, tamarind, and coconut.",
+      "price": 189,
+      "rating": 4.7,
+      "reviewsCount": 1820,
+      "category": "Sides",
+      "cuisine": "Hyderabadi",
+      "calories": 310,
+      "protein": "10g",
+      "prepTime": "15 min",
+      "deliveryTime": "25 min",
+      "spiceLevel": 2,
+      "isVeg": true,
+      "isBestseller": false,
+      "aiMatchScore": 95,
+      "tags": [
+        "Biryani Companion",
+        "Peanut Sesame Gravy",
+        "Tangy"
+      ],
+      "image": "https://images.unsplash.com/photo-1574653853027-5382a3d23a15?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-biryani-lab",
+      "ingredients": [
+        "Mild Large Green Chilies",
+        "Roasted Peanuts",
+        "Sesame Seeds",
+        "Tamarind Pulp",
+        "Coconut"
+      ]
+    },
+    {
+      "id": "f-hyd-bagara-baingan",
+      "name": "Nizami Bagara Baingan",
+      "description": "Baby eggplants slow-simmered in a rich, nutty gravy of coconut, sesame, peanuts, and tempered mustard seeds.",
+      "price": 229,
+      "rating": 4.7,
+      "reviewsCount": 1200,
+      "category": "Main Course",
+      "cuisine": "Hyderabadi",
+      "calories": 340,
+      "protein": "8g",
+      "prepTime": "20 min",
+      "deliveryTime": "25 min",
+      "spiceLevel": 2,
+      "isVeg": true,
+      "isBestseller": false,
+      "aiMatchScore": 93,
+      "tags": [
+        "Vegetarian Royalty",
+        "Nutty Gravy",
+        "Tamarind Tang"
+      ],
+      "image": "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-biryani-lab",
+      "ingredients": [
+        "Baby Eggplants",
+        "Roasted Sesame",
+        "Peanuts",
+        "Curry Leaves",
+        "Mustard Seeds",
+        "Tamarind"
+      ]
+    },
+    {
+      "id": "f-hyd-double-ka-meetha",
+      "name": "Shahi Double Ka Meetha (Bread Pudding)",
+      "description": "Crispy fried bread slices soaked in saffron rabdi, cardamom milk, and garnished with roasted pistachios and silver vark.",
+      "price": 169,
+      "rating": 4.9,
+      "reviewsCount": 2310,
+      "category": "Desserts",
+      "cuisine": "Hyderabadi",
+      "calories": 390,
+      "protein": "8g",
+      "prepTime": "10 min",
+      "deliveryTime": "20 min",
+      "spiceLevel": 0,
+      "isVeg": true,
+      "isBestseller": true,
+      "aiMatchScore": 96,
+      "tags": [
+        "Royal Dessert",
+        "Saffron Rabdi",
+        "Pistachio Almond"
+      ],
+      "image": "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-biryani-lab",
+      "ingredients": [
+        "Fried Milk Bread",
+        "Condensed Milk Rabdi",
+        "Saffron",
+        "Cardamom",
+        "Pistachios",
+        "Almonds"
+      ]
+    },
+    {
+      "id": "f-hyd-dum-ka-murgh",
+      "name": "Slow-Cooked Dum Ka Murgh",
+      "description": "Whole chicken pieces cooked in a sealed pot with brown onion paste, poppy seeds, cashew cream, and kewra water.",
+      "price": 369,
+      "rating": 4.8,
+      "reviewsCount": 1540,
+      "category": "Main Course",
+      "cuisine": "Hyderabadi",
+      "calories": 510,
+      "protein": "39g",
+      "prepTime": "25 min",
+      "deliveryTime": "30 min",
+      "spiceLevel": 2,
+      "isVeg": false,
+      "isBestseller": false,
+      "aiMatchScore": 94,
+      "tags": [
+        "Dum Cooked",
+        "Kewra Infused",
+        "Silky Gravy"
+      ],
+      "image": "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-biryani-lab",
+      "ingredients": [
+        "Chicken",
+        "Poppy Seed Paste",
+        "Fried Onion Paste",
+        "Cashews",
+        "Kewra Water",
+        "Ghee"
+      ]
+    },
+    {
+      "id": "f-bg-kosha-mangsho",
+      "name": "Golbari Style Kosha Mangsho",
+      "description": "Tender goat mutton slow-roasted in mustard oil, caramelized onions, dark whole spices, and thick rich bhuna masala.",
+      "price": 459,
+      "rating": 4.9,
+      "reviewsCount": 3900,
+      "category": "Main Course",
+      "cuisine": "Bengali",
+      "calories": 610,
+      "protein": "44g",
+      "prepTime": "30 min",
+      "deliveryTime": "35 min",
+      "spiceLevel": 3,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 100,
+      "tags": [
+        "Kolkata Heritage",
+        "Mustard Oil",
+        "Mutton Legend"
+      ],
+      "image": "https://images.unsplash.com/photo-1574894709920-11b28e7367e3?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-bengali-rasoi",
+      "ingredients": [
+        "Goat Mutton",
+        "Mustard Oil",
+        "Garam Masala",
+        "Caramelized Onions",
+        "Green Cardamom",
+        "Ginger"
+      ]
+    },
+    {
+      "id": "f-bg-shorshe-ilish",
+      "name": "Padma Shorshe Ilish (Hilsa in Mustard)",
+      "description": "Prime Hilsa fish steak cooked in freshly stone-ground yellow and black mustard paste with green chilies and mustard oil.",
+      "price": 529,
+      "rating": 4.9,
+      "reviewsCount": 2800,
+      "category": "Main Course",
+      "cuisine": "Bengali",
+      "calories": 490,
+      "protein": "36g",
+      "prepTime": "25 min",
+      "deliveryTime": "30 min",
+      "spiceLevel": 3,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 99,
+      "tags": [
+        "King of Fishes",
+        "Stone Ground Mustard",
+        "Pure Kachi Ghani"
+      ],
+      "image": "https://images.unsplash.com/photo-1519984388953-d2406bc725e1?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-bengali-rasoi",
+      "ingredients": [
+        "Fresh Ilish Hilsa",
+        "Black & Yellow Mustard Seeds",
+        "Green Chilies",
+        "Turmeric",
+        "Mustard Oil"
+      ]
+    },
+    {
+      "id": "f-bg-chingri-malai-curry",
+      "name": "Golda Chingri Malai Curry (Jumbo Prawn)",
+      "description": "Jumbo fresh water river prawns cooked in silky coconut milk gravy with mild spices, bay leaves, and ghee.",
+      "price": 489,
+      "rating": 4.9,
+      "reviewsCount": 3100,
+      "category": "Main Course",
+      "cuisine": "Bengali",
+      "calories": 470,
+      "protein": "38g",
+      "prepTime": "20 min",
+      "deliveryTime": "25 min",
+      "spiceLevel": 1,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 98,
+      "tags": [
+        "Coconut Milk",
+        "Jumbo Prawns",
+        "Mild Creamy"
+      ],
+      "image": "https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-bengali-rasoi",
+      "ingredients": [
+        "Jumbo Golda Prawns",
+        "Fresh Coconut Milk",
+        "Cardamom",
+        "Bay Leaf",
+        "Ghee",
+        "Garam Masala"
+      ]
+    },
+    {
+      "id": "f-bg-luchi-alur-dum",
+      "name": "Fluffy Luchi with Hing Alur Dum (4 Pcs)",
+      "description": "Puffed golden all-flour luchis served with spicy baby potatoes cooked in asafoetida, ginger, and tomato gravy.",
+      "price": 189,
+      "rating": 4.8,
+      "reviewsCount": 2750,
+      "category": "Main Course",
+      "cuisine": "Bengali",
+      "calories": 460,
+      "protein": "12g",
+      "prepTime": "15 min",
+      "deliveryTime": "20 min",
+      "spiceLevel": 2,
+      "isVeg": true,
+      "isBestseller": true,
+      "aiMatchScore": 97,
+      "tags": [
+        "Sunday Breakfast",
+        "Hing Fragrance",
+        "Golden Puffed Luchi"
+      ],
+      "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-bengali-rasoi",
+      "ingredients": [
+        "Baby Potatoes",
+        "Maida Luchi",
+        "Hing (Asafoetida)",
+        "Ginger Paste",
+        "Cumin",
+        "Ghee"
+      ]
+    },
+    {
+      "id": "f-bg-bhetki-paturi",
+      "name": "Banana Leaf Steamed Bhetki Paturi",
+      "description": "Boneless Bhetki fish fillet marinated in mustard and coconut paste, wrapped in banana leaf and pan-steamed.",
+      "price": 389,
+      "rating": 4.9,
+      "reviewsCount": 2210,
+      "category": "Starters",
+      "cuisine": "Bengali",
+      "calories": 320,
+      "protein": "32g",
+      "prepTime": "20 min",
+      "deliveryTime": "25 min",
+      "spiceLevel": 2,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 98,
+      "tags": [
+        "Steamed in Banana Leaf",
+        "Low Calorie",
+        "Pure Bhetki"
+      ],
+      "image": "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-bengali-rasoi",
+      "ingredients": [
+        "Kolkata Bhetki Fillet",
+        "Banana Leaf",
+        "Mustard Paste",
+        "Grated Coconut",
+        "Green Chilies"
+      ]
+    },
+    {
+      "id": "f-bg-kolkata-biryani",
+      "name": "Kolkata Mutton Biryani with Aloo & Egg",
+      "description": "Subtly spiced fragrant Awadhi style biryani with tender mutton, royal spiced potato, and soft boiled egg.",
+      "price": 399,
+      "rating": 4.9,
+      "reviewsCount": 6100,
+      "category": "Biryani",
+      "cuisine": "Bengali",
+      "calories": 580,
+      "protein": "40g",
+      "prepTime": "25 min",
+      "deliveryTime": "30 min",
+      "spiceLevel": 1,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 100,
+      "tags": [
+        "Soft Melty Aloo",
+        "Meetha Ittar",
+        "Kolkata Pride"
+      ],
+      "image": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-bengali-rasoi",
+      "ingredients": [
+        "Tender Mutton",
+        "Fried Kolkata Potato",
+        "Boiled Egg",
+        "Basmati Rice",
+        "Meetha Ittar",
+        "Saffron Milk"
+      ]
+    },
+    {
+      "id": "f-bg-mishti-doi",
+      "name": "Earthen Clay Pot Matka Mishti Doi",
+      "description": "Classic caramelized thick sweetened curd set in an unglazed porous clay pot for natural earthen aroma.",
+      "price": 99,
+      "rating": 4.9,
+      "reviewsCount": 5200,
+      "category": "Desserts",
+      "cuisine": "Bengali",
+      "calories": 220,
+      "protein": "7g",
+      "prepTime": "5 min",
+      "deliveryTime": "15 min",
+      "spiceLevel": 0,
+      "isVeg": true,
+      "isBestseller": true,
+      "aiMatchScore": 99,
+      "tags": [
+        "Clay Pot Set",
+        "Caramelized Curd",
+        "Sweet Perfection"
+      ],
+      "image": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-bengali-rasoi",
+      "ingredients": [
+        "Full Cream Milk",
+        "Caramelized Cane Sugar",
+        "Active Yogurt Culture",
+        "Cardamom"
+      ]
+    },
+    {
+      "id": "f-bg-cholar-dal",
+      "name": "Narkel Diye Shahi Cholar Dal",
+      "description": "Bengal gram lentils cooked with fried coconut bits, ginger, whole garam masala, and tempered with pure ghee.",
+      "price": 179,
+      "rating": 4.8,
+      "reviewsCount": 1890,
+      "category": "Main Course",
+      "cuisine": "Bengali",
+      "calories": 310,
+      "protein": "16g",
+      "prepTime": "15 min",
+      "deliveryTime": "20 min",
+      "spiceLevel": 1,
+      "isVeg": true,
+      "isBestseller": false,
+      "aiMatchScore": 93,
+      "tags": [
+        "Fried Coconut Chips",
+        "Sweet & Savory",
+        "Pooja Special"
+      ],
+      "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-bengali-rasoi",
+      "ingredients": [
+        "Chana Dal",
+        "Fried Coconut Bits",
+        "Ghee",
+        "Hing",
+        "Bay Leaves",
+        "Ginger"
+      ]
+    },
+    {
+      "id": "f-si-ghee-roast-dosa",
+      "name": "Crispy Mysore Ghee Roast Masala Dosa",
+      "description": "Golden crisp fermented rice crepe smeared with spicy red garlic chutney, filled with potato masala, and topped with ghee.",
+      "price": 199,
+      "rating": 4.9,
+      "reviewsCount": 5120,
+      "category": "Main Course",
+      "cuisine": "South Indian",
+      "calories": 420,
+      "protein": "12g",
+      "prepTime": "15 min",
+      "deliveryTime": "20 min",
+      "spiceLevel": 2,
+      "isVeg": true,
+      "isBestseller": true,
+      "aiMatchScore": 99,
+      "tags": [
+        "Pure Desi Ghee",
+        "Spicy Red Chutney",
+        "Extra Crispy"
+      ],
+      "image": "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-south-spice",
+      "ingredients": [
+        "Fermented Batter",
+        "Desi Ghee",
+        "Potato Masala",
+        "Red Garlic Chutney",
+        "Sambar & Chutneys"
+      ]
+    },
+    {
+      "id": "f-si-chettinad-chicken",
+      "name": "Fiery Karaikudi Chettinad Chicken",
+      "description": "Chicken braised in stone-ground 18-spice Chettinad masala, star anise, black pepper, and fresh roasted coconut.",
+      "price": 349,
+      "rating": 4.9,
+      "reviewsCount": 2640,
+      "category": "Main Course",
+      "cuisine": "South Indian",
+      "calories": 520,
+      "protein": "40g",
+      "prepTime": "20 min",
+      "deliveryTime": "25 min",
+      "spiceLevel": 3,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 98,
+      "tags": [
+        "18-Spice Blend",
+        "Black Pepper Heat",
+        "Chettinad Original"
+      ],
+      "image": "https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-south-spice",
+      "ingredients": [
+        "Country Chicken",
+        "Chettinad Spices",
+        "Black Peppercorns",
+        "Roasted Coconut",
+        "Shallots",
+        "Curry Leaves"
+      ]
+    },
+    {
+      "id": "f-si-idli-vada-combo",
+      "name": "Steamed Button Idli & Crispy Medu Vada Combo",
+      "description": "Fluffy steamed rice cakes and crisp lentil donuts served with piping hot drumstick sambar and 3 types of chutneys.",
+      "price": 159,
+      "rating": 4.8,
+      "reviewsCount": 4200,
+      "category": "Main Course",
+      "cuisine": "South Indian",
+      "calories": 360,
+      "protein": "14g",
+      "prepTime": "10 min",
+      "deliveryTime": "15 min",
+      "spiceLevel": 1,
+      "isVeg": true,
+      "isBestseller": true,
+      "aiMatchScore": 96,
+      "tags": [
+        "Breakfast Champion",
+        "Steamed & Healthy",
+        "Drumstick Sambar"
+      ],
+      "image": "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-south-spice",
+      "ingredients": [
+        "Rice Idli Batter",
+        "Urad Dal Vada",
+        "Coconut Chutney",
+        "Tomato Chutney",
+        "Podi Ghee"
+      ]
+    },
+    {
+      "id": "f-si-malabar-parotta-chicken",
+      "name": "Kerala Flaky Malabar Parotta with Roast Chicken",
+      "description": "Layered flaky parottas served with spicy, dark roasted Kerala chicken curry infused with coconut oil and curry leaves.",
+      "price": 299,
+      "rating": 4.9,
+      "reviewsCount": 3800,
+      "category": "Main Course",
+      "cuisine": "South Indian",
+      "calories": 620,
+      "protein": "36g",
+      "prepTime": "20 min",
+      "deliveryTime": "25 min",
+      "spiceLevel": 3,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 99,
+      "tags": [
+        "Flaky Parotta",
+        "Coconut Oil Roast",
+        "Kerala Special"
+      ],
+      "image": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-south-spice",
+      "ingredients": [
+        "Flaky Parotta",
+        "Chicken Roast",
+        "Coconut Slices",
+        "Shallots",
+        "Curry Leaves",
+        "Coconut Oil"
+      ]
+    },
+    {
+      "id": "f-si-andhra-pulao",
+      "name": "Spicy Andhra Kodi (Chicken) Pulao",
+      "description": "Seeraga samba rice cooked with green chilies, coriander paste, succulent chicken, and fiery Andhra masala.",
+      "price": 329,
+      "rating": 4.8,
+      "reviewsCount": 2190,
+      "category": "Rice",
+      "cuisine": "South Indian",
+      "calories": 540,
+      "protein": "37g",
+      "prepTime": "20 min",
+      "deliveryTime": "25 min",
+      "spiceLevel": 3,
+      "isVeg": false,
+      "isBestseller": false,
+      "aiMatchScore": 95,
+      "tags": [
+        "Fiery Green Chili",
+        "Andhra Spice",
+        "Fragrant Rice"
+      ],
+      "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-south-spice",
+      "ingredients": [
+        "Seeraga Samba Rice",
+        "Chicken",
+        "Green Chili Paste",
+        "Ghee",
+        "Coriander",
+        "Fried Cashews"
+      ]
+    },
+    {
+      "id": "f-si-filter-coffee",
+      "name": "Traditional Kumbakonam Degree Filter Coffee",
+      "description": "Freshly brewed chicory blend decoction frothed with thick full cream milk in a brass davara tumbler.",
+      "price": 79,
+      "rating": 4.9,
+      "reviewsCount": 4700,
+      "category": "Beverages & Shakes",
+      "cuisine": "South Indian",
+      "calories": 110,
+      "protein": "4g",
+      "prepTime": "5 min",
+      "deliveryTime": "15 min",
+      "spiceLevel": 0,
+      "isVeg": true,
+      "isBestseller": true,
+      "aiMatchScore": 98,
+      "tags": [
+        "Brass Davara",
+        "80:20 Plantation Blend",
+        "Frothy"
+      ],
+      "image": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-south-spice",
+      "ingredients": [
+        "Arabica Coffee",
+        "Chicory Blend",
+        "Fresh Milk",
+        "Brown Sugar"
+      ]
+    },
+    {
+      "id": "f-si-curd-rice",
+      "name": "Temple Style Bagala Bath (Tadka Curd Rice)",
+      "description": "Soft mashed rice blended with chilled homemade curd, tempered with mustard, curry leaves, ginger, and pomegranate.",
+      "price": 149,
+      "rating": 4.8,
+      "reviewsCount": 1600,
+      "category": "Rice",
+      "cuisine": "South Indian",
+      "calories": 310,
+      "protein": "9g",
+      "prepTime": "10 min",
+      "deliveryTime": "15 min",
+      "spiceLevel": 1,
+      "isVeg": true,
+      "isBestseller": false,
+      "aiMatchScore": 94,
+      "tags": [
+        "Cooling Comfort",
+        "Probiotic",
+        "Pomegranate Topped"
+      ],
+      "image": "https://images.unsplash.com/photo-1596560548464-f010549b84d7?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-south-spice",
+      "ingredients": [
+        "Steamed Rice",
+        "Fresh Curd",
+        "Mustard Seeds",
+        "Ginger",
+        "Pomegranate Seeds",
+        "Curry Leaves"
+      ]
+    },
+    {
+      "id": "f-as-schezwan-noodles",
+      "name": "Wok-Tossed Spicy Schezwan Chicken Noodles",
+      "description": "Handmade wheat noodles tossed over high flame with tender chicken slices, crunchy bell peppers, and homemade chili paste.",
+      "price": 269,
+      "rating": 4.8,
+      "reviewsCount": 3900,
+      "category": "Noodles",
+      "cuisine": "Asian",
+      "calories": 490,
+      "protein": "29g",
+      "prepTime": "15 min",
+      "deliveryTime": "20 min",
+      "spiceLevel": 3,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 98,
+      "tags": [
+        "Wok Breath",
+        "Fiery Schezwan",
+        "High Heat Tossed"
+      ],
+      "image": "https://images.unsplash.com/photo-1562802378-063ec186a863?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-wok-station",
+      "ingredients": [
+        "Egg Noodles",
+        "Chicken Slices",
+        "Sichuan Peppercorns",
+        "Garlic",
+        "Soy Sauce",
+        "Spring Onions"
+      ]
+    },
+    {
+      "id": "f-as-dimsum-platter",
+      "name": "Steamed Crystal Truffle Dimsum Platter (6 Pcs)",
+      "description": "Translucent crystal dumplings stuffed with exotic wild mushrooms, water chestnuts, and drizzled with truffle chili oil.",
+      "price": 349,
+      "rating": 4.9,
+      "reviewsCount": 2450,
+      "category": "Dimsum & Momos",
+      "cuisine": "Asian",
+      "calories": 280,
+      "protein": "14g",
+      "prepTime": "15 min",
+      "deliveryTime": "20 min",
+      "spiceLevel": 1,
+      "isVeg": true,
+      "isBestseller": true,
+      "aiMatchScore": 99,
+      "tags": [
+        "Truffle Oil",
+        "Crystal Skin",
+        "Gourmet Dimsum"
+      ],
+      "image": "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-wok-station",
+      "ingredients": [
+        "Shiitake Mushrooms",
+        "Water Chestnuts",
+        "Truffle Oil",
+        "Potato Starch Wrapper",
+        "Chili Crisp"
+      ]
+    },
+    {
+      "id": "f-as-thai-green-curry",
+      "name": "Fragrant Thai Green Curry with Jasmine Rice",
+      "description": "Aromatic lemongrass, kaffir lime, and green chili broth simmered in rich coconut milk with Asian greens and bamboo shoots.",
+      "price": 369,
+      "rating": 4.8,
+      "reviewsCount": 1900,
+      "category": "Main Course",
+      "cuisine": "Asian",
+      "calories": 510,
+      "protein": "22g",
+      "prepTime": "20 min",
+      "deliveryTime": "25 min",
+      "spiceLevel": 2,
+      "isVeg": true,
+      "isBestseller": false,
+      "aiMatchScore": 96,
+      "tags": [
+        "Jasmine Rice",
+        "Kaffir Lime",
+        "Coconut Broth"
+      ],
+      "image": "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-wok-station",
+      "ingredients": [
+        "Thai Green Paste",
+        "Coconut Milk",
+        "Jasmine Rice",
+        "Bamboo Shoots",
+        "Thai Basil",
+        "Baby Corn"
+      ]
+    },
+    {
+      "id": "f-as-kung-pao-chicken",
+      "name": "Classic Szechuan Kung Pao Chicken",
+      "description": "Diced chicken wok-tossed with dried Sichuan red chilies, roasted crunchy peanuts, scallions, and tangy-sweet soy glaze.",
+      "price": 319,
+      "rating": 4.8,
+      "reviewsCount": 2200,
+      "category": "Main Course",
+      "cuisine": "Asian",
+      "calories": 460,
+      "protein": "36g",
+      "prepTime": "15 min",
+      "deliveryTime": "20 min",
+      "spiceLevel": 2,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 97,
+      "tags": [
+        "Peanut Crunch",
+        "Sweet & Tangy",
+        "Szechuan Icon"
+      ],
+      "image": "https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-wok-station",
+      "ingredients": [
+        "Diced Chicken",
+        "Roasted Peanuts",
+        "Sichuan Dry Chilies",
+        "Soy Glaze",
+        "Rice Vinegar"
+      ]
+    },
+    {
+      "id": "f-as-manchow-soup",
+      "name": "Spicy Chicken Manchow Soup with Crispy Noodles",
+      "description": "Thick dark spicy broth loaded with minced chicken, mushrooms, cilantro, and served with a big bowl of fried crispy noodles.",
+      "price": 169,
+      "rating": 4.8,
+      "reviewsCount": 3100,
+      "category": "Starters",
+      "cuisine": "Asian",
+      "calories": 220,
+      "protein": "16g",
+      "prepTime": "10 min",
+      "deliveryTime": "15 min",
+      "spiceLevel": 2,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 95,
+      "tags": [
+        "Winter Comfort",
+        "Crispy Noodles Included",
+        "Garlic Punch"
+      ],
+      "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-wok-station",
+      "ingredients": [
+        "Chicken Broth",
+        "Crispy Noodles",
+        "Black Mushrooms",
+        "Soy Sauce",
+        "Green Chilies",
+        "Garlic"
+      ]
+    },
+    {
+      "id": "f-as-spring-rolls",
+      "name": "Crispy Golden Vegetable Spring Rolls (4 Pcs)",
+      "description": "Crunchy rolled wrappers filled with glass noodles, shredded cabbage, carrots, and served with sweet chili dip.",
+      "price": 199,
+      "rating": 4.7,
+      "reviewsCount": 2150,
+      "category": "Starters",
+      "cuisine": "Asian",
+      "calories": 310,
+      "protein": "8g",
+      "prepTime": "15 min",
+      "deliveryTime": "20 min",
+      "spiceLevel": 1,
+      "isVeg": true,
+      "isBestseller": false,
+      "aiMatchScore": 93,
+      "tags": [
+        "Extra Crispy",
+        "Sweet Chili Dip",
+        "Finger Food"
+      ],
+      "image": "https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-wok-station",
+      "ingredients": [
+        "Spring Roll Pastry",
+        "Glass Noodles",
+        "Shredded Cabbage",
+        "Carrots",
+        "Sweet Chili Dip"
+      ]
+    },
+    {
+      "id": "f-am-double-smash-burger",
+      "name": "Double Smash Cheeseburger with Truffle Fries",
+      "description": "Two crispy-edged seared beef/chicken smash patties with double American cheese, caramelized onions, pickles, and secret sauce on a brioche bun.",
+      "price": 369,
+      "rating": 4.9,
+      "reviewsCount": 4500,
+      "category": "Burgers",
+      "cuisine": "American",
+      "calories": 780,
+      "protein": "46g",
+      "prepTime": "15 min",
+      "deliveryTime": "20 min",
+      "spiceLevel": 1,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 99,
+      "tags": [
+        "Double Smash",
+        "Gourmet Brioche",
+        "Secret Sauce"
+      ],
+      "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-burger-craft",
+      "ingredients": [
+        "Smash Patty",
+        "Brioche Bun",
+        "Melted American Cheese",
+        "Caramelized Onions",
+        "Pickles",
+        "Truffle Fries"
+      ]
+    },
+    {
+      "id": "f-am-buffalo-wings",
+      "name": "Crispy Buffalo Chicken Wings (8 Pcs)",
+      "description": "Jumbo crispy chicken wings tossed in tangy cayenne pepper butter sauce, served with blue cheese dip and celery sticks.",
+      "price": 299,
+      "rating": 4.8,
+      "reviewsCount": 3200,
+      "category": "Starters",
+      "cuisine": "American",
+      "calories": 540,
+      "protein": "38g",
+      "prepTime": "15 min",
+      "deliveryTime": "20 min",
+      "spiceLevel": 3,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 97,
+      "tags": [
+        "Tangy Buffalo",
+        "Blue Cheese Dip",
+        "Game Day Classic"
+      ],
+      "image": "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-burger-craft",
+      "ingredients": [
+        "Chicken Wings",
+        "Cayenne Buffalo Sauce",
+        "Blue Cheese Dressing",
+        "Celery",
+        "Butter"
+      ]
+    },
+    {
+      "id": "f-am-mac-and-cheese",
+      "name": "Four-Cheese Baked Truffle Mac & Cheese",
+      "description": "Elbow macaroni enveloped in a velvety blend of sharp cheddar, gruyère, parmesan, and mozzarella topped with toasted garlic panko.",
+      "price": 279,
+      "rating": 4.8,
+      "reviewsCount": 1980,
+      "category": "Main Course",
+      "cuisine": "American",
+      "calories": 620,
+      "protein": "24g",
+      "prepTime": "15 min",
+      "deliveryTime": "25 min",
+      "spiceLevel": 0,
+      "isVeg": true,
+      "isBestseller": false,
+      "aiMatchScore": 95,
+      "tags": [
+        "4-Cheese Blend",
+        "Panko Crust",
+        "Comfort Classic"
+      ],
+      "image": "https://images.unsplash.com/photo-1543339308-43e59d6b73a6?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-burger-craft",
+      "ingredients": [
+        "Elbow Macaroni",
+        "Sharp Cheddar",
+        "Gruyere",
+        "Parmesan",
+        "Garlic Panko",
+        "Truffle Butter"
+      ]
+    },
+    {
+      "id": "f-am-crispy-chicken-burger",
+      "name": "Nashville Hot Fried Chicken Burger",
+      "description": "Buttermilk marinated fried chicken breast dunked in fiery Nashville chili oil, topped with creamy slaw and dill pickles.",
+      "price": 329,
+      "rating": 4.9,
+      "reviewsCount": 3800,
+      "category": "Burgers",
+      "cuisine": "American",
+      "calories": 690,
+      "protein": "42g",
+      "prepTime": "15 min",
+      "deliveryTime": "20 min",
+      "spiceLevel": 3,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 98,
+      "tags": [
+        "Nashville Heat",
+        "Buttermilk Fried",
+        "Crispy Slaw"
+      ],
+      "image": "https://images.unsplash.com/photo-1525059696034-4967a8e1dca2?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-burger-craft",
+      "ingredients": [
+        "Fried Chicken Breast",
+        "Nashville Hot Oil",
+        "Buttermilk",
+        "Brioche Bun",
+        "Pickles",
+        "Coleslaw"
+      ]
+    },
+    {
+      "id": "f-am-loaded-fries",
+      "name": "Loaded Cheesy Bacon & Jalapeño Fries",
+      "description": "Crispy golden french fries smothered in warm cheese sauce, crispy bacon bits, pickled jalapeños, and ranch drizzle.",
+      "price": 219,
+      "rating": 4.8,
+      "reviewsCount": 2600,
+      "category": "Sides",
+      "cuisine": "American",
+      "calories": 520,
+      "protein": "14g",
+      "prepTime": "10 min",
+      "deliveryTime": "20 min",
+      "spiceLevel": 2,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 96,
+      "tags": [
+        "Loaded Fries",
+        "Melted Cheese Sauce",
+        "Jalapeño Kick"
+      ],
+      "image": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-burger-craft",
+      "ingredients": [
+        "Skin-on Fries",
+        "Warm Cheddar Sauce",
+        "Crispy Bacon Bits",
+        "Pickled Jalapeños",
+        "Ranch"
+      ]
+    },
+    {
+      "id": "f-am-bbq-ribs",
+      "name": "Hickory Smoked BBQ Glazed Ribs Sub",
+      "description": "Slow-smoked tender pulled meat glazed in sweet and smoky hickory BBQ sauce with melted Monterey Jack cheese.",
+      "price": 389,
+      "rating": 4.7,
+      "reviewsCount": 1400,
+      "category": "Main Course",
+      "cuisine": "American",
+      "calories": 710,
+      "protein": "48g",
+      "prepTime": "20 min",
+      "deliveryTime": "25 min",
+      "spiceLevel": 1,
+      "isVeg": false,
+      "isBestseller": false,
+      "aiMatchScore": 94,
+      "tags": [
+        "Hickory Smoked",
+        "Sticky BBQ",
+        "Sub Sandwich"
+      ],
+      "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-burger-craft",
+      "ingredients": [
+        "Smoked Meat",
+        "Hickory BBQ Sauce",
+        "Monterey Jack",
+        "Toasted Baguette",
+        "Crispy Onions"
+      ]
+    },
+    {
+      "id": "f-it-woodfired-margherita",
+      "name": "Artisan Neapolitan Margherita Pizza (12\")",
+      "description": "48-hour fermented sourdough crust topped with San Marzano tomato sauce, fresh buffalo mozzarella, and fresh sweet basil.",
+      "price": 379,
+      "rating": 4.9,
+      "reviewsCount": 4200,
+      "category": "Pizza",
+      "cuisine": "Italian",
+      "calories": 680,
+      "protein": "28g",
+      "prepTime": "15 min",
+      "deliveryTime": "25 min",
+      "spiceLevel": 0,
+      "isVeg": true,
+      "isBestseller": true,
+      "aiMatchScore": 99,
+      "tags": [
+        "48hr Sourdough",
+        "San Marzano",
+        "Buffalo Mozzarella"
+      ],
+      "image": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-pasta-fiesta",
+      "ingredients": [
+        "Sourdough Base",
+        "San Marzano Tomatoes",
+        "Fresh Buffalo Mozzarella",
+        "Sweet Basil",
+        "Extra Virgin Olive Oil"
+      ]
+    },
+    {
+      "id": "f-it-truffle-alfredo",
+      "name": "Fettuccine Alfredo with Black Truffle Butter",
+      "description": "Fresh hand-rolled fettuccine pasta tossed in 24-month aged Parmigiano Reggiano, butter, and black truffle oil.",
+      "price": 349,
+      "rating": 4.9,
+      "reviewsCount": 2900,
+      "category": "Main Course",
+      "cuisine": "Italian",
+      "calories": 590,
+      "protein": "22g",
+      "prepTime": "15 min",
+      "deliveryTime": "20 min",
+      "spiceLevel": 0,
+      "isVeg": true,
+      "isBestseller": true,
+      "aiMatchScore": 98,
+      "tags": [
+        "Black Truffle",
+        "Aged Parmigiano",
+        "Handmade Pasta"
+      ],
+      "image": "https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-pasta-fiesta",
+      "ingredients": [
+        "Fresh Fettuccine",
+        "Parmigiano Reggiano",
+        "Black Truffle Oil",
+        "Heavy Cream",
+        "European Butter"
+      ]
+    },
+    {
+      "id": "f-it-penne-arrabbiata",
+      "name": "Fiery Penne All'Arrabbiata with Burrata",
+      "description": "Al dente penne in a spicy San Marzano tomato sauce infused with garlic, red chili flakes, and topped with whole creamy burrata cheese.",
+      "price": 329,
+      "rating": 4.8,
+      "reviewsCount": 2100,
+      "category": "Main Course",
+      "cuisine": "Italian",
+      "calories": 510,
+      "protein": "24g",
+      "prepTime": "15 min",
+      "deliveryTime": "20 min",
+      "spiceLevel": 2,
+      "isVeg": true,
+      "isBestseller": true,
+      "aiMatchScore": 97,
+      "tags": [
+        "Whole Burrata",
+        "Garlic Chili",
+        "Classic Roman"
+      ],
+      "image": "https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-pasta-fiesta",
+      "ingredients": [
+        "Penne Rigate",
+        "Burrata Cheese Ball",
+        "San Marzano Sauce",
+        "Calabrian Chilies",
+        "Garlic",
+        "Basil"
+      ]
+    },
+    {
+      "id": "f-it-lasagna-bolognese",
+      "name": "Classic Layered Lasagna Bolognese",
+      "description": "Sheets of pasta layered with slow-simmered rich meat ragù, creamy béchamel sauce, mozzarella, and baked until bubbling golden.",
+      "price": 399,
+      "rating": 4.9,
+      "reviewsCount": 3100,
+      "category": "Main Course",
+      "cuisine": "Italian",
+      "calories": 690,
+      "protein": "42g",
+      "prepTime": "20 min",
+      "deliveryTime": "25 min",
+      "spiceLevel": 1,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 99,
+      "tags": [
+        "Slow Simmered Ragu",
+        "Golden Béchamel",
+        "Comfort Feast"
+      ],
+      "image": "https://images.unsplash.com/photo-1574894709920-11b28e7367e3?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-pasta-fiesta",
+      "ingredients": [
+        "Pasta Sheets",
+        "Beef/Lamb Ragù",
+        "Béchamel Sauce",
+        "Mozzarella",
+        "Parmesan Cheese"
+      ]
+    },
+    {
+      "id": "f-it-garlic-bruschetta",
+      "name": "Tuscan Garlic Bruschetta with Sun-Dried Tomatoes",
+      "description": "Toasted sourdough bread rubbed with garlic and topped with diced Roma tomatoes, sun-dried tomatoes, fresh basil, and balsamic glaze.",
+      "price": 199,
+      "rating": 4.8,
+      "reviewsCount": 1650,
+      "category": "Starters",
+      "cuisine": "Italian",
+      "calories": 240,
+      "protein": "6g",
+      "prepTime": "10 min",
+      "deliveryTime": "15 min",
+      "spiceLevel": 0,
+      "isVeg": true,
+      "isBestseller": false,
+      "aiMatchScore": 94,
+      "tags": [
+        "Balsamic Glaze",
+        "Sun-Dried Tomatoes",
+        "Crunchy Sourdough"
+      ],
+      "image": "https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-pasta-fiesta",
+      "ingredients": [
+        "Sourdough Baguette",
+        "Roma Tomatoes",
+        "Sun-Dried Tomatoes",
+        "Extra Virgin Olive Oil",
+        "Balsamic Reduction"
+      ]
+    },
+    {
+      "id": "f-it-tiramisu",
+      "name": "Classic Italian Coffee Tiramisù Cup",
+      "description": "Espresso-soaked Savoiardi ladyfinger biscuits layered with rich mascarpone zabaglione and dusted with Belgian cocoa powder.",
+      "price": 219,
+      "rating": 4.9,
+      "reviewsCount": 4600,
+      "category": "Desserts",
+      "cuisine": "Italian",
+      "calories": 360,
+      "protein": "7g",
+      "prepTime": "5 min",
+      "deliveryTime": "15 min",
+      "spiceLevel": 0,
+      "isVeg": true,
+      "isBestseller": true,
+      "aiMatchScore": 99,
+      "tags": [
+        "Italian Mascarpone",
+        "Espresso Soaked",
+        "Belgian Cocoa"
+      ],
+      "image": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-pasta-fiesta",
+      "ingredients": [
+        "Italian Mascarpone",
+        "Savoiardi Ladyfingers",
+        "Espresso Coffee",
+        "Cocoa Powder",
+        "Vanilla"
+      ]
+    },
+    {
+      "id": "f-mx-chicken-quesadilla",
+      "name": "Cheesy Chipotle Chicken Quesadilla",
+      "description": "Toasted flour tortilla stuffed with grilled spiced chicken, melted Monterey Jack and cheddar, caramelized peppers, and served with sour cream & salsa.",
+      "price": 289,
+      "rating": 4.9,
+      "reviewsCount": 3400,
+      "category": "Main Course",
+      "cuisine": "Mexican",
+      "calories": 560,
+      "protein": "38g",
+      "prepTime": "15 min",
+      "deliveryTime": "20 min",
+      "spiceLevel": 2,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 99,
+      "tags": [
+        "Melted Monterey Jack",
+        "Chipotle Chicken",
+        "Guacamole & Salsa"
+      ],
+      "image": "https://images.unsplash.com/photo-1618040996337-56904b7850b9?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-mexican-fiesta",
+      "ingredients": [
+        "Flour Tortilla",
+        "Chipotle Grilled Chicken",
+        "Monterey Jack Cheese",
+        "Sour Cream",
+        "Pico De Gallo"
+      ]
+    },
+    {
+      "id": "f-mx-loaded-nachos",
+      "name": "Loaded Nachos Supreme with Fresh Guacamole",
+      "description": "Crispy stone-ground corn tortilla chips piled high with warm queso cheese sauce, black beans, jalapeños, fresh guacamole, and salsa fresca.",
+      "price": 249,
+      "rating": 4.8,
+      "reviewsCount": 2900,
+      "category": "Starters",
+      "cuisine": "Mexican",
+      "calories": 520,
+      "protein": "16g",
+      "prepTime": "10 min",
+      "deliveryTime": "20 min",
+      "spiceLevel": 2,
+      "isVeg": true,
+      "isBestseller": true,
+      "aiMatchScore": 97,
+      "tags": [
+        "Fresh Hass Avocado",
+        "Warm Queso",
+        "Sharing Platter"
+      ],
+      "image": "https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-mexican-fiesta",
+      "ingredients": [
+        "Corn Tortilla Chips",
+        "Warm Queso Dip",
+        "Hass Avocado Guacamole",
+        "Black Beans",
+        "Pickled Jalapeños"
+      ]
+    },
+    {
+      "id": "f-mx-burrito-bowl",
+      "name": "Barbacoa Beef / Chicken Fiesta Burrito Bowl",
+      "description": "Cilantro-lime brown rice topped with slow-braised meat, roasted corn salsa, black beans, Monterey Jack, shredded lettuce, and chipotle crema.",
+      "price": 339,
+      "rating": 4.9,
+      "reviewsCount": 3100,
+      "category": "Healthy Bowls",
+      "cuisine": "Mexican",
+      "calories": 580,
+      "protein": "42g",
+      "prepTime": "15 min",
+      "deliveryTime": "20 min",
+      "spiceLevel": 2,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 98,
+      "tags": [
+        "Cilantro Lime Rice",
+        "High Protein",
+        "Chipotle Crema"
+      ],
+      "image": "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-mexican-fiesta",
+      "ingredients": [
+        "Cilantro Lime Rice",
+        "Braised Chicken/Beef",
+        "Black Beans",
+        "Roasted Corn Salsa",
+        "Chipotle Crema"
+      ]
+    },
+    {
+      "id": "f-mx-birria-tacos",
+      "name": "Crispy Cheesy Birria Tacos with Consomé (3 Pcs)",
+      "description": "Pan-crisped corn tortillas dipped in spiced chili broth, filled with braised shredded meat, melted cheese, cilantro, and served with rich dipping consomé.",
+      "price": 369,
+      "rating": 4.9,
+      "reviewsCount": 4200,
+      "category": "Main Course",
+      "cuisine": "Mexican",
+      "calories": 640,
+      "protein": "44g",
+      "prepTime": "15 min",
+      "deliveryTime": "25 min",
+      "spiceLevel": 3,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 100,
+      "tags": [
+        "Dipping Consomé",
+        "Viral Birria",
+        "Crispy Cheesy"
+      ],
+      "image": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-mexican-fiesta",
+      "ingredients": [
+        "Braised Shredded Meat",
+        "Corn Tortillas",
+        "Oaxaca Cheese",
+        "Consomé Broth",
+        "Cilantro & Lime"
+      ]
+    },
+    {
+      "id": "f-mx-churros",
+      "name": "Cinnamon Sugar Churros with Warm Dulce De Leche (5 Pcs)",
+      "description": "Crispy fried dough pastry piped with fluted ridges, rolled in cinnamon sugar, and served with warm Mexican chocolate and caramel dips.",
+      "price": 189,
+      "rating": 4.9,
+      "reviewsCount": 2800,
+      "category": "Desserts",
+      "cuisine": "Mexican",
+      "calories": 380,
+      "protein": "6g",
+      "prepTime": "10 min",
+      "deliveryTime": "15 min",
+      "spiceLevel": 0,
+      "isVeg": true,
+      "isBestseller": true,
+      "aiMatchScore": 97,
+      "tags": [
+        "Cinnamon Rolled",
+        "Dulce De Leche",
+        "Crispy Warm"
+      ],
+      "image": "https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-mexican-fiesta",
+      "ingredients": [
+        "Churro Pastry",
+        "Cinnamon Cane Sugar",
+        "Dulce De Leche Dip",
+        "Dark Chocolate Sauce"
+      ]
+    },
+    {
+      "id": "f-hl-grilled-chicken-quinoa",
+      "name": "Herb Grilled Chicken & Quinoa Superbowl",
+      "description": "Rosemary marinated grilled chicken breast served over organic tri-color quinoa, roasted broccoli, avocado, and lemon herb tahini.",
+      "price": 329,
+      "rating": 4.9,
+      "reviewsCount": 2750,
+      "category": "Healthy Bowls",
+      "cuisine": "Healthy",
+      "calories": 420,
+      "protein": "45g",
+      "prepTime": "15 min",
+      "deliveryTime": "20 min",
+      "spiceLevel": 1,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 99,
+      "tags": [
+        "45g Protein",
+        "Organic Quinoa",
+        "Zero Sugar"
+      ],
+      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-green-bowl",
+      "ingredients": [
+        "Chicken Breast",
+        "Tri-color Quinoa",
+        "Hass Avocado",
+        "Steamed Broccoli",
+        "Lemon Tahini Dressing"
+      ]
+    },
+    {
+      "id": "f-hl-paneer-power-bowl",
+      "name": "High-Protein Paneer & Edamame Macro Bowl",
+      "description": "Low-fat grilled paneer cubes, Japanese edamame beans, chickpeas, baby spinach, cherry tomatoes, and honey mustard vinaigrette.",
+      "price": 279,
+      "rating": 4.8,
+      "reviewsCount": 1980,
+      "category": "Healthy Bowls",
+      "cuisine": "Healthy",
+      "calories": 390,
+      "protein": "32g",
+      "prepTime": "15 min",
+      "deliveryTime": "20 min",
+      "spiceLevel": 1,
+      "isVeg": true,
+      "isBestseller": true,
+      "aiMatchScore": 98,
+      "tags": [
+        "32g Veg Protein",
+        "Edamame & Chickpeas",
+        "Clean Eating"
+      ],
+      "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-green-bowl",
+      "ingredients": [
+        "Low-fat Paneer",
+        "Edamame Beans",
+        "Chickpeas",
+        "Baby Spinach",
+        "Cherry Tomatoes",
+        "Olive Oil"
+      ]
+    },
+    {
+      "id": "f-hl-avocado-salmon-salad",
+      "name": "Smoked Salmon & Avocado Mediterranean Salad",
+      "description": "Norwegian smoked salmon ribbons, ripe avocado slices, mixed salad greens, capers, cucumbers, and extra virgin olive oil drizzle.",
+      "price": 449,
+      "rating": 4.9,
+      "reviewsCount": 1450,
+      "category": "Healthy Bowls",
+      "cuisine": "Healthy",
+      "calories": 360,
+      "protein": "34g",
+      "prepTime": "15 min",
+      "deliveryTime": "20 min",
+      "spiceLevel": 0,
+      "isVeg": false,
+      "isBestseller": false,
+      "aiMatchScore": 97,
+      "tags": [
+        "Omega-3 Rich",
+        "Norwegian Salmon",
+        "Keto Approved"
+      ],
+      "image": "https://images.unsplash.com/photo-1546793665-c74683f339c1?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-green-bowl",
+      "ingredients": [
+        "Smoked Salmon",
+        "Hass Avocado",
+        "Mixed Lettuce",
+        "Capers",
+        "Cucumber",
+        "Cold Pressed Olive Oil"
+      ]
+    },
+    {
+      "id": "f-hl-chia-smoothie-bowl",
+      "name": "Acai Berry & Chia Seed Detox Smoothie Bowl",
+      "description": "Blended organic Brazilian acai berries and blueberries topped with chia seeds, toasted almonds, shredded coconut, and fresh kiwi.",
+      "price": 249,
+      "rating": 4.8,
+      "reviewsCount": 1890,
+      "category": "Desserts",
+      "cuisine": "Healthy",
+      "calories": 280,
+      "protein": "10g",
+      "prepTime": "10 min",
+      "deliveryTime": "15 min",
+      "spiceLevel": 0,
+      "isVeg": true,
+      "isBestseller": false,
+      "aiMatchScore": 95,
+      "tags": [
+        "Antioxidant Power",
+        "Raw Organic Acai",
+        "No Added Sugar"
+      ],
+      "image": "https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-green-bowl",
+      "ingredients": [
+        "Acai Berry Puree",
+        "Chia Seeds",
+        "Blueberries",
+        "Almond Flakes",
+        "Coconut Shavings",
+        "Kiwi"
+      ]
+    },
+    {
+      "id": "f-sf-kolkata-kathi-roll",
+      "name": "Double Chicken Double Egg Kolkata Kathi Roll",
+      "description": "Flaky layered paratha layered with two fried eggs, stuffed with spicy tandoori chicken tikka, sliced red onions, and green chilies.",
+      "price": 189,
+      "rating": 4.9,
+      "reviewsCount": 6200,
+      "category": "Rolls & Wraps",
+      "cuisine": "Street Food",
+      "calories": 520,
+      "protein": "34g",
+      "prepTime": "10 min",
+      "deliveryTime": "15 min",
+      "spiceLevel": 3,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 100,
+      "tags": [
+        "Park Street Legend",
+        "Double Chicken Egg",
+        "Flaky Paratha"
+      ],
+      "image": "https://images.unsplash.com/photo-1619410283995-43d9134e7656?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-street-legend",
+      "ingredients": [
+        "Layered Paratha",
+        "Double Egg",
+        "Tandoori Chicken",
+        "Sliced Onions",
+        "Green Chili Lime Sauce"
+      ]
+    },
+    {
+      "id": "f-sf-pav-bhaji",
+      "name": "Mumbai Chowpatty Butter Pav Bhaji (3 Pav)",
+      "description": "Mashed vegetable curry cooked with tomatoes, butter, and special pav bhaji masala on a flat tawa, served with butter-toasted soft pav.",
+      "price": 169,
+      "rating": 4.9,
+      "reviewsCount": 4800,
+      "category": "Snacks",
+      "cuisine": "Street Food",
+      "calories": 490,
+      "protein": "12g",
+      "prepTime": "10 min",
+      "deliveryTime": "15 min",
+      "spiceLevel": 2,
+      "isVeg": true,
+      "isBestseller": true,
+      "aiMatchScore": 99,
+      "tags": [
+        "Amul Butter Flooded",
+        "Chowpatty Original",
+        "Extra Pav"
+      ],
+      "image": "https://images.unsplash.com/photo-1574653853027-5382a3d23a15?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-street-legend",
+      "ingredients": [
+        "Mashed Mixed Veggies",
+        "Amul Butter",
+        "Pav Bread",
+        "Pav Bhaji Masala",
+        "Chopped Onions",
+        "Lemon"
+      ]
+    },
+    {
+      "id": "f-sf-dahi-puri-platter",
+      "name": "Royal Dahi Batata Puri Platter (8 Pcs)",
+      "description": "Crisp puffed puris filled with boiled potatoes, sweet date-tamarind chutney, spicy mint water, chilled whisked yogurt, and crunchy sev.",
+      "price": 129,
+      "rating": 4.8,
+      "reviewsCount": 3900,
+      "category": "Snacks",
+      "cuisine": "Street Food",
+      "calories": 310,
+      "protein": "8g",
+      "prepTime": "10 min",
+      "deliveryTime": "15 min",
+      "spiceLevel": 1,
+      "isVeg": true,
+      "isBestseller": true,
+      "aiMatchScore": 97,
+      "tags": [
+        "Sweet & Tangy",
+        "Nylon Sev",
+        "Chilled Dahi"
+      ],
+      "image": "https://images.unsplash.com/photo-1539252554453-80ab65ce3586?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-street-legend",
+      "ingredients": [
+        "Crispy Puris",
+        "Chilled Yogurt",
+        "Tamarind Chutney",
+        "Mint Chutney",
+        "Nylon Sev",
+        "Boiled Potato"
+      ]
+    },
+    {
+      "id": "f-sf-vada-pav-combo",
+      "name": "Mumbai Special Vada Pav Combo (2 Pcs + Fried Chilies)",
+      "description": "Crisp golden spiced potato fritter sandwiched in soft pav smeared with spicy garlic dry chutney and green mint sauce.",
+      "price": 99,
+      "rating": 4.8,
+      "reviewsCount": 5200,
+      "category": "Snacks",
+      "cuisine": "Street Food",
+      "calories": 380,
+      "protein": "9g",
+      "prepTime": "10 min",
+      "deliveryTime": "15 min",
+      "spiceLevel": 3,
+      "isVeg": true,
+      "isBestseller": true,
+      "aiMatchScore": 98,
+      "tags": [
+        "Dry Garlic Chutney",
+        "Fried Salted Chilies",
+        "Mumbai King"
+      ],
+      "image": "https://images.unsplash.com/photo-1598866594230-a7c12756260f?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-street-legend",
+      "ingredients": [
+        "Batata Vada",
+        "Ladi Pav",
+        "Red Garlic Chutney",
+        "Fried Green Chilies",
+        "Mint Dip"
+      ]
+    },
+    {
+      "id": "f-ds-gulab-jamun-rabdi",
+      "name": "Warm Shahi Gulab Jamun with Kesar Rabdi (2 Pcs)",
+      "description": "Mawa dumplings deep fried in pure ghee, soaked in rose-cardamom syrup, served over chilled thick kesar rabdi.",
+      "price": 149,
+      "rating": 4.9,
+      "reviewsCount": 4200,
+      "category": "Desserts",
+      "cuisine": "Desserts",
+      "calories": 380,
+      "protein": "8g",
+      "prepTime": "5 min",
+      "deliveryTime": "15 min",
+      "spiceLevel": 0,
+      "isVeg": true,
+      "isBestseller": true,
+      "aiMatchScore": 99,
+      "tags": [
+        "Desi Ghee Fried",
+        "Thick Kesar Rabdi",
+        "Warm & Chilled Combo"
+      ],
+      "image": "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-sweet-tooth",
+      "ingredients": [
+        "Pure Mawa Khoya",
+        "Kesar Saffron",
+        "Rabdi Cream",
+        "Cardamom",
+        "Rose Water",
+        "Pistachios"
+      ]
+    },
+    {
+      "id": "f-ds-choco-lava-cake",
+      "name": "Molten Belgian Dark Chocolate Lava Cake",
+      "description": "Warm single-origin Belgian chocolate cake with a rich liquid molten core, served with vanilla bean gelato.",
+      "price": 189,
+      "rating": 4.9,
+      "reviewsCount": 5600,
+      "category": "Desserts",
+      "cuisine": "Desserts",
+      "calories": 440,
+      "protein": "7g",
+      "prepTime": "10 min",
+      "deliveryTime": "15 min",
+      "spiceLevel": 0,
+      "isVeg": true,
+      "isBestseller": true,
+      "aiMatchScore": 100,
+      "tags": [
+        "Molten Core",
+        "Belgian Chocolate",
+        "Vanilla Gelato"
+      ],
+      "image": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-sweet-tooth",
+      "ingredients": [
+        "Belgian Dark Chocolate",
+        "European Butter",
+        "Vanilla Bean",
+        "Cocoa",
+        "Vanilla Gelato"
+      ]
+    },
+    {
+      "id": "f-ds-kulfi-falooda",
+      "name": "Royal Matka Kulfi Falooda with Rose Syrup",
+      "description": "Traditional dense rabdi kulfi sliced over chilled falooda noodles, basil seeds (sabja), rose syrup, and slivered dry fruits.",
+      "price": 169,
+      "rating": 4.8,
+      "reviewsCount": 3100,
+      "category": "Desserts",
+      "cuisine": "Desserts",
+      "calories": 360,
+      "protein": "9g",
+      "prepTime": "5 min",
+      "deliveryTime": "15 min",
+      "spiceLevel": 0,
+      "isVeg": true,
+      "isBestseller": false,
+      "aiMatchScore": 97,
+      "tags": [
+        "Summer Indulgence",
+        "Rose Sabja",
+        "Rich Malai Kulfi"
+      ],
+      "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-sweet-tooth",
+      "ingredients": [
+        "Malai Kulfi",
+        "Falooda Vermicelli",
+        "Sabja Seeds",
+        "Rooh Afza Rose Syrup",
+        "Pistachios"
+      ]
+    },
+    {
+      "id": "f-bv-alphonso-mango-lassi",
+      "name": "Royal Ratnagiri Alphonso Mango Lassi",
+      "description": "Thick creamy yogurt churned with pure Alphonso mango pulp, saffron strands, and topped with chopped pistachios.",
+      "price": 139,
+      "rating": 4.9,
+      "reviewsCount": 4900,
+      "category": "Beverages & Shakes",
+      "cuisine": "Beverages",
+      "calories": 260,
+      "protein": "8g",
+      "prepTime": "5 min",
+      "deliveryTime": "15 min",
+      "spiceLevel": 0,
+      "isVeg": true,
+      "isBestseller": true,
+      "aiMatchScore": 99,
+      "tags": [
+        "100% Ratnagiri Alphonso",
+        "Thick Curd",
+        "Pistachio Topped"
+      ],
+      "image": "https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-sweet-tooth",
+      "ingredients": [
+        "Ratnagiri Alphonso Mango",
+        "Fresh Yogurt",
+        "Cardamom",
+        "Saffron",
+        "Pistachios"
+      ]
+    },
+    {
+      "id": "f-bv-belgian-thick-shake",
+      "name": "Double Chocolate Hazelnut Thick Shake",
+      "description": "Dense handcrafted shake made with Belgian chocolate ganache, roasted hazelnut paste, and chocolate truffle chunks.",
+      "price": 199,
+      "rating": 4.9,
+      "reviewsCount": 3800,
+      "category": "Beverages & Shakes",
+      "cuisine": "Beverages",
+      "calories": 420,
+      "protein": "11g",
+      "prepTime": "5 min",
+      "deliveryTime": "15 min",
+      "spiceLevel": 0,
+      "isVeg": true,
+      "isBestseller": true,
+      "aiMatchScore": 98,
+      "tags": [
+        "Ultra Thick",
+        "Nutella Hazelnut",
+        "Truffle Bits"
+      ],
+      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-sweet-tooth",
+      "ingredients": [
+        "Belgian Chocolate",
+        "Whole Milk Gelato",
+        "Roasted Hazelnuts",
+        "Whipped Cream"
+      ]
+    },
+    {
+      "id": "f-bv-watermelon-mint-cooler",
+      "name": "Cold-Pressed Fresh Watermelon Mint Cooler",
+      "description": "100% pure cold-pressed fresh watermelon juice infused with crushed garden mint, lime, and black Himalayan salt.",
+      "price": 119,
+      "rating": 4.8,
+      "reviewsCount": 2200,
+      "category": "Beverages & Shakes",
+      "cuisine": "Beverages",
+      "calories": 90,
+      "protein": "2g",
+      "prepTime": "5 min",
+      "deliveryTime": "15 min",
+      "spiceLevel": 0,
+      "isVeg": true,
+      "isBestseller": false,
+      "aiMatchScore": 96,
+      "tags": [
+        "Cold Pressed",
+        "Zero Added Sugar",
+        "Electrolyte Boost"
+      ],
+      "image": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-sweet-tooth",
+      "ingredients": [
+        "Cold-Pressed Watermelon",
+        "Fresh Mint Leaves",
+        "Key Lime",
+        "Black Salt"
+      ]
+    },
+    {
+      "id": "f-kr-fried-chicken",
+      "name": "Crispy Korean Fried Chicken (Gochujang Glazed)",
+      "description": "Double-fried ultra crispy chicken wings and drums tossed in sweet & spicy sticky Gochujang glaze with toasted sesame.",
+      "price": 329,
+      "rating": 4.9,
+      "reviewsCount": 3100,
+      "category": "Starters",
+      "cuisine": "Korean",
+      "calories": 580,
+      "protein": "42g",
+      "prepTime": "15 min",
+      "deliveryTime": "20 min",
+      "spiceLevel": 3,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 99,
+      "tags": [
+        "Double Fried",
+        "Gochujang Sticky Glaze",
+        "K-Drama Classic"
+      ],
+      "image": "https://images.unsplash.com/photo-1635363638580-c2809d049eee?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-wok-station",
+      "ingredients": [
+        "Chicken Wings",
+        "Gochujang Chili Paste",
+        "Honey",
+        "Soy",
+        "Toasted Sesame",
+        "Garlic"
+      ]
+    },
+    {
+      "id": "f-kr-bibimbap",
+      "name": "Seoul Sizzling Bibimbap Bowl with Fried Egg",
+      "description": "Warm sticky rice topped with seasoned spinach, shiitake mushrooms, carrots, bean sprouts, sunny side up egg, and gochujang.",
+      "price": 299,
+      "rating": 4.8,
+      "reviewsCount": 2200,
+      "category": "Healthy Bowls",
+      "cuisine": "Korean",
+      "calories": 490,
+      "protein": "22g",
+      "prepTime": "15 min",
+      "deliveryTime": "20 min",
+      "spiceLevel": 2,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 98,
+      "tags": [
+        "Gochujang Bowl",
+        "Sunny Side Up",
+        "Sesame Oil"
+      ],
+      "image": "https://images.unsplash.com/photo-1553163147-622ab57be1c7?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-wok-station",
+      "ingredients": [
+        "Sticky Rice",
+        "Sunny Egg",
+        "Shiitake Mushrooms",
+        "Spinach",
+        "Bean Sprouts",
+        "Gochujang"
+      ]
+    },
+    {
+      "id": "f-kr-tteokbokki",
+      "name": "Spicy Korean Tteokbokki with Cheese & Fishcakes",
+      "description": "Chewy cylinder rice cakes and fishcakes simmered in spicy gochujang broth, topped with melted mozzarella cheese.",
+      "price": 249,
+      "rating": 4.8,
+      "reviewsCount": 1900,
+      "category": "Snacks",
+      "cuisine": "Korean",
+      "calories": 440,
+      "protein": "16g",
+      "prepTime": "15 min",
+      "deliveryTime": "20 min",
+      "spiceLevel": 3,
+      "isVeg": false,
+      "isBestseller": false,
+      "aiMatchScore": 96,
+      "tags": [
+        "Chewy Rice Cakes",
+        "Melted Mozzarella",
+        "Street King"
+      ],
+      "image": "https://images.unsplash.com/photo-1548247416-ec66f4900b2e?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-wok-station",
+      "ingredients": [
+        "Korean Rice Cakes",
+        "Fishcakes",
+        "Gochujang Broth",
+        "Mozzarella Cheese",
+        "Scallions"
+      ]
+    },
+    {
+      "id": "f-jp-salmon-sushi",
+      "name": "Fresh Atlantic Salmon & Avocado Sushi Roll (8 Pcs)",
+      "description": "Sashimi-grade Norwegian salmon, ripe avocado, seasoned sushi rice, wrapped in toasted nori seaweed with pickled ginger & wasabi.",
+      "price": 429,
+      "rating": 4.9,
+      "reviewsCount": 2800,
+      "category": "Starters",
+      "cuisine": "Japanese",
+      "calories": 340,
+      "protein": "26g",
+      "prepTime": "15 min",
+      "deliveryTime": "20 min",
+      "spiceLevel": 1,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 99,
+      "tags": [
+        "Sashimi Grade Salmon",
+        "Fresh Avocado",
+        "Wasabi & Shoyu"
+      ],
+      "image": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-wok-station",
+      "ingredients": [
+        "Atlantic Salmon",
+        "Sushi Rice",
+        "Nori Seaweed",
+        "Avocado",
+        "Pickled Ginger",
+        "Wasabi"
+      ]
+    },
+    {
+      "id": "f-jp-chicken-katsu-curry",
+      "name": "Crispy Chicken Katsu with Japanese Golden Curry",
+      "description": "Panko breaded fried chicken cutlet served with aromatic mild Japanese golden curry gravy and steamed short grain rice.",
+      "price": 369,
+      "rating": 4.9,
+      "reviewsCount": 3400,
+      "category": "Main Course",
+      "cuisine": "Japanese",
+      "calories": 630,
+      "protein": "42g",
+      "prepTime": "15 min",
+      "deliveryTime": "20 min",
+      "spiceLevel": 1,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 99,
+      "tags": [
+        "Panko Crust",
+        "Japanese Golden Curry",
+        "Comfort Bento"
+      ],
+      "image": "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-wok-station",
+      "ingredients": [
+        "Panko Chicken Cutlet",
+        "Golden Curry Sauce",
+        "Carrots & Potatoes",
+        "Short Grain Rice"
+      ]
+    },
+    {
+      "id": "f-jp-tonkotsu-ramen",
+      "name": "Rich Tokyo Style Ramen with Soft Boiled Ajitsuke Egg",
+      "description": "Springy fresh wheat ramen noodles in a rich umami broth topped with marinated bamboo shoots, nori, scallions, and soft egg.",
+      "price": 349,
+      "rating": 4.8,
+      "reviewsCount": 2600,
+      "category": "Noodles",
+      "cuisine": "Japanese",
+      "calories": 520,
+      "protein": "31g",
+      "prepTime": "15 min",
+      "deliveryTime": "20 min",
+      "spiceLevel": 1,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 97,
+      "tags": [
+        "Ajitsuke Egg",
+        "Rich Umami Broth",
+        "Authentic Tokyo"
+      ],
+      "image": "https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-wok-station",
+      "ingredients": [
+        "Ramen Noodles",
+        "Umami Broth",
+        "Ajitsuke Soft Egg",
+        "Menma Bamboo Shoots",
+        "Nori"
+      ]
+    },
+    {
+      "id": "f-md-falafel-hummus-platter",
+      "name": "Crispy Herb Falafel with Creamy Tahini Hummus",
+      "description": "Golden chickpea falafel patties served over velvety garlic hummus, warm pita bread pockets, pickled turnips, and olive oil.",
+      "price": 269,
+      "rating": 4.9,
+      "reviewsCount": 2900,
+      "category": "Main Course",
+      "cuisine": "Mediterranean",
+      "calories": 440,
+      "protein": "20g",
+      "prepTime": "15 min",
+      "deliveryTime": "20 min",
+      "spiceLevel": 1,
+      "isVeg": true,
+      "isBestseller": true,
+      "aiMatchScore": 98,
+      "tags": [
+        "Warm Pita Included",
+        "Tahini Hummus",
+        "Herb Falafel"
+      ],
+      "image": "https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-green-bowl",
+      "ingredients": [
+        "Chickpea Falafel",
+        "Creamy Hummus",
+        "Warm Pita Pockets",
+        "Tahini Dressing",
+        "Pickled Turnips"
+      ]
+    },
+    {
+      "id": "f-md-chicken-shawarma-plate",
+      "name": "Spiced Chicken Shawarma Platter with Garlic Toum",
+      "description": "Thinly shaved rotisserie spiced chicken served with fluffy garlic toum paste, fries, tabbouleh salad, and warm khubz bread.",
+      "price": 319,
+      "rating": 4.9,
+      "reviewsCount": 4100,
+      "category": "Main Course",
+      "cuisine": "Mediterranean",
+      "calories": 560,
+      "protein": "44g",
+      "prepTime": "15 min",
+      "deliveryTime": "20 min",
+      "spiceLevel": 1,
+      "isVeg": false,
+      "isBestseller": true,
+      "aiMatchScore": 99,
+      "tags": [
+        "Garlic Toum",
+        "Rotisserie Chicken",
+        "Warm Khubz"
+      ],
+      "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
+      "kitchenId": "k-green-bowl",
+      "ingredients": [
+        "Spiced Rotisserie Chicken",
+        "Garlic Toum",
+        "Khubz Bread",
+        "Pickles",
+        "Tabbouleh Salad"
+      ]
+    }
+  ],
+  "food_comments": {
+    "f-butter-chicken": [
+      {
+        "id": "rev-1",
+        "userName": "Tanvi Roy",
+        "userAvatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80",
+        "rating": 5,
+        "comment": "The velvety makhani gravy is absolutely heavenly! Smoky tandoori chicken cooked to perfection.",
+        "date": "2 hours ago",
+        "likes": 14,
+        "chefReply": "Thank you Tanvi! We slow-simmer our gravy for 6 hours with cashews & churned butter 👨‍🍳"
+      },
+      {
+        "id": "rev-2",
+        "userName": "Rahul Malhotra",
+        "userAvatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80",
+        "rating": 5,
+        "comment": "Ordered with garlic naan, spice level was exactly medium as requested. 10/10.",
+        "date": "Yesterday",
+        "likes": 8,
+        "chefReply": null
+      }
+    ],
+    "f-chicken-biryani": [
+      {
+        "id": "rev-3",
+        "userName": "Ananya Guha",
+        "userAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80",
+        "rating": 5,
+        "comment": "The saffron aroma hits you the moment you open the earthen seal! Long grain basmati is so fluffy.",
+        "date": "3 hours ago",
+        "likes": 21,
+        "chefReply": "Glad you loved the dum sealing technique Ananya! ✨"
+      }
+    ]
+  },
+  "partners": [
+    {
+      "id": "drv-sujay",
+      "name": "Sujay Bhunia",
+      "phone": "+917384424220",
+      "displayPhone": "+91 73844 24220",
+      "rating": 5,
+      "vehicleNumber": "WB-34-BZ-5521",
+      "zone": "Koramangala / Salt Lake Hub",
+      "basePay": 45,
+      "photo": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80",
+      "isActive": true,
+      "isOnline": false,
+      "currentLocation": null,
+      "lastSeenAt": "2026-12-12T20:18:18.573Z"
+    },
+    {
+      "id": "drv-souvik",
+      "name": "Souvik Manna",
+      "phone": "+918617021429",
+      "displayPhone": "+91 86170 21429",
+      "rating": 4.9,
+      "vehicleNumber": "WB-26-AK-1042",
+      "zone": "Indiranagar / Park Street Hub",
+      "basePay": 45,
+      "photo": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=200&q=80",
+      "isActive": true,
+      "isOnline": true,
+      "currentLocation": null,
+      "lastSeenAt": "2026-12-12T20:04:45.555Z"
+    },
+    {
+      "id": "drv-kaju",
+      "name": "Kaju",
+      "phone": "+917001948107",
+      "displayPhone": "+91 70019 48107",
+      "rating": 4.9,
+      "vehicleNumber": "WB-34-KJ-1003",
+      "zone": "Zone 3 Hub",
+      "basePay": 45,
+      "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+      "isActive": true,
+      "isOnline": true,
+      "currentLocation": null,
+      "lastSeenAt": "2026-12-12T20:18:55.786Z"
+    },
+    {
+      "id": "drv-laxmi",
+      "name": "Laxmi",
+      "phone": "+917719259908",
+      "displayPhone": "+91 77192 59908",
+      "rating": 4.9,
+      "vehicleNumber": "WB-34-LX-1004",
+      "zone": "Zone 4 Hub",
+      "basePay": 45,
+      "photo": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80",
+      "isActive": true,
+      "isOnline": true,
+      "currentLocation": null,
+      "lastSeenAt": "2026-12-12T20:04:45.555Z"
+    },
+    {
+      "id": "drv-sekhar",
+      "name": "Sekhar Bag",
+      "phone": "+917407736228",
+      "displayPhone": "+91 74077 36228",
+      "rating": 4.9,
+      "vehicleNumber": "WB-34-SK-1005",
+      "zone": "Zone 5 Hub",
+      "basePay": 45,
+      "photo": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80",
+      "isActive": true,
+      "isOnline": true,
+      "currentLocation": null,
+      "lastSeenAt": "2026-12-12T20:04:45.555Z"
+    }
+  ]
+}
