@@ -47,7 +47,7 @@ export const Checkout = () => {
   const handlePlaceOrder = async (e) => {
     e.preventDefault();
     if (cart.length === 0) {
-      navigate('/explore');
+      navigate('/customer/explore');
       return;
     }
 
@@ -67,7 +67,7 @@ export const Checkout = () => {
       );
 
       setIsProcessing(false);
-      navigate('/order-tracking');
+      navigate('/customer/order-tracking');
     } catch (err) {
       console.error('Order checkout error:', err);
       setIsProcessing(false);
@@ -79,7 +79,7 @@ export const Checkout = () => {
     return (
       <div style={{ textAlign: 'center', padding: '80px 20px' }}>
         <h2>Your cart is empty</h2>
-        <Link to="/explore" className="btn-primary" style={{ marginTop: '20px' }}>
+        <Link to="/customer/explore" className="btn-primary" style={{ marginTop: '20px' }}>
           Back to Food Discovery
         </Link>
       </div>
@@ -90,7 +90,7 @@ export const Checkout = () => {
     <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '24px 20px' }}>
       {/* Back Button */}
       <Link
-        to="/cart"
+        to="/customer/cart"
         style={{
           display: 'inline-flex',
           alignItems: 'center',

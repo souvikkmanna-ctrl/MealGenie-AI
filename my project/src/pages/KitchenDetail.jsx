@@ -50,7 +50,7 @@ export const KitchenDetail = () => {
     return (
       <div style={{ textAlign: 'center', padding: '100px 20px' }}>
         <h2>Kitchen not found</h2>
-        <Link to="/cloud-kitchens" className="btn-primary" style={{ marginTop: '20px' }}>
+        <Link to="/customer/cloud-kitchens" className="btn-primary" style={{ marginTop: '20px' }}>
           Back to Cloud Kitchens
         </Link>
       </div>
@@ -61,7 +61,7 @@ export const KitchenDetail = () => {
     <div style={{ maxWidth: '1360px', margin: '0 auto', padding: '20px' }}>
       {/* Back Button */}
       <Link
-        to="/cloud-kitchens"
+        to="/customer/cloud-kitchens"
         style={{
           display: 'inline-flex',
           alignItems: 'center',

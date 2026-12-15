@@ -3,14 +3,24 @@ import crypto from 'crypto';
 import { readDB, writeDB } from '../db.js';
 import { JWT_SECRET } from '../middleware/auth.js';
 import {
+  issuePartnerJwt,
+  setPartnerCookie,
+  clearPartnerCookie,
+  verifyPartnerToken
+} from '../middleware/partnerAuth.js';
+import {
   ensurePartnersInDB,
   getPartnersFromDB,
-  findPartnerInDB
+  findPartnerInDB,
+  findPartnerByPhone,
+  normalizeIndianPhone
 } from '../config/deliveryPartners.js';
 import {
   createAssignedPartnerToken,
   createOfferToken,
-  verifyDeliveryToken
+  verifyDeliveryToken,
+  sendPartnerLoginOtpSms,
+  getSmsProviderStatus
 } from '../services/smsService.js';
 import {
   broadcastAdminEvent,
@@ -28,6 +38,10 @@ const router = express.Router();
 
 // Atomic in-memory lock per orderId so simultaneous requests cannot claim the same order
 const inFlightAcceptLocks = new Set();
+const partnerOtpStore = new Map();
+
+const hashPartnerOtp = (otp, salt) =>
+  crypto.createHmac('sha256', JWT_SECRET).update(`partner_login:${otp}:${salt}`).digest('hex');
 
 const STAGE_TITLES = {
   1: 'Order Placed',
@@ -201,6 +215,141 @@ const claimOrderForPartner = async (orderId, partnerId) => {
 };
 
 // ============================================================
+// 0. DELIVERY PARTNER AUTHENTICATION (PHONE + OTP)
+// ============================================================
+router.post('/auth/send-otp', async (req, res) => {
+  const { phone } = req.body || {};
+  const tenDigits = normalizeIndianPhone(phone);
+  if (tenDigits.length !== 10) {
+    return res.status(400).json({
+      success: false,
+      message: 'Please enter a valid 10-digit registered partner mobile number.'
+    });
+  }
+
+  const db = readDB();
+  const partner = findPartnerByPhone(db, phone);
+  if (!partner) {
+    return res.status(404).json({
+      success: false,
+      message: 'No MealGenie delivery partner is registered with this mobile number.'
+    });
+  }
+
+  if (!partner.isActive) {
+    return res.status(403).json({
+      success: false,
+      deactivated: true,
+      message: 'Your delivery partner account has been deactivated by Admin.'
+    });
+  }
+
+  const otp = crypto.randomInt(100000, 1000000).toString();
+  const salt = crypto.randomBytes(12).toString('hex');
+  partnerOtpStore.set(tenDigits, {
+    hash: hashPartnerOtp(otp, salt),
+    salt,
+    partnerId: partner.id,
+    expiresAt: Date.now() + 5 * 60 * 1000,
+    attempts: 0
+  });
+
+  const smsRes = await sendPartnerLoginOtpSms(partner, otp);
+  const smsStatus = getSmsProviderStatus();
+  const exposeTestOtp = !smsStatus.configured || process.env.ALLOW_TEST_OTP === 'true';
+
+  return res.json({
+    success: true,
+    message: smsRes.delivered
+      ? `OTP sent via SMS to ${partner.displayPhone}`
+      : `Demo Mode: OTP generated for ${partner.name} (${partner.displayPhone})`,
+    partnerPreview: {
+      id: partner.id,
+      name: partner.name,
+      displayPhone: partner.displayPhone
+    },
+    ...(exposeTestOtp ? { testOtp: otp } : {})
+  });
+});
+
+router.post('/auth/verify-otp', (req, res) => {
+  const { phone, otp } = req.body || {};
+  const tenDigits = normalizeIndianPhone(phone);
+  const cleanOtp = String(otp || '').trim();
+
+  if (tenDigits.length !== 10 || !/^\d{6}$/.test(cleanOtp)) {
+    return res.status(400).json({
+      success: false,
+      message: 'Enter a valid 10-digit mobile number and 6-digit OTP.'
+    });
+  }
+
+  const entry = partnerOtpStore.get(tenDigits);
+  if (!entry || Date.now() > entry.expiresAt) {
+    partnerOtpStore.delete(tenDigits);
+    return res.status(401).json({
+      success: false,
+      message: 'OTP expired or not requested. Please request a new OTP.'
+    });
+  }
+
+  entry.attempts += 1;
+  if (entry.attempts > 5) {
+    partnerOtpStore.delete(tenDigits);
+    return res.status(429).json({
+      success: false,
+      message: 'Too many failed attempts. Please request a new OTP.'
+    });
+  }
+
+  const computed = Buffer.from(hashPartnerOtp(cleanOtp, entry.salt));
+  const stored = Buffer.from(entry.hash);
+  if (computed.length !== stored.length || !crypto.timingSafeEqual(computed, stored)) {
+    return res.status(401).json({
+      success: false,
+      message: 'Incorrect OTP. Please try again.'
+    });
+  }
+
+  partnerOtpStore.delete(tenDigits);
+
+  const db = readDB();
+  const partner = findPartnerInDB(db, entry.partnerId);
+  if (!partner) {
+    return res.status(404).json({ success: false, message: 'Delivery partner not found.' });
+  }
+  if (!partner.isActive) {
+    return res.status(403).json({
+      success: false,
+      deactivated: true,
+      message: 'Your delivery partner account has been deactivated by Admin.'
+    });
+  }
+
+  const token = issuePartnerJwt(partner);
+  setPartnerCookie(res, token);
+
+  return res.json({
+    success: true,
+    message: `Welcome back, ${partner.name}!`,
+    token,
+    partner
+  });
+});
+
+router.get('/auth/me', verifyPartnerToken, (req, res) => {
+  res.json({
+    success: true,
+    partner: req.partner
+  });
+});
+
+router.post('/auth/logout', (req, res) => {
+  clearPartnerCookie(res);
+  res.json({ success: true, message: 'Partner logged out.' });
+});
+
+// ============================================================
 // 1. REAL-TIME SSE STREAMS (ADMIN MONITORING & PER-ORDER)
 // ============================================================
 router.get('/stream/all', (req, res) => {
@@ -247,10 +396,16 @@ router.get('/partner/:partnerId/dashboard', (req, res) => {
     o => o.driver?.id === partner.id && o.stage < 7
   );
 
-  // Open pending orders (only visible if partner is Active AND Online)
+  // Open pending orders (only visible if partner is Active AND Online, and not rejected by this partner)
   const openOrders = partner.isActive && partner.isOnline
     ? db.orders
-        .filter(o => o.assignmentStatus === 'pending_acceptance' && !o.driver && o.stage < 7)
+        .filter(
+          o =>
+            o.assignmentStatus === 'pending_acceptance' &&
+            !o.driver &&
+            o.stage < 7 &&
+            !(Array.isArray(o.rejectedByPartnerIds) && o.rejectedByPartnerIds.includes(partner.id))
+        )
         .map(o => ({
           ...sanitizeOrderForPartner(o),
           offerToken: createOfferToken(o.id, partner.id)
@@ -303,6 +458,78 @@ router.patch('/partner/:partnerId/online', (req, res) => {
 
 router.post('/partner/:partnerId/claim/:orderId', async (req, res) => {
   const result = await claimOrderForPartner(req.params.orderId, req.params.partnerId);
+  return res.status(result.status).json(result.body);
+});
+
+// Reject / decline a delivery request for a specific partner
+const rejectOrderForPartner = (orderId, partnerId) => {
+  const db = readDB();
+  const partner = findPartnerInDB(db, partnerId);
+  if (!partner) {
+    return { status: 404, body: { success: false, message: 'Delivery partner not found.' } };
+  }
+
+  const idx = db.orders.findIndex(o => o.id === orderId);
+  if (idx === -1) {
+    return { status: 404, body: { success: false, message: 'Order not found.' } };
+  }
+
+  const order = db.orders[idx];
+  if (order.driver?.id === partner.id) {
+    return {
+      status: 400,
+      body: { success: false, message: 'Order is already assigned to you.' }
+    };
+  }
+
+  if (!Array.isArray(order.rejectedByPartnerIds)) {
+    order.rejectedByPartnerIds = [];
+  }
+  if (!order.rejectedByPartnerIds.includes(partner.id)) {
+    order.rejectedByPartnerIds.push(partner.id);
+  }
+
+  if (Array.isArray(order.demoSmsLinks)) {
+    order.demoSmsLinks = order.demoSmsLinks.map(link =>
+      link.partnerId === partner.id ? { ...link, offerStatus: 'rejected' } : link
+    );
+  }
+
+  db.orders[idx] = order;
+  writeDB(db);
+  broadcastOrderEvent(order.id, 'offer_rejected', sanitizeOrderForStream(order));
+
+  return {
+    status: 200,
+    body: {
+      success: true,
+      message: `Order #${order.id} declined. It remains open for other online partners.`
+    }
+  };
+};
+
+router.post('/partner/:partnerId/reject/:orderId', (req, res) => {
+  const result = rejectOrderForPartner(req.params.orderId, req.params.partnerId);
+  return res.status(result.status).json(result.body);
+});
+
+router.post('/reject/:token', (req, res) => {
+  let decoded;
+  try {
+    decoded = verifyDeliveryToken(req.params.token);
+  } catch {
+    return res.status(401).json({
+      success: false,
+      expired: true,
+      message: 'Offer link is invalid or expired.'
+    });
+  }
+
+  if (!decoded?.orderId || !decoded?.partnerId) {
+    return res.status(400).json({ success: false, message: 'Invalid delivery offer token.' });
+  }
+
+  const result = rejectOrderForPartner(decoded.orderId, decoded.partnerId);
   return res.status(result.status).json(result.body);
 });
 

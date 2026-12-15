@@ -1,8 +1,7 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { deliveryApi } from '../services/api';
+import { deliveryApi } from '../services/deliveryApi';
 import {
-  Bike,
   MapPin,
   CheckCircle2,
   AlertTriangle,
@@ -16,7 +15,8 @@ import {
   Play,
   Square,
   RefreshCw,
-  IndianRupee
+  IndianRupee,
+  XCircle
 } from 'lucide-react';
 
 const SIMULATED_ROUTE_GPS = [
@@ -28,7 +28,7 @@ const SIMULATED_ROUTE_GPS = [
   { lat: 12.9716, lng: 77.6448, progress: 100, speed: 0 }
 ];
 
-export const AcceptOfferPage = () => {
+export const DeliveryAcceptOffer = () => {
   const { token } = useParams();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -45,7 +45,7 @@ export const AcceptOfferPage = () => {
   const [otpInput, setOtpInput] = useState('');
   const [otpError, setOtpError] = useState('');
 
-  const loadOffer = async () => {
+  const loadOffer = useCallback(async () => {
     setLoading(true);
     setError('');
     try {
@@ -58,16 +58,19 @@ export const AcceptOfferPage = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [token]);
 
   useEffect(() => {
-    loadOffer();
+    const initialTimer = setTimeout(() => {
+      loadOffer();
+    }, 0);
     return () => {
+      clearTimeout(initialTimer);
       if (watchIdRef.current !== null && navigator.geolocation) {
         navigator.geolocation.clearWatch(watchIdRef.current);
       }
     };
-  }, [token]);
+  }, [loadOffer]);
 
   const handleAccept = async () => {
     setBusy(true);
@@ -81,6 +84,21 @@ export const AcceptOfferPage = () => {
     } catch (err) {
       setError(err.message);
       await loadOffer();
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleReject = async () => {
+    setBusy(true);
+    setError('');
+    setNotice('');
+    try {
+      const res = await deliveryApi.rejectOffer(token);
+      setNotice(res.message || 'Delivery request declined.');
+      await loadOffer();
+    } catch (err) {
+      setError(err.message);
     } finally {
       setBusy(false);
     }
@@ -144,7 +162,7 @@ export const AcceptOfferPage = () => {
       heading: 45,
       routeProgress: point.progress
     });
-    setSimStep(s => Math.min(SIMULATED_ROUTE_GPS.length - 1, s + 1));
+    setSimStep((s) => Math.min(SIMULATED_ROUTE_GPS.length - 1, s + 1));
     setNotice(`GPS updated (${point.lat.toFixed(4)}, ${point.lng.toFixed(4)}) • ${point.progress}%`);
     setBusy(false);
   };
@@ -168,7 +186,7 @@ export const AcceptOfferPage = () => {
     setOtpError('');
     const clean = otpInput.replace(/\D/g, '');
     if (clean.length !== 4) {
-      setOtpError('Enter the 4-digit OTP shown on the customer’s tracking page.');
+      setOtpError('Enter the 4-digit OTP shown on the customer tracking page.');
       return;
     }
     setBusy(true);
@@ -208,13 +226,13 @@ export const AcceptOfferPage = () => {
             <img src={partner.photo} alt={partner.name} style={{ width: '44px', height: '44px', borderRadius: '50%', objectFit: 'cover' }} />
             <div>
               <div style={{ fontWeight: 800, fontSize: '1.05rem' }}>{partner.name}</div>
-              <div style={{ fontSize: '0.78rem', color: 'var(--muted)' }}>
+              <div style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
                 {partner.vehicleNumber} • {partner.displayPhone}
               </div>
             </div>
           </div>
           <Link
-            to={`/partner/${partner.id}`}
+            to="/delivery"
             style={{
               padding: '8px 14px',
               borderRadius: '10px',
@@ -228,7 +246,7 @@ export const AcceptOfferPage = () => {
               gap: '5px'
             }}
           >
-            <IndianRupee size={14} /> My Earnings Dashboard
+            <IndianRupee size={14} /> Partner Dashboard
           </Link>
         </div>
       )}
@@ -247,22 +265,21 @@ export const AcceptOfferPage = () => {
       )}
 
       {!order ? (
-        <div style={{ background: 'var(--card)', border: '1px solid var(--border)', borderRadius: '16px', padding: '26px', textAlign: 'center' }}>
-          <p style={{ color: 'var(--muted)', marginBottom: '12px' }}>Dispatch offer not found or expired.</p>
-          <Link to="/" style={{ color: 'var(--primary)', fontWeight: 800 }}>Open Partner Dashboard</Link>
+        <div style={{ background: '#121723', border: '1px solid rgba(255,255,255,0.09)', borderRadius: '16px', padding: '26px', textAlign: 'center' }}>
+          <p style={{ color: '#94a3b8', marginBottom: '12px' }}>Dispatch offer not found or expired.</p>
+          <Link to="/delivery" style={{ color: '#ff4d2e', fontWeight: 800 }}>Open Delivery Dashboard</Link>
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          {/* Order Details */}
-          <div style={{ background: 'var(--card)', border: '1px solid var(--border)', borderRadius: '18px', padding: '20px' }}>
+          <div style={{ background: '#121723', border: '1px solid rgba(255,255,255,0.09)', borderRadius: '18px', padding: '20px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '14px' }}>
               <div>
-                <div style={{ fontSize: '0.7rem', color: 'var(--muted)', fontWeight: 800 }}>ORDER ID</div>
+                <div style={{ fontSize: '0.7rem', color: '#94a3b8', fontWeight: 800 }}>ORDER ID</div>
                 <div style={{ fontSize: '1.3rem', fontWeight: 900 }}>#{order.id}</div>
               </div>
               <div style={{ textAlign: 'right' }}>
-                <div style={{ fontSize: '0.7rem', color: 'var(--muted)', fontWeight: 800 }}>YOUR PAYOUT</div>
-                <div style={{ fontSize: '1.25rem', fontWeight: 900, color: 'var(--green)' }}>
+                <div style={{ fontSize: '0.7rem', color: '#94a3b8', fontWeight: 800 }}>YOUR PAYOUT</div>
+                <div style={{ fontSize: '1.25rem', fontWeight: 900, color: '#10b981' }}>
                   ₹{order.partnerEarning?.totalEarning || 65}
                 </div>
               </div>
@@ -272,23 +289,23 @@ export const AcceptOfferPage = () => {
               <div style={{ display: 'flex', gap: '9px' }}>
                 <Store size={16} color="#ff7a59" style={{ flexShrink: 0, marginTop: '2px' }} />
                 <div>
-                  <div style={{ fontSize: '0.7rem', color: 'var(--muted)', fontWeight: 700 }}>PICKUP KITCHEN</div>
+                  <div style={{ fontSize: '0.7rem', color: '#94a3b8', fontWeight: 700 }}>PICKUP KITCHEN</div>
                   <div style={{ fontWeight: 700 }}>{order.kitchenName}</div>
                 </div>
               </div>
               <div style={{ display: 'flex', gap: '9px' }}>
                 <MapPin size={16} color="#10b981" style={{ flexShrink: 0, marginTop: '2px' }} />
                 <div>
-                  <div style={{ fontSize: '0.7rem', color: 'var(--muted)', fontWeight: 700 }}>DELIVER TO</div>
+                  <div style={{ fontSize: '0.7rem', color: '#94a3b8', fontWeight: 700 }}>DELIVER TO</div>
                   <div style={{ color: '#e2e8f0' }}>{order.deliveryAddress}</div>
                 </div>
               </div>
               <div style={{ display: 'flex', gap: '9px' }}>
                 <Package size={16} color="#8b5cf6" style={{ flexShrink: 0, marginTop: '2px' }} />
                 <div>
-                  <div style={{ fontSize: '0.7rem', color: 'var(--muted)', fontWeight: 700 }}>ORDER VALUE ₹{order.totalAmount} • {order.paymentMethod}</div>
+                  <div style={{ fontSize: '0.7rem', color: '#94a3b8', fontWeight: 700 }}>ORDER VALUE ₹{order.totalAmount} • {order.paymentMethod}</div>
                   <div style={{ color: '#cbd5e1', fontSize: '0.82rem' }}>
-                    {order.items?.map(it => `${it.quantity}x ${it.food?.name || 'Dish'}`).join(', ')}
+                    {order.items?.map((it) => `${it.quantity}x ${it.food?.name || 'Dish'}`).join(', ')}
                   </div>
                 </div>
               </div>
@@ -307,16 +324,26 @@ export const AcceptOfferPage = () => {
                 ⚡ FIRST-ACCEPT-WINS DISPATCH
               </div>
               <p style={{ fontSize: '0.84rem', color: '#cbd5e1', marginBottom: '14px' }}>
-                Tap Accept immediately to lock this order before the other 4 partners.
+                Accept this order to assign it to you, or reject it to pass to other partners.
               </p>
-              <button
-                type="button"
-                disabled={busy}
-                onClick={handleAccept}
-                style={{ width: '100%', padding: '14px', borderRadius: '12px', border: 'none', background: 'linear-gradient(135deg, #10b981, #059669)', color: '#fff', fontWeight: 900, fontSize: '0.96rem', cursor: 'pointer' }}
-              >
-                {busy ? 'Claiming...' : '✅ Accept Order Now'}
-              </button>
+              <div style={{ display: 'flex', gap: '10px' }}>
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={handleReject}
+                  style={{ flex: '0 0 120px', padding: '14px', borderRadius: '12px', border: '1px solid rgba(239,68,68,0.45)', background: 'rgba(239,68,68,0.15)', color: '#fca5a5', fontWeight: 800, fontSize: '0.9rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '5px' }}
+                >
+                  <XCircle size={15} /> Reject
+                </button>
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={handleAccept}
+                  style={{ flex: 1, padding: '14px', borderRadius: '12px', border: 'none', background: 'linear-gradient(135deg, #10b981, #059669)', color: '#fff', fontWeight: 900, fontSize: '0.96rem', cursor: 'pointer' }}
+                >
+                  {busy ? 'Claiming...' : '✅ Accept Order Now'}
+                </button>
+              </div>
             </div>
           )}
 
@@ -340,7 +367,7 @@ export const AcceptOfferPage = () => {
                     You earned <strong>₹{order.partnerEarning?.totalEarning || 65}</strong> for Order #{order.id}.
                   </p>
                   <Link
-                    to={`/partner/${partner?.id}`}
+                    to="/delivery"
                     style={{ display: 'inline-block', padding: '10px 18px', borderRadius: '10px', background: '#10b981', color: '#fff', fontWeight: 800, fontSize: '0.84rem' }}
                   >
                     View Earnings Dashboard →
@@ -348,7 +375,7 @@ export const AcceptOfferPage = () => {
                 </div>
               ) : (
                 <>
-                  <div style={{ background: 'var(--card)', border: '1px solid rgba(139,92,246,0.35)', borderRadius: '18px', padding: '18px' }}>
+                  <div style={{ background: '#121723', border: '1px solid rgba(139,92,246,0.35)', borderRadius: '18px', padding: '18px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
                       <span style={{ fontWeight: 800, display: 'flex', alignItems: 'center', gap: '7px' }}>
                         <Radio size={17} color={gpsActive ? '#10b981' : '#8b5cf6'} /> Live GPS Broadcaster
@@ -373,7 +400,7 @@ export const AcceptOfferPage = () => {
                     </div>
                   </div>
 
-                  <div style={{ background: 'var(--card)', border: '1px solid var(--border)', borderRadius: '18px', padding: '18px' }}>
+                  <div style={{ background: '#121723', border: '1px solid rgba(255,255,255,0.09)', borderRadius: '18px', padding: '18px' }}>
                     <div style={{ fontWeight: 800, marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '7px' }}>
                       <Clock size={16} color="#ff7a59" /> Stage ({order.stage}/7)
                     </div>
@@ -383,15 +410,15 @@ export const AcceptOfferPage = () => {
                         { s: 4, label: '4. Packed' },
                         { s: 5, label: '5. Picked Up' },
                         { s: 6, label: '6. On the Way' }
-                      ].map(it => (
-                        <button key={it.s} type="button" disabled={busy} onClick={() => handleStage(it.s)} style={{ padding: '10px', borderRadius: '10px', border: order.stage === it.s ? '1.5px solid #ff4d2e' : '1px solid var(--border)', background: order.stage === it.s ? 'rgba(255,77,46,0.18)' : 'rgba(255,255,255,0.04)', color: '#fff', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer' }}>
+                      ].map((it) => (
+                        <button key={it.s} type="button" disabled={busy} onClick={() => handleStage(it.s)} style={{ padding: '10px', borderRadius: '10px', border: order.stage === it.s ? '1.5px solid #ff4d2e' : '1px solid rgba(255,255,255,0.09)', background: order.stage === it.s ? 'rgba(255,77,46,0.18)' : 'rgba(255,255,255,0.04)', color: '#fff', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer' }}>
                           {it.label}
                         </button>
                       ))}
                     </div>
                   </div>
 
-                  <div style={{ background: 'var(--card)', border: '1px solid rgba(16,185,129,0.35)', borderRadius: '18px', padding: '18px' }}>
+                  <div style={{ background: '#121723', border: '1px solid rgba(16,185,129,0.35)', borderRadius: '18px', padding: '18px' }}>
                     <div style={{ fontWeight: 800, marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '7px' }}>
                       <KeyRound size={17} color="#10b981" /> Customer OTP Delivery Verification
                     </div>
@@ -403,7 +430,7 @@ export const AcceptOfferPage = () => {
                         value={otpInput}
                         onChange={(e) => { setOtpInput(e.target.value.replace(/\D/g, '')); setOtpError(''); }}
                         placeholder="4-digit OTP"
-                        style={{ flex: '1 1 120px', padding: '11px', borderRadius: '10px', background: 'rgba(255,255,255,0.06)', border: '1px solid var(--border)', color: '#fff', fontSize: '1.1rem', fontWeight: 900, textAlign: 'center', letterSpacing: '0.25em' }}
+                        style={{ flex: '1 1 120px', padding: '11px', borderRadius: '10px', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.09)', color: '#fff', fontSize: '1.1rem', fontWeight: 900, textAlign: 'center', letterSpacing: '0.25em' }}
                       />
                       <button type="submit" disabled={busy} style={{ flex: '1 1 170px', padding: '11px 16px', borderRadius: '10px', border: 'none', background: 'linear-gradient(135deg, #10b981, #059669)', color: '#fff', fontWeight: 800, cursor: 'pointer' }}>
                         {busy ? 'Verifying...' : 'Verify OTP & Deliver'}

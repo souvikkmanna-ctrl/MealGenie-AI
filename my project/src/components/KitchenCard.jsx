@@ -25,7 +25,7 @@ export const KitchenCard = ({ kitchen }) => {
         cursor: 'pointer',
         position: 'relative'
       }}
-      onClick={() => navigate(`/kitchen/${kitchen.id}`)}
+      onClick={() => navigate(`/customer/kitchen/${kitchen.id}`)}
       onMouseEnter={(e) => {
         e.currentTarget.style.transform = 'translateY(-6px)';
         e.currentTarget.style.borderColor = 'rgba(16, 185, 129, 0.4)';
@@ -120,7 +120,7 @@ export const KitchenCard = ({ kitchen }) => {
           <div
             onClick={(e) => {
               e.stopPropagation();
-              navigate('/kitchen-cam');
+              navigate('/customer/kitchen-cam');
             }}
             style={{
               background: 'rgba(239, 68, 68, 0.92)',

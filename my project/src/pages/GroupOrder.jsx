@@ -113,7 +113,7 @@ export const GroupOrder = () => {
     });
     confetti({ particleCount: 90, spread: 60 });
     showToast(`Merged all ${participants.length} members' items into cart!`, 'success');
-    navigate('/cart');
+    navigate('/customer/cart');
   };
 
   return (

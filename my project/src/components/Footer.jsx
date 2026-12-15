@@ -100,12 +100,12 @@ export const Footer = () => {
           <div>
             <h4 style={{ color: '#fff', fontSize: '0.95rem', fontWeight: 700, marginBottom: '16px' }}>Explore Genie</h4>
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.88rem' }}>
-              <li><Link to="/explore" style={{ transition: 'color 0.15s' }}>All 100+ Food Items</Link></li>
-              <li><Link to="/cloud-kitchens">Cloud Kitchens Hub</Link></li>
-              <li><Link to="/ai-genie" style={{ color: '#c4b5fd' }}>✨ AI Genie Food Advisor</Link></li>
-              <li><Link to="/food-dna">🧬 Food DNA Profile</Link></li>
-              <li><Link to="/food-battle">⚔️ Food Battle (Dish Comparison)</Link></li>
-              <li><Link to="/meal-planner">📅 AI Meal Planner</Link></li>
+              <li><Link to="/customer/explore" style={{ transition: 'color 0.15s' }}>All 100+ Food Items</Link></li>
+              <li><Link to="/customer/cloud-kitchens">Cloud Kitchens Hub</Link></li>
+              <li><Link to="/customer/ai-genie" style={{ color: '#c4b5fd' }}>✨ AI Genie Food Advisor</Link></li>
+              <li><Link to="/customer/food-dna">🧬 Food DNA Profile</Link></li>
+              <li><Link to="/customer/food-battle">⚔️ Food Battle (Dish Comparison)</Link></li>
+              <li><Link to="/customer/meal-planner">📅 AI Meal Planner</Link></li>
             </ul>
           </div>
 
@@ -113,11 +113,11 @@ export const Footer = () => {
           <div>
             <h4 style={{ color: '#fff', fontSize: '0.95rem', fontWeight: 700, marginBottom: '16px' }}>Innovations</h4>
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.88rem' }}>
-              <li><Link to="/group-order">Group Food Mode & Split Bill</Link></li>
-              <li><Link to="/offers">Genie Deals & Discounts</Link></li>
-              <li><Link to="/explore?filter=healthy">Macro-Counted Health Bowls</Link></li>
-              <li><Link to="/explore?filter=bengali">Authentic Bengali Heritage</Link></li>
-              <li><Link to="/orders">Live Multi-Stage Order Tracking</Link></li>
+              <li><Link to="/customer/group-order">Group Food Mode & Split Bill</Link></li>
+              <li><Link to="/customer/offers">Genie Deals & Discounts</Link></li>
+              <li><Link to="/customer/explore?filter=healthy">Macro-Counted Health Bowls</Link></li>
+              <li><Link to="/customer/explore?filter=bengali">Authentic Bengali Heritage</Link></li>
+              <li><Link to="/customer/orders">Live Multi-Stage Order Tracking</Link></li>
             </ul>
           </div>
 

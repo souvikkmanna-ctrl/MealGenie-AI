@@ -167,6 +167,9 @@ export const api = {
   getFoodComments: (foodId) => request(`/comments/${foodId}`),
   postFoodComment: (foodId, commentData) => request(`/comments/${foodId}`, { method: 'POST', body: JSON.stringify(commentData) }),
 
+  // Catalog (Kitchens & Foods synced with Admin)
+  getCatalog: () => request('/catalog'),
+
   // Health
   checkHealth: () => request('/health')
 };

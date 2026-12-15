@@ -56,7 +56,7 @@ export const Login = ({ initialMode = 'otp' }) => {
   // Redirect home if already authenticated
   useEffect(() => {
     if (isLoggedIn && currentUser) {
-      navigate('/', { replace: true });
+      navigate('/customer', { replace: true });
     }
   }, [isLoggedIn, currentUser, navigate]);
 
@@ -121,9 +121,10 @@ export const Login = ({ initialMode = 'otp' }) => {
 
   const digitInputRefs = useRef([]);
   const redirectPath =
-    location.state?.from && location.state.from !== '/login' && location.state.from !== '/signup'
+    location.state?.from &&
+    !['/customer/login', '/customer/signup', '/customer/signin', '/customer/register', '/login', '/signup'].includes(location.state.from)
       ? location.state.from
-      : '/';
+      : '/customer';
 
   // 60-Second Cooldown Timer for OTP Resend
   useEffect(() => {
@@ -882,12 +883,12 @@ export const Login = ({ initialMode = 'otp' }) => {
               <div style={{ textAlign: 'center', marginTop: '14px', fontSize: '0.8rem', color: '#475569' }}>
                 New to MEALGENIE AI?{' '}
                 <Link
-                  to="/signup"
+                  to="/customer/signup"
                   onClick={(e) => {
                     e.preventDefault();
                     setServerError('');
                     setAuthMode('signup');
-                    navigate('/signup');
+                    navigate('/customer/signup');
                   }}
                   style={{ color: '#c25e00', fontWeight: 800, textDecoration: 'none' }}
                 >
@@ -1306,12 +1307,12 @@ export const Login = ({ initialMode = 'otp' }) => {
               <div style={{ textAlign: 'center', marginTop: '14px', fontSize: '0.8rem', color: '#475569' }}>
                 Already have an account?{' '}
                 <Link
-                  to="/login"
+                  to="/customer/login"
                   onClick={(e) => {
                     e.preventDefault();
                     setServerError('');
                     setAuthMode('otp');
-                    navigate('/login');
+                    navigate('/customer/login');
                   }}
                   style={{ color: '#c25e00', fontWeight: 800, textDecoration: 'none' }}
                 >

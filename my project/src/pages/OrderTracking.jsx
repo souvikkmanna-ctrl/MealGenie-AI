@@ -193,7 +193,7 @@ export const OrderTracking = () => {
     return (
       <div style={{ textAlign: 'center', padding: '100px 20px' }}>
         <h2>No active orders found</h2>
-        <Link to="/explore" className="btn-primary" style={{ marginTop: '20px' }}>
+        <Link to="/customer/explore" className="btn-primary" style={{ marginTop: '20px' }}>
           Start an Order
         </Link>
       </div>

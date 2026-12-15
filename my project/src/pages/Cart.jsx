@@ -14,13 +14,17 @@ import {
   CheckCircle2,
   Sparkles,
   Percent,
-  X
+  X,
+  Clock,
+  RotateCcw
 } from 'lucide-react';
 
 export const Cart = () => {
   const navigate = useNavigate();
   const {
     cart,
+    orders,
+    reorder,
     removeFromCart,
     updateQuantity,
     clearCart,
@@ -78,14 +82,51 @@ export const Cart = () => {
             Looks like you haven't added any AI-curated delicious dishes yet. Let's find something you'll love!
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: '14px', flexWrap: 'wrap' }}>
-            <Link to="/explore" className="btn-primary">
+            <Link to="/customer/explore" className="btn-primary">
               Explore 100+ Foods <ArrowRight size={16} />
             </Link>
-            <Link to="/ai-genie" className="btn-ai">
+            <Link to="/customer/ai-genie" className="btn-ai">
               <Sparkles size={16} /> Ask AI Genie
+            </Link>
+            <Link to="/customer/orders" className="btn-secondary">
+              <Clock size={16} /> Order History ({orders?.length || 0})
             </Link>
           </div>
         </div>
+
+        {orders?.length > 0 && (
+          <div style={{ marginTop: '28px', textAlign: 'left', background: 'var(--bg-secondary)', border: '1px solid var(--border-light)', borderRadius: 'var(--radius-xl)', padding: '24px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '10px' }}>
+              <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#fff', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <Clock size={18} color="var(--primary)" /> Order Again from Your History
+              </h3>
+              <Link to="/customer/orders" style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '0.85rem' }}>
+                View Full History Dashboard →
+              </Link>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '12px' }}>
+              {orders.slice(0, 3).map(order => (
+                <div key={order.id} style={{ padding: '14px', borderRadius: 'var(--radius-lg)', background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border-light)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 800, fontSize: '0.92rem', color: '#fff' }}>
+                    <span>{order.kitchenName}</span>
+                    <span style={{ color: 'var(--primary)' }}>₹{order.totalAmount}</span>
+                  </div>
+                  <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                    {order.items?.map(i => `${i.quantity}x ${i.food?.name}`).join(', ')}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => reorder(order.id)}
+                    className="btn-secondary"
+                    style={{ marginTop: 'auto', padding: '7px 12px', fontSize: '0.78rem', justifyContent: 'center' }}
+                  >
+                    <RotateCcw size={13} /> 1-Click Reorder
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     );
   }
@@ -270,7 +311,7 @@ export const Cart = () => {
               </div>
             </div>
             {subtotal < 199 && (
-              <Link to="/explore" style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--primary)', textDecoration: 'none' }}>
+              <Link to="/customer/explore" style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--primary)', textDecoration: 'none' }}>
                 + Add Items
               </Link>
             )}
@@ -469,10 +510,30 @@ export const Cart = () => {
             <button
               className="btn-primary"
               style={{ width: '100%', justifyContent: 'center', padding: '14px', fontSize: '1.05rem' }}
-              onClick={() => navigate('/checkout')}
+              onClick={() => navigate('/customer/checkout')}
             >
               Proceed to Checkout • ₹{totalAmount} <ArrowRight size={18} />
             </button>
+
+            <Link
+              to="/customer/orders"
+              style={{
+                marginTop: '12px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '6px',
+                padding: '10px',
+                borderRadius: 'var(--radius-md)',
+                background: 'rgba(255, 255, 255, 0.04)',
+                border: '1px solid var(--border-light)',
+                color: 'var(--text-muted)',
+                fontSize: '0.82rem',
+                fontWeight: 700
+              }}
+            >
+              <Clock size={14} color="#f59e0b" /> View Past Orders &amp; History ({orders?.length || 0})
+            </Link>
           </div>
         </div>
       </div>

@@ -121,7 +121,7 @@ export const Profile = () => {
             <button
               onClick={() => {
                 logout();
-                navigate('/login');
+                navigate('/customer/login');
               }}
               style={{
                 display: 'inline-flex',
@@ -141,7 +141,7 @@ export const Profile = () => {
             </button>
           ) : (
             <Link
-              to="/login"
+              to="/customer/login"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -406,7 +406,7 @@ export const Profile = () => {
             </div>
           </div>
 
-          <Link to="/food-dna" className="btn-ai" style={{ width: '100%', justifyContent: 'center' }}>
+          <Link to="/customer/food-dna" className="btn-ai" style={{ width: '100%', justifyContent: 'center' }}>
             <Dna size={16} /> Open Full Food DNA Profile
           </Link>
         </div>

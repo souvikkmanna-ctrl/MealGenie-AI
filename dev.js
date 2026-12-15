@@ -8,8 +8,8 @@ const __dirname = path.dirname(__filename);
 console.log('\n========================================================');
 console.log('🍲 Starting MealGenie AI (Backend :3001 + Unified App :5173) ...');
 console.log('   • Customer Website : http://localhost:5173/customer');
-console.log('   • Delivery App PWA : http://localhost:5173/delivery');
-console.log('   • Admin (Reserved) : http://localhost:5173/admin');
+console.log('   • Delivery App     : http://localhost:5173/delivery');
+console.log('   • Admin Dashboard  : http://localhost:5173/admin');
 console.log('========================================================\n');
 
 // 1. Launch Backend Server (Port 3001)

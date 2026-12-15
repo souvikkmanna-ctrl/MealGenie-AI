@@ -37,7 +37,9 @@ import confetti from 'canvas-confetti';
 
 export const Home = () => {
   const navigate = useNavigate();
-  const { currentUser, foodDNA, applyCoupon, showToast, openLiveCam, openVoiceAssistant } = useApp();
+  const { currentUser, foodDNA, applyCoupon, showToast, openLiveCam, openVoiceAssistant, foods: ctxFoods, kitchens: ctxKitchens } = useApp();
+  const activeFoods = ctxFoods?.length ? ctxFoods : FOODS_DATA;
+  const activeKitchens = ctxKitchens?.length ? ctxKitchens : KITCHENS_DATA;
 
   const [aiPrompt, setAiPrompt] = useState('');
   const [selectedMood, setSelectedMood] = useState('Happy');
@@ -74,37 +76,37 @@ export const Home = () => {
   const handleAiSearch = (e) => {
     e.preventDefault();
     if (aiPrompt.trim()) {
-      navigate(`/explore?search=${encodeURIComponent(aiPrompt.trim())}`);
+      navigate(`/customer/explore?search=${encodeURIComponent(aiPrompt.trim())}`);
     } else {
-      navigate('/ai-genie');
+      navigate('/customer/ai-genie');
     }
   };
 
   const handleSurpriseMe = () => {
     setIsSpinning(true);
-    const randomIndex = Math.floor(Math.random() * FOODS_DATA.length);
-    const surpriseDish = FOODS_DATA[randomIndex];
+    const randomIndex = Math.floor(Math.random() * activeFoods.length);
+    const surpriseDish = activeFoods[randomIndex];
 
     setTimeout(() => {
       setIsSpinning(false);
       confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } });
       showToast(`✨ Genie Selected: ${surpriseDish.name}!`, 'success', 3500);
-      navigate(`/explore?search=${encodeURIComponent(surpriseDish.name)}`);
+      navigate(`/customer/explore?search=${encodeURIComponent(surpriseDish.name)}`);
     }, 600);
   };
 
   // Curated Food Categories
-  const aiMatches = FOODS_DATA.filter(f => f.aiMatchScore >= 95).slice(0, 8);
-  const trendingFoods = FOODS_DATA.filter(f => f.isBestseller).slice(0, 8);
-  const bengaliSpecials = FOODS_DATA.filter(f => f.cuisine === 'Bengali').slice(0, 8);
-  const chefSpecials = FOODS_DATA.filter(f => f.tags?.includes('Chef Special') || f.tags?.includes('Chef Signature') || f.price >= 349).slice(0, 8);
-  const highProteinFoods = FOODS_DATA.filter(f => parseInt(f.protein) >= 28).slice(0, 8);
-  const pocketFriendly = FOODS_DATA.filter(f => f.price <= 199).slice(0, 8);
-  const midnightCravings = FOODS_DATA.filter(f => f.cuisine === 'Fast Food' || f.category === 'Burgers' || f.category === 'Pizza' || f.category === 'Rolls & Wraps').slice(0, 8);
-  const asianWokStation = FOODS_DATA.filter(f => f.cuisine === 'Chinese' || f.cuisine === 'Pan-Asian' || f.category === 'Dimsum & Momos').slice(0, 8);
-  const sweetTreats = FOODS_DATA.filter(f => f.cuisine === 'Desserts' || f.category === 'Desserts' || f.category === 'Beverages & Shakes').slice(0, 8);
+  const aiMatches = activeFoods.filter(f => f.aiMatchScore >= 95).slice(0, 8);
+  const trendingFoods = activeFoods.filter(f => f.isBestseller).slice(0, 8);
+  const bengaliSpecials = activeFoods.filter(f => f.cuisine === 'Bengali').slice(0, 8);
+  const chefSpecials = activeFoods.filter(f => f.tags?.includes('Chef Special') || f.tags?.includes('Chef Signature') || f.price >= 349).slice(0, 8);
+  const highProteinFoods = activeFoods.filter(f => parseInt(f.protein) >= 28).slice(0, 8);
+  const pocketFriendly = activeFoods.filter(f => f.price <= 199).slice(0, 8);
+  const midnightCravings = activeFoods.filter(f => f.cuisine === 'Fast Food' || f.category === 'Burgers' || f.category === 'Pizza' || f.category === 'Rolls & Wraps').slice(0, 8);
+  const asianWokStation = activeFoods.filter(f => f.cuisine === 'Chinese' || f.cuisine === 'Pan-Asian' || f.category === 'Dimsum & Momos').slice(0, 8);
+  const sweetTreats = activeFoods.filter(f => f.cuisine === 'Desserts' || f.category === 'Desserts' || f.category === 'Beverages & Shakes').slice(0, 8);
 
-  const moodDishes = FOODS_DATA.filter(f => {
+  const moodDishes = activeFoods.filter(f => {
     const currentMoodObj = moods.find(m => m.name === selectedMood);
     return f.tags?.some(tag => tag.toLowerCase().includes(currentMoodObj?.tag.toLowerCase() || 'popular')) || f.rating >= 4.8;
   }).slice(0, 8);
@@ -227,11 +229,11 @@ export const Home = () => {
               {isSpinning ? 'Rolling the Taste Dice...' : 'Surprise Me!'}
             </button>
 
-            <Link to="/food-dna" className="btn-secondary" style={{ background: 'rgba(139, 92, 246, 0.12)', borderColor: 'rgba(139, 92, 246, 0.3)', color: '#c4b5fd' }}>
+            <Link to="/customer/food-dna" className="btn-secondary" style={{ background: 'rgba(139, 92, 246, 0.12)', borderColor: 'rgba(139, 92, 246, 0.3)', color: '#c4b5fd' }}>
               <Dna size={18} /> Taste DNA ({foodDNA.score}/100)
             </Link>
 
-            <Link to="/food-battle" className="btn-secondary" style={{ background: 'rgba(245, 158, 11, 0.12)', borderColor: 'rgba(245, 158, 11, 0.3)', color: '#fcd34d' }}>
+            <Link to="/customer/food-battle" className="btn-secondary" style={{ background: 'rgba(245, 158, 11, 0.12)', borderColor: 'rgba(245, 158, 11, 0.3)', color: '#fcd34d' }}>
               <Swords size={18} /> Food Battle Arena
             </Link>
           </div>
@@ -361,7 +363,7 @@ export const Home = () => {
             <h2 className="section-title">Explore by Cuisine</h2>
             <p className="section-subtitle">Authentic flavors crafted by specialized culinary hubs</p>
           </div>
-          <Link to="/explore" style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
+          <Link to="/customer/explore" style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
             View All <ChevronRight size={16} />
           </Link>
         </div>
@@ -370,7 +372,7 @@ export const Home = () => {
           {cuisineCards.map((c, i) => (
             <Link
               key={i}
-              to={`/explore?cuisine=${encodeURIComponent(c.name)}`}
+              to={`/customer/explore?cuisine=${encodeURIComponent(c.name)}`}
               style={{
                 background: 'var(--bg-secondary)',
                 border: '1px solid var(--border-light)',
@@ -465,7 +467,7 @@ export const Home = () => {
             <h2 className="section-title">90%+ AI Taste Matches</h2>
             <p className="section-subtitle">Dishes with maximum compatibility with your spice & flavor preferences</p>
           </div>
-          <Link to="/explore?filter=ai-matches" style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
+          <Link to="/customer/explore?filter=ai-matches" style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
             View More <ChevronRight size={16} />
           </Link>
         </div>
@@ -487,7 +489,7 @@ export const Home = () => {
             <h2 className="section-title">Trending Bestsellers</h2>
             <p className="section-subtitle">The most ordered and highly rated dishes this week</p>
           </div>
-          <Link to="/explore?filter=bestsellers" style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
+          <Link to="/customer/explore?filter=bestsellers" style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
             View More <ChevronRight size={16} />
           </Link>
         </div>
@@ -509,7 +511,7 @@ export const Home = () => {
             <h2 className="section-title">Chef Specials & Signature Platters</h2>
             <p className="section-subtitle">Exquisite recipes crafted by master executive chefs across cloud kitchens</p>
           </div>
-          <Link to="/explore?tag=Chef%20Special" style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
+          <Link to="/customer/explore?tag=Chef%20Special" style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
             View More <ChevronRight size={16} />
           </Link>
         </div>
@@ -531,7 +533,7 @@ export const Home = () => {
             <h2 className="section-title">Bengali Heritage Specials</h2>
             <p className="section-subtitle">Authentic Shorshe Ilish, Kosha Mangsho, Luchi Alur Dum & Matka Mishti Doi</p>
           </div>
-          <Link to="/explore?cuisine=Bengali" style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
+          <Link to="/customer/explore?cuisine=Bengali" style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
             View All Bengali <ChevronRight size={16} />
           </Link>
         </div>
@@ -553,7 +555,7 @@ export const Home = () => {
             <h2 className="section-title">High Protein Gym & Post-Workout Fuel</h2>
             <p className="section-subtitle">Clean, calorie-counted, high-protein bowls, grills, and keto meals</p>
           </div>
-          <Link to="/explore?cuisine=Healthy" style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
+          <Link to="/customer/explore?cuisine=Healthy" style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
             View Healthy <ChevronRight size={16} />
           </Link>
         </div>
@@ -575,7 +577,7 @@ export const Home = () => {
             <h2 className="section-title">Midnight Cravings (Open till 4 AM)</h2>
             <p className="section-subtitle">Sourdough pizzas, smash burgers, peri-peri fries & kathi rolls</p>
           </div>
-          <Link to="/explore?cuisine=Fast%20Food" style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
+          <Link to="/customer/explore?cuisine=Fast%20Food" style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
             View Midnight Menu <ChevronRight size={16} />
           </Link>
         </div>
@@ -597,7 +599,7 @@ export const Home = () => {
             <h2 className="section-title">Asian Wok & Momos Station</h2>
             <p className="section-subtitle">Darjeeling momos, Hakka noodles, Schezwan fried rice & chilli chicken</p>
           </div>
-          <Link to="/explore?cuisine=Chinese" style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
+          <Link to="/customer/explore?cuisine=Chinese" style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
             View Asian Menu <ChevronRight size={16} />
           </Link>
         </div>
@@ -619,7 +621,7 @@ export const Home = () => {
             <h2 className="section-title">Artisan Desserts & Shakes</h2>
             <p className="section-subtitle">Belgian truffle cake, NY blueberry cheesecake, fudge brownies & mango lassi</p>
           </div>
-          <Link to="/explore?cuisine=Desserts" style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
+          <Link to="/customer/explore?cuisine=Desserts" style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
             View Desserts <ChevronRight size={16} />
           </Link>
         </div>
@@ -641,7 +643,7 @@ export const Home = () => {
             <h2 className="section-title">Under ₹199 Value Feasts</h2>
             <p className="section-subtitle">Delicious comfort food, rolls, chaats, and thalis without breaking the bank</p>
           </div>
-          <Link to="/explore?maxPrice=199" style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
+          <Link to="/customer/explore?maxPrice=199" style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
             View All Budget Deals <ChevronRight size={16} />
           </Link>
         </div>
@@ -663,13 +665,13 @@ export const Home = () => {
             <h2 className="section-title">Certified Cloud Kitchens</h2>
             <p className="section-subtitle">Virtual kitchens with live trust scores, chef certifications, and contactless thermal packing</p>
           </div>
-          <Link to="/cloud-kitchens" style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
+          <Link to="/customer/cloud-kitchens" style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
             View All Kitchens <ChevronRight size={16} />
           </Link>
         </div>
 
         <div className="kitchens-grid">
-          {KITCHENS_DATA.slice(0, 6).map((kitchen) => (
+          {activeKitchens.slice(0, 6).map((kitchen) => (
             <KitchenCard key={kitchen.id} kitchen={kitchen} />
           ))}
         </div>
@@ -704,10 +706,10 @@ export const Home = () => {
           </div>
 
           <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
-            <Link to="/food-dna" className="btn-primary" style={{ padding: '14px 28px' }}>
+            <Link to="/customer/food-dna" className="btn-primary" style={{ padding: '14px 28px' }}>
               <Dna size={18} /> View My Food DNA
             </Link>
-            <Link to="/ai-genie" className="btn-secondary" style={{ padding: '14px 28px' }}>
+            <Link to="/customer/ai-genie" className="btn-secondary" style={{ padding: '14px 28px' }}>
               <Sparkles size={18} /> Talk with AI Genie
             </Link>
           </div>
@@ -718,7 +720,7 @@ export const Home = () => {
       <div style={{ maxWidth: '1280px', margin: '48px auto 0', padding: '0 20px 60px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20 }}>
 
         {/* Spin & Win Card */}
-        <div onClick={() => navigate('/spin-win')} style={{ background: 'linear-gradient(135deg, rgba(255,140,0,0.18) 0%, rgba(255,77,46,0.22) 50%, rgba(255,77,46,0.08) 100%)', border: '1px solid rgba(255,77,46,0.35)', borderRadius: 'var(--radius-xl)', padding: '28px', cursor: 'pointer', position: 'relative', overflow: 'hidden', transition: 'transform 0.3s, box-shadow 0.3s' }} onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-6px)'; e.currentTarget.style.boxShadow = '0 24px 60px rgba(255,77,46,0.25)'; }} onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}>
+        <div onClick={() => navigate('/customer/spin-win')} style={{ background: 'linear-gradient(135deg, rgba(255,140,0,0.18) 0%, rgba(255,77,46,0.22) 50%, rgba(255,77,46,0.08) 100%)', border: '1px solid rgba(255,77,46,0.35)', borderRadius: 'var(--radius-xl)', padding: '28px', cursor: 'pointer', position: 'relative', overflow: 'hidden', transition: 'transform 0.3s, box-shadow 0.3s' }} onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-6px)'; e.currentTarget.style.boxShadow = '0 24px 60px rgba(255,77,46,0.25)'; }} onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}>
           <div style={{ position: 'absolute', right: -10, top: -10, fontSize: 90, opacity: 0.1, lineHeight: 1 }}>🎰</div>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(255,77,46,0.2)', border: '1px solid rgba(255,77,46,0.4)', borderRadius: '9999px', padding: '4px 12px', fontSize: 10, color: '#ff8c6b', fontWeight: 800, letterSpacing: 1, marginBottom: 12 }}>🎰 SPIN & WIN</div>
           <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: 22, fontWeight: 900, color: '#fff', marginBottom: 8 }}>Try Your Luck!</h3>
@@ -729,7 +731,7 @@ export const Home = () => {
         </div>
 
         {/* Flash Sales Card */}
-        <div onClick={() => navigate('/flash-sales')} style={{ background: 'linear-gradient(135deg, rgba(245,158,11,0.15) 0%, rgba(239,68,68,0.15) 100%)', border: '1px solid rgba(245,158,11,0.3)', borderRadius: 'var(--radius-xl)', padding: '28px', cursor: 'pointer', position: 'relative', overflow: 'hidden', transition: 'transform 0.3s, box-shadow 0.3s' }} onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-6px)'; e.currentTarget.style.boxShadow = '0 24px 60px rgba(245,158,11,0.2)'; }} onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}>
+        <div onClick={() => navigate('/customer/flash-sales')} style={{ background: 'linear-gradient(135deg, rgba(245,158,11,0.15) 0%, rgba(239,68,68,0.15) 100%)', border: '1px solid rgba(245,158,11,0.3)', borderRadius: 'var(--radius-xl)', padding: '28px', cursor: 'pointer', position: 'relative', overflow: 'hidden', transition: 'transform 0.3s, box-shadow 0.3s' }} onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-6px)'; e.currentTarget.style.boxShadow = '0 24px 60px rgba(245,158,11,0.2)'; }} onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}>
           <div style={{ position: 'absolute', right: -10, top: -10, fontSize: 90, opacity: 0.1, lineHeight: 1 }}>⚡</div>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(239,68,68,0.15)', border: '1px solid rgba(239,68,68,0.35)', borderRadius: '9999px', padding: '4px 12px', fontSize: 10, color: '#f87171', fontWeight: 800, letterSpacing: 1, marginBottom: 12, animation: 'livePulse 1.5s ease-in-out infinite' }}>🔴 LIVE DEALS</div>
           <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: 22, fontWeight: 900, color: '#fff', marginBottom: 8 }}>⚡ Flash Sales</h3>
@@ -740,7 +742,7 @@ export const Home = () => {
         </div>
 
         {/* Ghost Kitchen Card */}
-        <div onClick={() => navigate('/ghost-kitchen')} style={{ background: 'linear-gradient(135deg, rgba(76,29,149,0.25) 0%, rgba(124,58,237,0.15) 100%)', border: '1px solid rgba(139,92,246,0.3)', borderRadius: 'var(--radius-xl)', padding: '28px', cursor: 'pointer', position: 'relative', overflow: 'hidden', transition: 'transform 0.3s, box-shadow 0.3s' }} onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-6px)'; e.currentTarget.style.boxShadow = '0 24px 60px rgba(124,58,237,0.25)'; }} onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}>
+        <div onClick={() => navigate('/customer/ghost-kitchen')} style={{ background: 'linear-gradient(135deg, rgba(76,29,149,0.25) 0%, rgba(124,58,237,0.15) 100%)', border: '1px solid rgba(139,92,246,0.3)', borderRadius: 'var(--radius-xl)', padding: '28px', cursor: 'pointer', position: 'relative', overflow: 'hidden', transition: 'transform 0.3s, box-shadow 0.3s' }} onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-6px)'; e.currentTarget.style.boxShadow = '0 24px 60px rgba(124,58,237,0.25)'; }} onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}>
           <div style={{ position: 'absolute', right: -10, top: -10, fontSize: 90, opacity: 0.1, lineHeight: 1 }}>🌙</div>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(124,58,237,0.2)', border: '1px solid rgba(139,92,246,0.4)', borderRadius: '9999px', padding: '4px 12px', fontSize: 10, color: '#c4b5fd', fontWeight: 800, letterSpacing: 1, marginBottom: 12 }}>🌙 MIDNIGHT MODE</div>
           <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: 22, fontWeight: 900, color: '#fff', marginBottom: 8 }}>Ghost Kitchen</h3>
@@ -751,7 +753,7 @@ export const Home = () => {
         </div>
 
         {/* Meal Vibe Card */}
-        <div onClick={() => navigate('/meal-vibe')} style={{ background: 'linear-gradient(135deg, rgba(139,92,246,0.18) 0%, rgba(236,72,153,0.15) 100%)', border: '1px solid rgba(236,72,153,0.3)', borderRadius: 'var(--radius-xl)', padding: '28px', cursor: 'pointer', position: 'relative', overflow: 'hidden', transition: 'transform 0.3s, box-shadow 0.3s' }} onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-6px)'; e.currentTarget.style.boxShadow = '0 24px 60px rgba(236,72,153,0.2)'; }} onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}>
+        <div onClick={() => navigate('/customer/meal-vibe')} style={{ background: 'linear-gradient(135deg, rgba(139,92,246,0.18) 0%, rgba(236,72,153,0.15) 100%)', border: '1px solid rgba(236,72,153,0.3)', borderRadius: 'var(--radius-xl)', padding: '28px', cursor: 'pointer', position: 'relative', overflow: 'hidden', transition: 'transform 0.3s, box-shadow 0.3s' }} onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-6px)'; e.currentTarget.style.boxShadow = '0 24px 60px rgba(236,72,153,0.2)'; }} onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}>
           <div style={{ position: 'absolute', right: -10, top: -10, fontSize: 90, opacity: 0.1, lineHeight: 1 }}>🎵</div>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(236,72,153,0.15)', border: '1px solid rgba(236,72,153,0.35)', borderRadius: '9999px', padding: '4px 12px', fontSize: 10, color: '#f9a8d4', fontWeight: 800, letterSpacing: 1, marginBottom: 12 }}>🎵 NOT ON SWIGGY</div>
           <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: 22, fontWeight: 900, color: '#fff', marginBottom: 8 }}>Meal + Vibe</h3>

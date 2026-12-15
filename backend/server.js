@@ -18,8 +18,10 @@ import deliveryRoutes from './routes/delivery.js';
 import adminRoutes from './routes/admin.js';
 import aiRoutes from './routes/ai.js';
 import commentsRoutes from './routes/comments.js';
+import catalogRoutes from './routes/catalog.js';
 import { readDB, writeDB } from './db.js';
 import { ensurePartnersInDB } from './config/deliveryPartners.js';
+import { ensureCatalogInDB } from './config/catalogSeed.js';
 import { verifyEmailConnection } from './services/emailService.js';
 import { testSupabaseConnection } from './supabaseClient.js';
 import { connectMongoDB, isMongoConnected } from './config/mongo.js';
@@ -58,6 +60,7 @@ app.use('/api/delivery', deliveryRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/ai', aiRoutes);
 app.use('/api/comments', commentsRoutes);
+app.use('/api/catalog', catalogRoutes);
 
 // Health check endpoint
 app.get('/api/health', async (req, res) => {
@@ -97,7 +100,9 @@ app.use('/api/*', (req, res) => {
 
 app.listen(PORT, async () => {
   const db = readDB();
-  if (ensurePartnersInDB(db)) writeDB(db);
+  let dbChanged = ensurePartnersInDB(db);
+  if (ensureCatalogInDB(db)) dbChanged = true;
+  if (dbChanged) writeDB(db);
   console.log(`🚀 MealGenie AI REST Backend is running live at http://localhost:${PORT}`);
   console.log(`✨ Health Check available at http://localhost:${PORT}/api/health`);
   await connectMongoDB();

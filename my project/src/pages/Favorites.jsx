@@ -108,7 +108,7 @@ export const Favorites = () => {
             <p style={{ color: 'var(--text-muted)', marginBottom: '24px', maxWidth: '400px', margin: '0 auto 24px' }}>
               Tap the heart icon on any dish across Meal Genie to save it here for instant one-click ordering.
             </p>
-            <Link to="/explore" className="btn-primary">
+            <Link to="/customer/explore" className="btn-primary">
               Explore 100+ Dishes <ArrowRight size={16} />
             </Link>
           </div>
@@ -143,7 +143,7 @@ export const Favorites = () => {
             <p style={{ color: 'var(--text-muted)', marginBottom: '24px' }}>
               Bookmark hygiene-certified virtual kitchens to access their menus anytime.
             </p>
-            <Link to="/cloud-kitchens" className="btn-primary">
+            <Link to="/customer/cloud-kitchens" className="btn-primary">
               View Certified Cloud Kitchens <ArrowRight size={16} />
             </Link>
           </div>

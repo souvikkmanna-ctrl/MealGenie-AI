@@ -264,7 +264,7 @@ export const VoiceAssistantModal = ({ isOpen, onClose }) => {
           setFeedbackMessage('Opening your Cart 🛒');
           speakFeedback(isHindi ? 'कार्ट खोल रहे हैं' : 'Opening cart!');
           showToast('Opening Cart...', 'info');
-          setTimeout(() => { onClose(); navigate('/cart'); }, 600);
+          setTimeout(() => { onClose(); navigate('/customer/cart'); }, 600);
           done(); return;
         }
 
@@ -276,7 +276,7 @@ export const VoiceAssistantModal = ({ isOpen, onClose }) => {
           setFeedbackMessage('Opening Live GPS Rider Tracking 🛵');
           speakFeedback(isHindi ? 'लाइव ट्रैकिंग खोल रहे हैं' : 'Tracking your order!');
           showToast('Opening Live Tracking...', 'info');
-          setTimeout(() => { onClose(); navigate('/order-tracking'); }, 600);
+          setTimeout(() => { onClose(); navigate('/customer/order-tracking'); }, 600);
           done(); return;
         }
 
@@ -288,7 +288,7 @@ export const VoiceAssistantModal = ({ isOpen, onClose }) => {
           setFeedbackMessage('Opening Your Order History 📜');
           speakFeedback('Opening order history!');
           showToast('Opening Order History...', 'info');
-          setTimeout(() => { onClose(); navigate('/orders'); }, 600);
+          setTimeout(() => { onClose(); navigate('/customer/orders'); }, 600);
           done(); return;
         }
 
@@ -300,7 +300,7 @@ export const VoiceAssistantModal = ({ isOpen, onClose }) => {
           setFeedbackMessage('Launching 360° Live Kitchen Cam 📹');
           speakFeedback('Opening live kitchen camera!');
           showToast('Launching Live Kitchen Cam...', 'info');
-          setTimeout(() => { onClose(); navigate('/kitchen-cam'); }, 600);
+          setTimeout(() => { onClose(); navigate('/customer/kitchen-cam'); }, 600);
           done(); return;
         }
 
@@ -312,7 +312,7 @@ export const VoiceAssistantModal = ({ isOpen, onClose }) => {
           setFeedbackMessage('Opening Exclusive Offers 🏷️');
           speakFeedback('Showing discount offers!');
           showToast('Opening Offers...', 'info');
-          setTimeout(() => { onClose(); navigate('/offers'); }, 600);
+          setTimeout(() => { onClose(); navigate('/customer/offers'); }, 600);
           done(); return;
         }
 
@@ -325,7 +325,7 @@ export const VoiceAssistantModal = ({ isOpen, onClose }) => {
           setFeedbackMessage('Launching AI Genie Meal Advisor ✨');
           speakFeedback('Opening AI Genie!');
           showToast('Opening AI Genie Advisor...', 'info');
-          setTimeout(() => { onClose(); navigate('/ai-genie'); }, 600);
+          setTimeout(() => { onClose(); navigate('/customer/ai-genie'); }, 600);
           done(); return;
         }
 
@@ -336,7 +336,7 @@ export const VoiceAssistantModal = ({ isOpen, onClose }) => {
           setFeedbackMessage('Filtering Pure Vegetarian Dishes 🥗');
           speakFeedback('Showing vegetarian food!');
           showToast('Showing Pure Veg Dishes', 'success');
-          setTimeout(() => { onClose(); navigate('/explore?filter=veg'); }, 600);
+          setTimeout(() => { onClose(); navigate('/customer/explore?filter=veg'); }, 600);
           done(); return;
         }
 
@@ -347,7 +347,7 @@ export const VoiceAssistantModal = ({ isOpen, onClose }) => {
           setFeedbackMessage('Showing Top Cloud Kitchens 🏢');
           speakFeedback('Opening cloud kitchens!');
           showToast('Opening Cloud Kitchens...', 'info');
-          setTimeout(() => { onClose(); navigate('/cloud-kitchens'); }, 600);
+          setTimeout(() => { onClose(); navigate('/customer/cloud-kitchens'); }, 600);
           done(); return;
         }
 
@@ -358,7 +358,7 @@ export const VoiceAssistantModal = ({ isOpen, onClose }) => {
           setFeedbackMessage('Opening Your Favourites ❤️');
           speakFeedback('Opening favourites!');
           showToast('Opening Favourites...', 'info');
-          setTimeout(() => { onClose(); navigate('/favorites'); }, 600);
+          setTimeout(() => { onClose(); navigate('/customer/favorites'); }, 600);
           done(); return;
         }
 
@@ -369,7 +369,7 @@ export const VoiceAssistantModal = ({ isOpen, onClose }) => {
           setFeedbackMessage('Opening Your Profile 👤');
           speakFeedback('Opening profile!');
           showToast('Opening Profile...', 'info');
-          setTimeout(() => { onClose(); navigate('/profile'); }, 600);
+          setTimeout(() => { onClose(); navigate('/customer/profile'); }, 600);
           done(); return;
         }
 
@@ -389,7 +389,7 @@ export const VoiceAssistantModal = ({ isOpen, onClose }) => {
         setTimeout(() => {
           done();
           onClose();
-          navigate(`/explore?search=${encodeURIComponent(searchQuery)}`);
+          navigate(`/customer/explore?search=${encodeURIComponent(searchQuery)}`);
         }, 700);
 
       } catch (err) {
@@ -925,7 +925,7 @@ export const VoiceAssistantModal = ({ isOpen, onClose }) => {
               </div>
             </div>
             {actionDone?.type === 'cart_added' ? (
-              <button type="button" onClick={() => { onClose(); navigate('/cart'); }} style={{
+              <button type="button" onClick={() => { onClose(); navigate('/customer/cart'); }} style={{
                 background: '#ff4d2e', color: '#fff', border: 'none', borderRadius: '999px',
                 padding: '6px 12px', fontSize: '0.76rem', fontWeight: 700, cursor: 'pointer',
                 display: 'inline-flex', alignItems: 'center', gap: 4

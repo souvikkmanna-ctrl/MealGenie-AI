@@ -1,6 +1,7 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
-import { deliveryApi } from '../services/api';
+import { useState, useEffect, useRef, useCallback } from 'react';
+import { useParams } from 'react-router-dom';
+import { deliveryApi } from '../services/deliveryApi';
+import { useDeliveryAuth } from './DeliveryAuthContext';
 import {
   Bike,
   Power,
@@ -17,7 +18,8 @@ import {
   KeyRound,
   CheckCircle2,
   AlertTriangle,
-  RefreshCw
+  RefreshCw,
+  XCircle
 } from 'lucide-react';
 
 const SIMULATED_ROUTE_GPS = [
@@ -28,17 +30,19 @@ const SIMULATED_ROUTE_GPS = [
   { lat: 12.9716, lng: 77.6448, progress: 100, speed: 0 }
 ];
 
-export const PartnerDashboard = () => {
+export const DeliveryDashboard = () => {
   const { partnerId: routePartnerId } = useParams();
-  const navigate = useNavigate();
+  const { partner: authPartner, setPartner: setAuthPartner } = useDeliveryAuth();
 
-  const [partners, setPartners] = useState([]);
-  const [selectedId, setSelectedId] = useState(routePartnerId || 'drv-sujay');
+  const authPartnerId = authPartner?.id;
+  const targetPartnerId = authPartnerId || routePartnerId || 'drv-sujay';
+
   const [dashboard, setDashboard] = useState(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [historyFilter, setHistoryFilter] = useState('all'); // 'all' | 'completed' | 'active'
 
   // Live GPS + OTP controls for active order
   const [gpsActive, setGpsActive] = useState(false);
@@ -46,34 +50,31 @@ export const PartnerDashboard = () => {
   const [otpInput, setOtpInput] = useState('');
   const watchIdRef = useRef(null);
 
-  useEffect(() => {
-    if (routePartnerId && routePartnerId !== selectedId) {
-      setSelectedId(routePartnerId);
-    }
-  }, [routePartnerId]);
-
-  const fetchAll = async (targetId = selectedId) => {
+  const fetchDashboard = useCallback(async (id = targetPartnerId) => {
     try {
-      const [listRes, dashRes] = await Promise.all([
-        deliveryApi.getPartners(),
-        deliveryApi.getPartnerDashboard(targetId)
-      ]);
-      setPartners(listRes.partners || []);
+      const dashRes = await deliveryApi.getPartnerDashboard(id);
       setDashboard(dashRes);
+      if (dashRes?.partner && authPartnerId === dashRes.partner.id) {
+        setAuthPartner(dashRes.partner);
+      }
+      setError('');
     } catch (err) {
       setError(err.message);
     } finally {
       setLoading(false);
     }
-  };
+  }, [targetPartnerId, authPartnerId, setAuthPartner]);
 
   useEffect(() => {
-    setLoading(true);
-    setError('');
-    fetchAll(selectedId);
-    const interval = setInterval(() => fetchAll(selectedId), 6000);
-    return () => clearInterval(interval);
-  }, [selectedId]);
+    const initialTimer = setTimeout(() => {
+      fetchDashboard(targetPartnerId);
+    }, 0);
+    const interval = setInterval(() => fetchDashboard(targetPartnerId), 6000);
+    return () => {
+      clearTimeout(initialTimer);
+      clearInterval(interval);
+    };
+  }, [fetchDashboard, targetPartnerId]);
 
   useEffect(() => {
     return () => {
@@ -91,7 +92,7 @@ export const PartnerDashboard = () => {
     try {
       const res = await deliveryApi.togglePartnerOnline(dashboard.partner.id, !dashboard.partner.isOnline);
       setNotice(res.message);
-      await fetchAll(dashboard.partner.id);
+      await fetchDashboard(dashboard.partner.id);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -104,12 +105,27 @@ export const PartnerDashboard = () => {
     setError('');
     setNotice('');
     try {
-      const res = await deliveryApi.claimOpenOrder(selectedId, orderId);
+      const res = await deliveryApi.claimOpenOrder(targetPartnerId, orderId);
       setNotice(res.message);
-      await fetchAll(selectedId);
+      await fetchDashboard(targetPartnerId);
     } catch (err) {
       setError(err.message);
-      await fetchAll(selectedId);
+      await fetchDashboard(targetPartnerId);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleRejectOrder = async (orderId) => {
+    setBusy(true);
+    setError('');
+    setNotice('');
+    try {
+      const res = await deliveryApi.rejectOpenOrder(targetPartnerId, orderId);
+      setNotice(res.message || `Order #${orderId} rejected.`);
+      await fetchDashboard(targetPartnerId);
+    } catch (err) {
+      setError(err.message);
     } finally {
       setBusy(false);
     }
@@ -145,8 +161,10 @@ export const PartnerDashboard = () => {
             speed: pos.coords.speed ? Math.round(pos.coords.speed * 3.6) : 30,
             routeProgress: Math.min(95, (dashboard?.activeOrder?.driverLocation?.routeProgress || 20) + 5)
           });
-          fetchAll(selectedId);
-        } catch {}
+          fetchDashboard(targetPartnerId);
+        } catch {
+          // Ignore intermittent GPS ping failures
+        }
       },
       (geoErr) => {
         setGpsActive(false);
@@ -169,9 +187,9 @@ export const PartnerDashboard = () => {
         speed: point.speed,
         routeProgress: point.progress
       });
-      setSimStep(s => Math.min(SIMULATED_ROUTE_GPS.length - 1, s + 1));
+      setSimStep((s) => Math.min(SIMULATED_ROUTE_GPS.length - 1, s + 1));
       setNotice(`Live GPS sent (${point.lat.toFixed(4)}, ${point.lng.toFixed(4)}) • Route ${point.progress}%`);
-      await fetchAll(selectedId);
+      await fetchDashboard(targetPartnerId);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -187,7 +205,7 @@ export const PartnerDashboard = () => {
     try {
       const res = await deliveryApi.updateStatus(token, { stage });
       setNotice(res.message);
-      await fetchAll(selectedId);
+      await fetchDashboard(targetPartnerId);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -216,7 +234,7 @@ export const PartnerDashboard = () => {
         watchIdRef.current = null;
       }
       setGpsActive(false);
-      await fetchAll(selectedId);
+      await fetchDashboard(targetPartnerId);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -229,52 +247,42 @@ export const PartnerDashboard = () => {
   const activeOrder = dashboard?.activeOrder;
   const openOrders = dashboard?.openOrders || [];
   const history = dashboard?.deliveryHistory || [];
+  const filteredHistory = history.filter((row) => {
+    if (historyFilter === 'completed') return row.stage >= 7;
+    if (historyFilter === 'active') return row.stage < 7;
+    return true;
+  });
 
   return (
     <div style={{ maxWidth: '1220px', margin: '0 auto', padding: '24px 18px 60px' }}>
-      {/* Partner Switcher Header */}
+      {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', marginBottom: '22px' }}>
         <div>
           <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#ff7a59', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
-            DELIVERY PARTNER APP • 5 ORIGINAL PARTNERS
+            DELIVERY PARTNER CONSOLE • {partner?.zone || 'ACTIVE SHIFT'}
           </div>
           <h1 style={{ fontSize: '1.8rem', fontWeight: 900 }}>Partner Dashboard &amp; Earnings</h1>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-          <select
-            value={selectedId}
-            onChange={(e) => {
-              const id = e.target.value;
-              setSelectedId(id);
-              navigate(`/partner/${id}`);
-            }}
-            style={{
-              background: 'var(--card)',
-              color: '#fff',
-              border: '1px solid var(--border)',
-              borderRadius: '12px',
-              padding: '10px 14px',
-              fontWeight: 700,
-              fontSize: '0.88rem',
-              cursor: 'pointer'
-            }}
-          >
-            {partners.map(p => (
-              <option key={p.id} value={p.id}>
-                {p.name} ({p.displayPhone}) {!p.isActive ? '[Deactivated]' : p.isOnline ? '[Online]' : '[Offline]'}
-              </option>
-            ))}
-          </select>
-
-          <button
-            type="button"
-            onClick={() => fetchAll(selectedId)}
-            style={{ background: 'var(--card)', border: '1px solid var(--border)', color: '#fff', borderRadius: '12px', padding: '10px 14px', fontWeight: 700, fontSize: '0.84rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
-          >
-            <RefreshCw size={15} /> Refresh
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => fetchDashboard(targetPartnerId)}
+          style={{
+            background: '#121723',
+            border: '1px solid rgba(255,255,255,0.09)',
+            color: '#fff',
+            borderRadius: '12px',
+            padding: '10px 14px',
+            fontWeight: 700,
+            fontSize: '0.84rem',
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '6px'
+          }}
+        >
+          <RefreshCw size={15} /> Refresh
+        </button>
       </div>
 
       {/* Notices */}
@@ -299,7 +307,7 @@ export const PartnerDashboard = () => {
           <div
             style={{
               background: 'linear-gradient(135deg, rgba(255,77,46,0.14), rgba(139,92,246,0.12))',
-              border: '1px solid var(--border)',
+              border: '1px solid rgba(255,255,255,0.09)',
               borderRadius: '20px',
               padding: '22px 24px',
               marginBottom: '22px',
@@ -319,7 +327,7 @@ export const PartnerDashboard = () => {
                     {partner.isActive ? 'ADMIN: ACTIVE' : 'ADMIN: DEACTIVATED'}
                   </span>
                 </div>
-                <div style={{ fontSize: '0.84rem', color: 'var(--muted)', marginTop: '3px' }}>
+                <div style={{ fontSize: '0.84rem', color: '#94a3b8', marginTop: '3px' }}>
                   📞 {partner.displayPhone} • 🛵 {partner.vehicleNumber} • ⭐ {partner.rating}
                 </div>
               </div>
@@ -361,53 +369,53 @@ export const PartnerDashboard = () => {
 
           {/* 1. EARNINGS DASHBOARD CARDS */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '14px', marginBottom: '24px' }}>
-            <div style={{ background: 'var(--card)', border: '1px solid var(--border)', borderRadius: '16px', padding: '18px' }}>
-              <div style={{ fontSize: '0.72rem', color: 'var(--muted)', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <div style={{ background: '#121723', border: '1px solid rgba(255,255,255,0.09)', borderRadius: '16px', padding: '18px' }}>
+              <div style={{ fontSize: '0.72rem', color: '#94a3b8', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <IndianRupee size={14} color="#ff7a59" /> AVG PER DELIVERY
               </div>
               <div style={{ fontSize: '1.75rem', fontWeight: 900, marginTop: '6px' }}>₹{earnings.perDeliveryAvg || 65}</div>
-              <div style={{ fontSize: '0.75rem', color: 'var(--muted)', marginTop: '2px' }}>Base ₹{partner.basePay || 45} + Distance Bonus + Tips</div>
+              <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '2px' }}>Base ₹{partner.basePay || 45} + Distance Bonus + Tips</div>
             </div>
 
-            <div style={{ background: 'var(--card)', border: '1px solid rgba(16,185,129,0.25)', borderRadius: '16px', padding: '18px' }}>
+            <div style={{ background: '#121723', border: '1px solid rgba(16,185,129,0.25)', borderRadius: '16px', padding: '18px' }}>
               <div style={{ fontSize: '0.72rem', color: '#34d399', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Calendar size={14} /> TODAY (DAILY)
               </div>
               <div style={{ fontSize: '1.75rem', fontWeight: 900, color: '#fff', marginTop: '6px' }}>₹{earnings.dailyEarnings || 0}</div>
-              <div style={{ fontSize: '0.75rem', color: 'var(--muted)', marginTop: '2px' }}>{earnings.dailyDeliveries || 0} deliveries completed today</div>
+              <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '2px' }}>{earnings.dailyDeliveries || 0} deliveries completed today</div>
             </div>
 
-            <div style={{ background: 'var(--card)', border: '1px solid rgba(139,92,246,0.25)', borderRadius: '16px', padding: '18px' }}>
+            <div style={{ background: '#121723', border: '1px solid rgba(139,92,246,0.25)', borderRadius: '16px', padding: '18px' }}>
               <div style={{ fontSize: '0.72rem', color: '#c4b5fd', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <TrendingUp size={14} /> LAST 7 DAYS (WEEKLY)
               </div>
               <div style={{ fontSize: '1.75rem', fontWeight: 900, color: '#fff', marginTop: '6px' }}>₹{earnings.weeklyEarnings || 0}</div>
-              <div style={{ fontSize: '0.75rem', color: 'var(--muted)', marginTop: '2px' }}>{earnings.weeklyDeliveries || 0} deliveries this week</div>
+              <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '2px' }}>{earnings.weeklyDeliveries || 0} deliveries this week</div>
             </div>
 
-            <div style={{ background: 'var(--card)', border: '1px solid rgba(245,158,11,0.25)', borderRadius: '16px', padding: '18px' }}>
+            <div style={{ background: '#121723', border: '1px solid rgba(245,158,11,0.25)', borderRadius: '16px', padding: '18px' }}>
               <div style={{ fontSize: '0.72rem', color: '#fbbf24', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Bike size={14} /> THIS MONTH / TOTAL
               </div>
               <div style={{ fontSize: '1.75rem', fontWeight: 900, color: '#fff', marginTop: '6px' }}>
                 ₹{earnings.monthlyEarnings || 0}
-                <span style={{ fontSize: '0.85rem', color: 'var(--muted)', fontWeight: 700 }}> / ₹{earnings.totalEarnings || 0}</span>
+                <span style={{ fontSize: '0.85rem', color: '#94a3b8', fontWeight: 700 }}> / ₹{earnings.totalEarnings || 0}</span>
               </div>
-              <div style={{ fontSize: '0.75rem', color: 'var(--muted)', marginTop: '2px' }}>{earnings.completedDeliveries || 0} total lifetime deliveries</div>
+              <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '2px' }}>{earnings.completedDeliveries || 0} total lifetime deliveries</div>
             </div>
           </div>
 
-          {/* 2. ACTIVE DELIVERY & OPEN ORDER OFFERS */}
+          {/* 2. ACTIVE DELIVERY & OPEN DELIVERY REQUESTS */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '20px', marginBottom: '26px' }}>
             {/* Active Delivery Console */}
-            <div style={{ background: 'var(--card)', border: '1px solid var(--border)', borderRadius: '20px', padding: '22px' }}>
+            <div style={{ background: '#121723', border: '1px solid rgba(255,255,255,0.09)', borderRadius: '20px', padding: '22px' }}>
               <h3 style={{ fontSize: '1.1rem', fontWeight: 900, marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Navigation size={18} color="#ff7a59" /> Active Assigned Delivery
+                <Navigation size={18} color="#ff7a59" /> Assigned Active Delivery
               </h3>
 
               {!activeOrder ? (
-                <div style={{ padding: '26px 16px', textAlign: 'center', borderRadius: '14px', background: 'rgba(255,255,255,0.03)', color: 'var(--muted)', fontSize: '0.88rem' }}>
-                  No active delivery right now. Accept an open order on the right or open an SMS dispatch link!
+                <div style={{ padding: '26px 16px', textAlign: 'center', borderRadius: '14px', background: 'rgba(255,255,255,0.03)', color: '#94a3b8', fontSize: '0.88rem' }}>
+                  No active delivery right now. Accept an incoming delivery request on the right or open an SMS dispatch link!
                 </div>
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
@@ -428,7 +436,7 @@ export const PartnerDashboard = () => {
                       <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                         <Radio size={14} color={gpsActive ? '#10b981' : '#c4b5fd'} /> Live GPS Telemetry
                       </span>
-                      <span style={{ color: activeOrder.driverLocation ? '#34d399' : 'var(--muted)' }}>
+                      <span style={{ color: activeOrder.driverLocation ? '#34d399' : '#94a3b8' }}>
                         {activeOrder.driverLocation
                           ? `${activeOrder.driverLocation.lat}, ${activeOrder.driverLocation.lng} (${activeOrder.driverLocation.speed} km/h)`
                           : 'Waiting for GPS ping'}
@@ -438,20 +446,20 @@ export const PartnerDashboard = () => {
                       <button type="button" onClick={toggleRealGps} style={{ padding: '9px', borderRadius: '9px', border: 'none', background: gpsActive ? '#dc2626' : '#7c3aed', color: '#fff', fontWeight: 800, fontSize: '0.78rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px' }}>
                         {gpsActive ? <Square size={13} /> : <Play size={13} />} {gpsActive ? 'Stop GPS' : 'Start Device GPS'}
                       </button>
-                      <button type="button" disabled={busy} onClick={handleSimulateGps} style={{ padding: '9px', borderRadius: '9px', border: '1px solid var(--border)', background: 'rgba(255,255,255,0.06)', color: '#fff', fontWeight: 800, fontSize: '0.78rem', cursor: 'pointer' }}>
+                      <button type="button" disabled={busy} onClick={handleSimulateGps} style={{ padding: '9px', borderRadius: '9px', border: '1px solid rgba(255,255,255,0.09)', background: 'rgba(255,255,255,0.06)', color: '#fff', fontWeight: 800, fontSize: '0.78rem', cursor: 'pointer' }}>
                         Simulate GPS Move
                       </button>
                     </div>
                   </div>
 
-                  {/* Stages */}
+                  {/* Delivery Status Stages */}
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '6px' }}>
                     {[
                       { s: 3, label: '3. Prep' },
                       { s: 4, label: '4. Packed' },
                       { s: 5, label: '5. Picked' },
-                      { s: 6, label: '6. Way' }
-                    ].map(st => (
+                      { s: 6, label: '6. On Way' }
+                    ].map((st) => (
                       <button
                         key={st.s}
                         type="button"
@@ -460,7 +468,7 @@ export const PartnerDashboard = () => {
                         style={{
                           padding: '8px 6px',
                           borderRadius: '8px',
-                          border: activeOrder.stage === st.s ? '1.5px solid #ff4d2e' : '1px solid var(--border)',
+                          border: activeOrder.stage === st.s ? '1.5px solid #ff4d2e' : '1px solid rgba(255,255,255,0.09)',
                           background: activeOrder.stage === st.s ? 'rgba(255,77,46,0.2)' : 'rgba(255,255,255,0.04)',
                           color: '#fff',
                           fontWeight: 800,
@@ -483,7 +491,7 @@ export const PartnerDashboard = () => {
                       value={otpInput}
                       onChange={(e) => setOtpInput(e.target.value.replace(/\D/g, ''))}
                       placeholder="4-digit Customer OTP"
-                      style={{ flex: 1, padding: '10px 12px', borderRadius: '10px', background: 'rgba(255,255,255,0.06)', border: '1px solid var(--border)', color: '#fff', fontWeight: 800, letterSpacing: '0.18em', textAlign: 'center' }}
+                      style={{ flex: 1, padding: '10px 12px', borderRadius: '10px', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.09)', color: '#fff', fontWeight: 800, letterSpacing: '0.18em', textAlign: 'center' }}
                     />
                     <button type="submit" disabled={busy} style={{ padding: '10px 16px', borderRadius: '10px', border: 'none', background: '#10b981', color: '#fff', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer' }}>
                       Verify OTP &amp; Deliver
@@ -493,10 +501,10 @@ export const PartnerDashboard = () => {
               )}
             </div>
 
-            {/* Open Unclaimed Orders (First-Accept-Wins) */}
-            <div style={{ background: 'var(--card)', border: '1px solid var(--border)', borderRadius: '20px', padding: '22px' }}>
+            {/* Open Delivery Requests (Accept or Reject) */}
+            <div style={{ background: '#121723', border: '1px solid rgba(255,255,255,0.09)', borderRadius: '20px', padding: '22px' }}>
               <h3 style={{ fontSize: '1.1rem', fontWeight: 900, marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Package size={18} color="#10b981" /> Open Orders ({openOrders.length})
+                <Package size={18} color="#10b981" /> Incoming Delivery Requests ({openOrders.length})
               </h3>
 
               {!partner.isActive ? (
@@ -504,34 +512,44 @@ export const PartnerDashboard = () => {
                   Account deactivated by Admin. New orders are hidden.
                 </div>
               ) : !partner.isOnline ? (
-                <div style={{ padding: '24px', textAlign: 'center', borderRadius: '14px', background: 'rgba(255,255,255,0.03)', color: 'var(--muted)', fontSize: '0.86rem' }}>
+                <div style={{ padding: '24px', textAlign: 'center', borderRadius: '14px', background: 'rgba(255,255,255,0.03)', color: '#94a3b8', fontSize: '0.86rem' }}>
                   You are currently <strong>Offline</strong>. Switch to Online above to receive and accept orders.
                 </div>
               ) : openOrders.length === 0 ? (
-                <div style={{ padding: '24px', textAlign: 'center', borderRadius: '14px', background: 'rgba(255,255,255,0.03)', color: 'var(--muted)', fontSize: '0.86rem' }}>
-                  No unclaimed orders right now. Place an order on MealGenie (`:5173`) to see it appear here!
+                <div style={{ padding: '24px', textAlign: 'center', borderRadius: '14px', background: 'rgba(255,255,255,0.03)', color: '#94a3b8', fontSize: '0.86rem' }}>
+                  No pending delivery requests right now. New customer orders placed on MealGenie will appear here in real time.
                 </div>
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                  {openOrders.map(ord => (
+                  {openOrders.map((ord) => (
                     <div key={ord.id} style={{ padding: '14px', borderRadius: '14px', background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.3)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-                      <div>
+                      <div style={{ minWidth: 0, flex: '1 1 200px' }}>
                         <div style={{ fontWeight: 900 }}>Order #{ord.id} • ₹{ord.partnerEarning?.totalEarning || 65} Payout</div>
                         <div style={{ fontSize: '0.78rem', color: '#cbd5e1', display: 'flex', alignItems: 'center', gap: '5px', marginTop: '2px' }}>
                           <Store size={13} color="#ff7a59" /> {ord.kitchenName}
                         </div>
-                        <div style={{ fontSize: '0.76rem', color: 'var(--muted)', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        <div style={{ fontSize: '0.76rem', color: '#94a3b8', display: 'flex', alignItems: 'center', gap: '5px' }}>
                           <MapPin size={13} color="#10b981" /> {ord.deliveryAddress}
                         </div>
                       </div>
-                      <button
-                        type="button"
-                        disabled={busy}
-                        onClick={() => handleClaimOrder(ord.id)}
-                        style={{ padding: '9px 16px', borderRadius: '10px', border: 'none', background: '#10b981', color: '#fff', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer' }}
-                      >
-                        Accept Order
-                      </button>
+                      <div style={{ display: 'flex', gap: '8px', flexShrink: 0 }}>
+                        <button
+                          type="button"
+                          disabled={busy}
+                          onClick={() => handleRejectOrder(ord.id)}
+                          style={{ padding: '9px 12px', borderRadius: '10px', border: '1px solid rgba(239,68,68,0.4)', background: 'rgba(239,68,68,0.14)', color: '#fca5a5', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                        >
+                          <XCircle size={14} /> Reject
+                        </button>
+                        <button
+                          type="button"
+                          disabled={busy}
+                          onClick={() => handleClaimOrder(ord.id)}
+                          style={{ padding: '9px 16px', borderRadius: '10px', border: 'none', background: '#10b981', color: '#fff', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer' }}
+                        >
+                          Accept Order
+                        </button>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -539,18 +557,46 @@ export const PartnerDashboard = () => {
             </div>
           </div>
 
-          {/* 3. PER-DELIVERY EARNINGS & HISTORY TABLE */}
-          <div style={{ background: 'var(--card)', border: '1px solid var(--border)', borderRadius: '20px', padding: '22px' }}>
-            <h3 style={{ fontSize: '1.15rem', fontWeight: 900, marginBottom: '14px' }}>
-              Per-Delivery Earnings &amp; History ({history.length})
-            </h3>
-            {history.length === 0 ? (
-              <p style={{ color: 'var(--muted)', fontSize: '0.88rem' }}>No deliveries recorded for {partner.name} yet.</p>
+          {/* 3. COMPLETED DELIVERIES & PER-DELIVERY EARNINGS TABLE */}
+          <div style={{ background: '#121723', border: '1px solid rgba(255,255,255,0.09)', borderRadius: '20px', padding: '22px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '14px' }}>
+              <h3 style={{ fontSize: '1.15rem', fontWeight: 900 }}>
+                Deliveries &amp; Earnings History ({filteredHistory.length})
+              </h3>
+              <div style={{ display: 'flex', gap: '6px' }}>
+                {[
+                  { id: 'all', label: `All (${history.length})` },
+                  { id: 'completed', label: `Completed (${history.filter(r => r.stage >= 7).length})` },
+                  { id: 'active', label: `In Progress (${history.filter(r => r.stage < 7).length})` }
+                ].map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setHistoryFilter(tab.id)}
+                    style={{
+                      padding: '6px 12px',
+                      borderRadius: '999px',
+                      border: historyFilter === tab.id ? '1px solid rgba(255,77,46,0.6)' : '1px solid rgba(255,255,255,0.09)',
+                      background: historyFilter === tab.id ? 'rgba(255,77,46,0.18)' : 'rgba(255,255,255,0.04)',
+                      color: '#fff',
+                      fontSize: '0.76rem',
+                      fontWeight: 800,
+                      cursor: 'pointer'
+                    }}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {filteredHistory.length === 0 ? (
+              <p style={{ color: '#94a3b8', fontSize: '0.88rem' }}>No deliveries recorded in this filter yet.</p>
             ) : (
               <div style={{ overflowX: 'auto' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.84rem' }}>
                   <thead>
-                    <tr style={{ textAlign: 'left', color: 'var(--muted)', borderBottom: '1px solid var(--border)' }}>
+                    <tr style={{ textAlign: 'left', color: '#94a3b8', borderBottom: '1px solid rgba(255,255,255,0.09)' }}>
                       <th style={{ padding: '10px 8px' }}>Order ID</th>
                       <th style={{ padding: '10px 8px' }}>Kitchen</th>
                       <th style={{ padding: '10px 8px' }}>Status</th>
@@ -561,7 +607,7 @@ export const PartnerDashboard = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    {history.map(row => (
+                    {filteredHistory.map((row) => (
                       <tr key={row.orderId} style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
                         <td style={{ padding: '10px 8px', fontWeight: 800 }}>#{row.orderId}</td>
                         <td style={{ padding: '10px 8px' }}>{row.kitchenName}</td>

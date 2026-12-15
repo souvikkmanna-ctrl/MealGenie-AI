@@ -8,9 +8,11 @@ import confetti from 'canvas-confetti';
 const AppContext = createContext();
 
 export const AppProvider = ({ children }) => {
-  // 0. AUTH STATE
+  // 0. AUTH STATE & DYNAMIC CATALOG
   const [currentUser, setCurrentUser] = useState(null);
   const [isAuthLoading, setIsAuthLoading] = useState(true);
+  const [foods, setFoods] = useState(FOODS_DATA);
+  const [kitchens, setKitchens] = useState(CLOUD_KITCHENS);
 
   // 1. CART STATE
   const [cart, setCart] = useState(() => {
@@ -230,6 +232,14 @@ export const AppProvider = ({ children }) => {
 
   useEffect(() => {
     hydrateFromBackend();
+    api.getCatalog()
+      .then((res) => {
+        if (res?.success) {
+          if (Array.isArray(res.foods) && res.foods.length > 0) setFoods(res.foods);
+          if (Array.isArray(res.kitchens) && res.kitchens.length > 0) setKitchens(res.kitchens);
+        }
+      })
+      .catch(() => { });
   }, [hydrateFromBackend]);
 
   // AUTH ACTIONS
@@ -722,8 +732,8 @@ export const AppProvider = ({ children }) => {
   return (
     <AppContext.Provider
       value={{
-        foods: FOODS_DATA,
-        kitchens: CLOUD_KITCHENS,
+        foods,
+        kitchens,
         offers: OFFERS_DATA,
         currentUser,
         isLoggedIn: !!currentUser,

@@ -33,6 +33,7 @@ export const Navbar = () => {
   const location = useLocation();
   const {
     cart,
+    orders,
     favoriteFoodIds,
     favoriteKitchenIds,
     foods,
@@ -78,14 +79,14 @@ export const Navbar = () => {
     e.preventDefault();
     if (searchQuery.trim()) {
       setIsSearchFocused(false);
-      navigate(`/explore?search=${encodeURIComponent(searchQuery.trim())}`);
+      navigate(`/customer/explore?search=${encodeURIComponent(searchQuery.trim())}`);
     }
   };
 
   const handleSelectSuggestion = (foodName) => {
     setSearchQuery(foodName);
     setIsSearchFocused(false);
-    navigate(`/explore?search=${encodeURIComponent(foodName)}`);
+    navigate(`/customer/explore?search=${encodeURIComponent(foodName)}`);
   };
 
   // Close search suggestions on click outside
@@ -120,7 +121,7 @@ export const Navbar = () => {
         {/* Active Order Banner Notification if active */}
         {activeOrder && activeOrder.stage < 7 && (
           <div
-            onClick={() => navigate('/order-tracking')}
+            onClick={() => navigate('/customer/order-tracking')}
             style={{
               background: 'linear-gradient(90deg, #ff4d2e, #8b5cf6)',
               color: '#fff',
@@ -155,7 +156,7 @@ export const Navbar = () => {
         >
           {/* Logo & Brand + Location */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
-            <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <Link to="/customer" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <div
                 style={{
                   width: '32px',
@@ -313,7 +314,7 @@ export const Navbar = () => {
                   <div
                     key={dish.id}
                     onClick={() => {
-                      navigate(`/explore?search=${encodeURIComponent(dish.name)}`);
+                      navigate(`/customer/explore?search=${encodeURIComponent(dish.name)}`);
                       setIsSearchFocused(false);
                     }}
                     style={{
@@ -351,7 +352,8 @@ export const Navbar = () => {
           {/* Navigation Links Desktop - Clean Medium Size */}
           <nav style={{ display: 'flex', alignItems: 'center', gap: '3px', flexShrink: 0 }} className="navbar-links-desktop">
             <NavLink
-              to="/"
+              to="/customer"
+              end
               className={({ isActive }) =>
                 `nav-link-btn ${isActive ? 'active' : ''}`
               }
@@ -360,7 +362,7 @@ export const Navbar = () => {
             </NavLink>
 
             <NavLink
-              to="/explore"
+              to="/customer/explore"
               className={({ isActive }) =>
                 `nav-link-btn ${isActive ? 'active' : ''}`
               }
@@ -369,7 +371,7 @@ export const Navbar = () => {
             </NavLink>
 
             <NavLink
-              to="/cloud-kitchens"
+              to="/customer/cloud-kitchens"
               className={({ isActive }) =>
                 `nav-link-btn ${isActive ? 'active' : ''}`
               }
@@ -378,7 +380,7 @@ export const Navbar = () => {
             </NavLink>
 
             <NavLink
-              to="/ai-genie"
+              to="/customer/ai-genie"
               style={{
                 background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(59, 130, 246, 0.15))',
                 border: '1px solid var(--border-ai)',
@@ -396,7 +398,7 @@ export const Navbar = () => {
             </NavLink>
 
             <NavLink
-              to="/food-dna"
+              to="/customer/food-dna"
               className={({ isActive }) =>
                 `nav-link-btn ${isActive ? 'active' : ''}`
               }
@@ -405,7 +407,7 @@ export const Navbar = () => {
             </NavLink>
 
             <NavLink
-              to="/food-battle"
+              to="/customer/food-battle"
               className={({ isActive }) =>
                 `nav-link-btn ${isActive ? 'active' : ''}`
               }
@@ -415,7 +417,7 @@ export const Navbar = () => {
             </NavLink>
 
             <NavLink
-              to="/offers"
+              to="/customer/offers"
               className={({ isActive }) =>
                 `nav-link-btn ${isActive ? 'active' : ''}`
               }
@@ -424,7 +426,7 @@ export const Navbar = () => {
             </NavLink>
 
             <NavLink
-              to="/kitchen-cam"
+              to="/customer/kitchen-cam"
               className={({ isActive }) =>
                 `nav-link-btn ${isActive ? 'active' : ''}`
               }
@@ -441,7 +443,7 @@ export const Navbar = () => {
             {isLoggedIn ? (
               <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                 <Link
-                  to="/profile"
+                  to="/customer/profile"
                   style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -485,7 +487,7 @@ export const Navbar = () => {
                   type="button"
                   onClick={async () => {
                     await logout();
-                    navigate('/login', { replace: true });
+                    navigate('/customer/login', { replace: true });
                   }}
                   title="Logout"
                   aria-label="Logout"
@@ -508,7 +510,7 @@ export const Navbar = () => {
               </div>
             ) : (
               <Link
-                to="/login"
+                to="/customer/login"
                 style={{
                   background: 'rgba(255, 255, 255, 0.08)',
                   color: '#fff',
@@ -531,9 +533,51 @@ export const Navbar = () => {
           {/* Action Icons - Clean Medium Proportions */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
 
+            {/* Order History Dashboard — right beside Cart (Swiggy/Zomato style) */}
+            <Link
+              to="/customer/orders"
+              style={{
+                background: location.pathname.startsWith('/customer/orders')
+                  ? 'rgba(16, 185, 129, 0.22)'
+                  : 'rgba(255, 255, 255, 0.08)',
+                border: location.pathname.startsWith('/customer/orders')
+                  ? '1px solid rgba(16, 185, 129, 0.55)'
+                  : '1px solid var(--border-light)',
+                color: '#fff',
+                padding: '5px 11px',
+                borderRadius: 'var(--radius-full)',
+                fontWeight: 700,
+                fontSize: '0.78rem',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '5px',
+                flexShrink: 0,
+                whiteSpace: 'nowrap'
+              }}
+              title="Order History Dashboard"
+            >
+              <Clock size={14} color={activeOrder && activeOrder.stage < 7 ? '#10b981' : '#f59e0b'} />
+              <span>History</span>
+              {orders?.length > 0 && (
+                <span
+                  style={{
+                    background: activeOrder && activeOrder.stage < 7 ? '#10b981' : 'rgba(255, 255, 255, 0.14)',
+                    color: '#fff',
+                    fontSize: '0.66rem',
+                    fontWeight: 900,
+                    padding: '0 5px',
+                    borderRadius: 'var(--radius-full)',
+                    lineHeight: '16px'
+                  }}
+                >
+                  {orders.length}
+                </span>
+              )}
+            </Link>
+
             {/* Cart — always visible */}
             <Link
-              to="/cart"
+              to="/customer/cart"
               className="navbar-cart-link"
               style={{
                 background: 'linear-gradient(135deg, #ff4d2e, #ff2a00)',
@@ -616,7 +660,7 @@ export const Navbar = () => {
 
             {/* Favorites — desktop only */}
             <Link
-              to="/favorites"
+              to="/customer/favorites"
               className="navbar-desktop-icon"
               style={{
                 width: '32px', height: '32px', borderRadius: '50%',
@@ -721,23 +765,23 @@ export const Navbar = () => {
               <span>🎙️ Voice Food Assistant (Speak to Order)</span>
             </button>
 
-            <Link to="/" style={{ padding: '8px 0', fontWeight: 600, color: '#fff' }}>Home</Link>
-            <Link to="/explore" style={{ padding: '8px 0', fontWeight: 600, color: '#fff' }}>Explore All Food</Link>
-            <Link to="/cloud-kitchens" style={{ padding: '8px 0', fontWeight: 600, color: '#fff' }}>Cloud Kitchens</Link>
-            <Link to="/ai-genie" style={{ padding: '8px 0', fontWeight: 700, color: '#c4b5fd' }}>✨ AI Genie Food Advisor</Link>
-            <Link to="/food-dna" style={{ padding: '8px 0', fontWeight: 600, color: '#fff' }}>🧬 Food DNA Dashboard</Link>
-            <Link to="/food-battle" style={{ padding: '8px 0', fontWeight: 600, color: '#fff' }}>⚔️ Food Battle (Comparison)</Link>
-            <Link to="/meal-planner" style={{ padding: '8px 0', fontWeight: 600, color: '#fff' }}>📅 AI Meal Planner</Link>
-            <Link to="/group-order" style={{ padding: '8px 0', fontWeight: 600, color: '#fff' }}>👥 Group Order & Split Bill</Link>
-            <Link to="/offers" style={{ padding: '8px 0', fontWeight: 600, color: '#fff' }}>🏷️ Deals & Offers</Link>
-            <Link to="/orders" style={{ padding: '8px 0', fontWeight: 600, color: '#fff' }}>📦 Order History & Reorder</Link>
-            <Link to="/favorites" style={{ padding: '8px 0', fontWeight: 600, color: '#fff' }}>❤️ Saved Favorites</Link>
-            <Link to="/profile" style={{ padding: '8px 0', fontWeight: 600, color: '#fff' }}>👤 My Profile</Link>
+            <Link to="/customer" style={{ padding: '8px 0', fontWeight: 600, color: '#fff' }}>Home</Link>
+            <Link to="/customer/explore" style={{ padding: '8px 0', fontWeight: 600, color: '#fff' }}>Explore All Food</Link>
+            <Link to="/customer/cloud-kitchens" style={{ padding: '8px 0', fontWeight: 600, color: '#fff' }}>Cloud Kitchens</Link>
+            <Link to="/customer/ai-genie" style={{ padding: '8px 0', fontWeight: 700, color: '#c4b5fd' }}>✨ AI Genie Food Advisor</Link>
+            <Link to="/customer/food-dna" style={{ padding: '8px 0', fontWeight: 600, color: '#fff' }}>🧬 Food DNA Dashboard</Link>
+            <Link to="/customer/food-battle" style={{ padding: '8px 0', fontWeight: 600, color: '#fff' }}>⚔️ Food Battle (Comparison)</Link>
+            <Link to="/customer/meal-planner" style={{ padding: '8px 0', fontWeight: 600, color: '#fff' }}>📅 AI Meal Planner</Link>
+            <Link to="/customer/group-order" style={{ padding: '8px 0', fontWeight: 600, color: '#fff' }}>👥 Group Order & Split Bill</Link>
+            <Link to="/customer/offers" style={{ padding: '8px 0', fontWeight: 600, color: '#fff' }}>🏷️ Deals & Offers</Link>
+            <Link to="/customer/orders" style={{ padding: '8px 0', fontWeight: 600, color: '#fff' }}>📦 Order History & Reorder</Link>
+            <Link to="/customer/favorites" style={{ padding: '8px 0', fontWeight: 600, color: '#fff' }}>❤️ Saved Favorites</Link>
+            <Link to="/customer/profile" style={{ padding: '8px 0', fontWeight: 600, color: '#fff' }}>👤 My Profile</Link>
             {isLoggedIn ? (
               <button
                 onClick={async () => {
                   await logout();
-                  navigate('/login', { replace: true });
+                  navigate('/customer/login', { replace: true });
                 }}
                 style={{
                   padding: '10px 0',
@@ -753,7 +797,7 @@ export const Navbar = () => {
                 🚪 Logout ({currentUser?.name?.split(' ')[0]})
               </button>
             ) : (
-              <Link to="/login" style={{ padding: '8px 0', fontWeight: 700, color: 'var(--primary)' }}>
+              <Link to="/customer/login" style={{ padding: '8px 0', fontWeight: 700, color: 'var(--primary)' }}>
                 🔑 Sign In / Register
               </Link>
             )}
